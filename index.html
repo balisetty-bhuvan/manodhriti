@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindBridge Counselling Lab — School Wellbeing, Psychoeducation &amp; Guidance Platform</title>
+  <meta name="description" content="MindBridge Counselling Lab: An offline-capable, facilitator-led school wellbeing, psychoeducation, and guidance platform for Classes 6–12 with interactive smartboard labs and structured session documentation." />
+  <meta name="author" content="B. Bhuvan, School Counsellor, M.Sc. Psychology, DCGC (NCERT)" />
+  <meta name="theme-color" content="#174B50" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mindbridge-theme-v5.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- ========================================================================
+       TWO-TIER COLLISION-FREE HEADER
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-main">
+      <a href="#top" class="brand-lockup" aria-label="MindBridge Counselling Lab Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16c2.5-6 6-9 8-9s5.5 3 8 9" />
+            <path d="M2 16h20" />
+            <path d="M7 16v3M12 10v9M17 16v3" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-en="MindBridge Counselling Lab" data-te="మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్">MindBridge Counselling Lab</strong>
+          <span data-en="School Wellbeing, Psychoeducation &amp; Guidance" data-te="పాఠశాల మానసిక ఆరోగ్యం &amp; మార్గదర్శక వేదిక">School Wellbeing, Psychoeducation &amp; Guidance</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a class="nav-link" href="#wellbeingLabs" data-en="Wellbeing Labs" data-te="వెల్‌బీయింగ్ ల్యాబ్స్">Wellbeing Labs</a>
+        <a class="nav-link" href="#counsellorWorkspace" data-en="Safeguarding &amp; Governance" data-te="భద్రత &amp; విధానాలు">Safeguarding &amp; Governance</a>
+        <button type="button" class="nav-link" id="openQuickStartBtn" data-en="Facilitator Guide" data-te="సెషన్ గైడ్">Facilitator Guide</button>
+        <button type="button" class="nav-link" id="openEvidenceBtn" data-en="Evidence Register" data-te="ఆధారాలు">Evidence Register</button>
+        <button type="button" class="nav-link" id="openCounsellorBtn" data-en="Counsellor" data-te="కౌన్సెలర్">Counsellor</button>
+        <a class="nav-link workspace-pill" href="dashboard.html">
+          <span data-en="Counsellor Workspace" data-te="కౌన్సెలర్ డ్యాష్‌బోర్డ్">Counsellor Workspace</span>
+          <span class="vault-pill-count" id="vaultCountBadge" title="Saved local sessions">0</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Tier 2: Smartboard, Language, Accessibility & Crisis Utility Bar -->
+    <div class="utility-strip">
+      <div class="container utility-inner">
+        <span class="utility-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+          <span data-en="Smartboard &amp; Facilitator Controls" data-te="స్మార్ట్‌బోర్డ్ &amp; ఫెసిలిటేటర్ నియంత్రణలు">Smartboard &amp; Facilitator Controls</span>
+        </span>
+        <!-- .nav-actions is the exact hook where mindbridge-engine.js v4.1 & cloud-sync.js auto-inject controls -->
+        <div class="nav-actions" role="toolbar" aria-label="Language, Display, Offline Status, Cloud Sync and Crisis Controls">
+          <button type="button" class="util-btn" id="langBtn" onclick="toggleLanguage()" title="Switch Language">EN / తెలుగు</button>
+          <button type="button" class="util-btn" id="fullscreenBtn" title="Toggle Fullscreen for Classroom Smartboard" data-en="Fullscreen" data-te="ఫుల్ స్క్రీన్">Fullscreen</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- ======================================================================
+         ZONE 1: CALM HERO & DUAL-PATH ENTRY
+         ====================================================================== -->
+    <section class="hero-section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div>
+            <span class="scope-eyebrow" data-en="Tier-1 Universal School Wellbeing • Classes 6–12 • Trilingual" data-te="టైర్-1 పాఠశాల వెల్‌బీయింగ్ • 6–12 తరగతులు • త్రిభాషా">
+              Tier-1 Universal School Wellbeing • Classes 6–12 • Trilingual
+            </span>
+            <h1 data-en="Understand yourself. Grow with confidence." data-te="మిమ్మల్ని మీరు అర్థం చేసుకోండి. ఆత్మవిశ్వాసంతో ఎదగండి.">
+              Understand yourself. Grow with confidence.
+            </h1>
+            <p class="hero-subtitle" data-en="An offline-capable, facilitator-led school wellbeing, psychoeducation, and guidance platform designed for Indian residential and day-school classrooms (EMRS, APREIS, KVS, and State Government schools)." data-te="భారతీయ రెసిడెన్షియల్ మరియు డే-స్కూల్ తరగతుల (EMRS, APREIS, KVS, ప్రభుత్వ పాఠశాలలు) కోసం రూపొందించిన ఆఫ్‌లైన్-సపోర్ట్ స్మార్ట్‌బోర్డ్ వెల్‌బీయింగ్ మరియు మార్గదర్శక వేదిక.">
+              An offline-capable, facilitator-led school wellbeing, psychoeducation, and guidance platform designed for Indian residential and day-school classrooms (EMRS, APREIS, KVS, and State Government schools).
+            </p>
+            <div class="hero-cta-row">
+              <a href="#wellbeingLabs" class="btn btn-primary" data-en="Explore Wellbeing Labs" data-te="వెల్‌బీయింగ్ ల్యాబ్స్ చూడండి">Explore Wellbeing Labs</a>
+              <a href="dashboard.html" class="btn btn-secondary" data-en="Open Counsellor Workspace" data-te="కౌన్సెలర్ డ్యాష్‌బోర్డ్ తెరవండి">Open Counsellor Workspace</a>
+              <button type="button" class="btn btn-outline" id="heroGuideBtn" data-en="How to Run a 40-Min Session" data-te="40 నిమిషాల సెషన్ ఎలా నడపాలి">How to Run a 40-Min Session</button>
+            </div>
+          </div>
+
+          <div class="hero-metrics" aria-label="Platform capabilities overview">
+            <div class="metric-chip">
+              <strong>9</strong>
+              <span data-en="Active Group Modules" data-te="యాక్టివ్ మాడ్యూల్స్">Active Group Modules</span>
+            </div>
+            <div class="metric-chip">
+              <strong>4</strong>
+              <span data-en="Wellbeing Labs" data-te="వెల్‌బీయింగ్ ల్యాబ్స్">Wellbeing Labs</span>
+            </div>
+            <div class="metric-chip">
+              <strong>3</strong>
+              <span data-en="EN • తెలుగు • हिन्दी" data-te="EN • తెలుగు • हिन्दी">EN • తెలుగు • हिन्दी</span>
+            </div>
+            <div class="metric-chip">
+              <strong>6</strong>
+              <span data-en="Session Stages" data-te="సెషన్ దశలు">Session Stages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Classroom Topic Matcher — Clearly Labelled as a Navigation Aid -->
+        <aside class="hero-finder" aria-label="Classroom Topic Matcher">
+          <div>
+            <span class="finder-head-tag" data-en="Navigation Aid • Not a Diagnostic Test" data-te="నావిగేషన్ సహాయం • ఇది క్లినికల్ పరీక్ష కాదు">
+              Navigation Aid • Not a Diagnostic Test
+            </span>
+            <h2 data-en="Quick Classroom Topic Matcher" data-te="త్వరిత తరగతి అంశం ఎంపిక">Quick Classroom Topic Matcher</h2>
+            <p class="finder-desc" data-en="Select the theme your class or hostel batch needs today to locate the matching smartboard module immediately." data-te="ఈ రోజు మీ తరగతి లేదా హాస్టల్ బ్యాచ్‌కు అవసరమైన అంశాన్ని ఎంచుకుని సంబంధిత మాడ్యూల్‌ను తెరవండి.">
+              Select the theme your class or hostel batch needs today to locate the matching smartboard module immediately.
+            </p>
+
+            <div class="finder-grid" role="group" aria-label="Classroom need options">
+              <button type="button" class="finder-choice" data-topic="stress" data-en="Stress, Body Signals &amp; Reset" data-te="ఒత్తిడి, శరీర సంకేతాలు &amp; రిసెట్">Stress, Body Signals &amp; Reset</button>
+              <button type="button" class="finder-choice" data-topic="safety" data-en="POCSO, Rights &amp; Safe Boundaries" data-te="POCSO, హక్కులు &amp; సురక్షిత హద్దులు">POCSO, Rights &amp; Safe Boundaries</button>
+              <button type="button" class="finder-choice" data-topic="hostel" data-en="Homesickness &amp; Hostel Life" data-te="ఇంటి బెంగ &amp; హాస్టల్ జీవనం">Homesickness &amp; Hostel Life</button>
+              <button type="button" class="finder-choice" data-topic="focus" data-en="Focus, Attraction &amp; Friendships" data-te="ఏకాగ్రత, ఆకర్షణ &amp; స్నేహ హద్దులు">Focus, Attraction &amp; Friendships</button>
+              <button type="button" class="finder-choice" data-topic="peers" data-en="Peer Pressure, Bullying &amp; Digital" data-te="పీర్ ప్రెజర్, బుల్లియింగ్ &amp; డిజిటల్">Peer Pressure, Bullying &amp; Digital</button>
+              <button type="button" class="finder-choice" data-topic="study" data-en="Exams, Memory &amp; Career Choices" data-te="పరీక్షలు, జ్ఞాపకశక్తి &amp; కెరీర్">Exams, Memory &amp; Career Choices</button>
+            </div>
+
+            <div class="finder-result" id="finderResult" aria-live="polite">
+              <p data-en="Tap any classroom theme above to preview matching modules and launch in one click." data-te="సంబంధిత మాడ్యూల్స్ చూడటానికి పైనున్న ఏదైనా అంశాన్ని ఎంచుకోండి.">
+                Tap any classroom theme above to preview matching modules and launch in one click.
+              </p>
+            </div>
+          </div>
+
+          <p class="finder-disclaimer" data-en="Scope Note: MindBridge provides Tier-1 universal psychoeducation and guidance. It is not a clinical diagnosis or individual therapy substitute." data-te="పరిధి గమనిక: MindBridge అనేది టైర్-1 సామూహిక మానసిక విద్యా వేదిక మాత్రమే — ఇది క్లినికల్ నిర్ధారణ లేదా చికిత్సకు ప్రత్యామ్నాయం కాదు.">
+            Scope Note: MindBridge provides Tier-1 universal psychoeducation and guidance. It is not a clinical diagnosis or individual therapy substitute.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ZONE 2: FOUR WELLBEING LABS & ALL 9 ACTIVE MODULES
+         ====================================================================== -->
+    <section class="section-block" id="wellbeingLabs" aria-labelledby="labsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-en="Student &amp; Smartboard Experience" data-te="విద్యార్థులు &amp; స్మార్ట్‌బోర్డ్ అనుభవం">Student &amp; Smartboard Experience</span>
+            <h2 id="labsHeading" data-en="Explore the Four Wellbeing Labs" data-te="నాలుగు వెల్‌బీయింగ్ ల్యాబ్స్‌ను అన్వేషించండి">Explore the Four Wellbeing Labs</h2>
+            <p class="section-sub" data-en="All nine group psychoeducation modules are organised into four developmental labs so facilitators can select the right session by topic or grade band." data-te="అన్ని తొమ్మిది గ్రూప్ కౌన్సెలింగ్ మాడ్యూల్స్‌ను నాలుగు విభాగాలుగా అమర్చాము — అంశం లేదా తరగతి ఆధారంగా తక్షణమే ఎంచుకోవచ్చు.">
+              All nine group psychoeducation modules are organised into four developmental labs so facilitators can select the right session by topic or grade band.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Grouped Lab Selector Cards -->
+        <div class="lab-overview-grid" role="tablist" aria-label="Filter modules by Wellbeing Lab">
+          <button type="button" class="lab-pill-card" data-lab-filter="emotional" role="tab" aria-selected="false">
+            <span class="lab-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.65-7 10-7 10z" />
+              </svg>
+            </span>
+            <h3 data-en="Emotional Wellbeing" data-te="భావోద్వేగ ఆరోగ్యం">Emotional Wellbeing</h3>
+            <p data-en="Stress regulation, body signals, and residential transition." data-te="ఒత్తిడి నియంత్రణ, శరీర సంకేతాలు &amp; హాస్టల్ సర్దుబాటు.">Stress regulation, body signals, and residential transition.</p>
+            <span class="lab-count" data-en="2 Active Modules (01, 03)" data-te="2 మాడ్యూల్స్ (01, 03)">2 Active Modules (01, 03)</span>
+          </button>
+
+          <button type="button" class="lab-pill-card" data-lab-filter="focus" role="tab" aria-selected="false">
+            <span class="lab-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+              </svg>
+            </span>
+            <h3 data-en="Focus &amp; Learning" data-te="ఏకాగ్రత &amp; అభ్యాసం">Focus &amp; Learning</h3>
+            <p data-en="Attention habits, self-control, digital balance, and exam memory." data-te="ఏకాగ్రత, ఆత్మనియంత్రణ, డిజిటల్ సమతుల్యత &amp; పరీక్షా నైపుణ్యాలు.">Attention habits, self-control, digital balance, and exam memory.</p>
+            <span class="lab-count" data-en="3 Active Modules (04, 06, 07)" data-te="3 మాడ్యూల్స్ (04, 06, 07)">3 Active Modules (04, 06, 07)</span>
+          </button>
+
+          <button type="button" class="lab-pill-card" data-lab-filter="safety" role="tab" aria-selected="false">
+            <span class="lab-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </span>
+            <h3 data-en="Relationships &amp; Safety" data-te="సంబంధాలు &amp; భద్రత">Relationships &amp; Safety</h3>
+            <p data-en="POCSO protection, assertive peer refusal, and anti-bullying action." data-te="POCSO భద్రత, పీర్ ప్రెజర్ తిరస్కరణ &amp; వేధింపుల నివారణ.">POCSO protection, assertive peer refusal, and anti-bullying action.</p>
+            <span class="lab-count" data-en="3 Active Modules (02, 05, 09)" data-te="3 మాడ్యూల్స్ (02, 05, 09)">3 Active Modules (02, 05, 09)</span>
+          </button>
+
+          <button type="button" class="lab-pill-card" data-lab-filter="career" role="tab" aria-selected="false">
+            <span class="lab-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 19 21 12 17 5 21 12 2" />
+              </svg>
+            </span>
+            <h3 data-en="Identity &amp; Careers" data-te="గుర్తింపు &amp; కెరీర్">Identity &amp; Careers</h3>
+            <p data-en="Strengths, work values, RIASEC exploration, and official Indian pathways." data-te="బలాలు, ఆసక్తులు, విలువలు &amp; అధికారిక భారతీయ కెరీర్ మార్గాలు.">Strengths, work values, RIASEC exploration, and official Indian pathways.</p>
+            <span class="lab-count" data-en="1 Active Module (08)" data-te="1 మాడ్యూల్ (08)">1 Active Module (08)</span>
+          </button>
+        </div>
+
+        <!-- Unified Grade-Band + Lab Reset Filter Toolbar -->
+        <div class="filter-bar" role="region" aria-label="Filter modules by Grade Band">
+          <div class="filter-group">
+            <span class="filter-label" data-en="Grade Band:" data-te="తరగతులు:">Grade Band:</span>
+            <button type="button" class="filter-btn active" data-band="all" data-en="All Modules (9)" data-te="అన్ని మాడ్యూల్స్ (9)">All Modules (9)</button>
+            <button type="button" class="filter-btn" data-band="6-8" data-en="Classes 6–8" data-te="6–8 తరగతులు">Classes 6–8</button>
+            <button type="button" class="filter-btn" data-band="9-10" data-en="Classes 9–10" data-te="9–10 తరగతులు">Classes 9–10</button>
+            <button type="button" class="filter-btn" data-band="11-12" data-en="Classes 11–12" data-te="11–12 తరగతులు">Classes 11–12</button>
+            <button type="button" class="filter-btn" data-band="hostel" data-en="Residential / Hostel" data-te="హాస్టల్ / రెసిడెన్షియల్">Residential / Hostel</button>
+          </div>
+          <span class="filter-count-readout" id="filterCountReadout">Showing 9 of 9 active modules</span>
+        </div>
+
+        <!-- 9 Active Modules in Strict Sequential Order (01 -> 09) + Phase 3 Focus Lab Preview -->
+        <div class="modules-grid" id="modulesGrid">
+          <!-- Module 01 -->
+          <article class="mod-card lab-emotional" id="card-m1" data-lab="emotional" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                  </span>
+                  Module 01
+                </span>
+                <span class="mod-lab-tag" data-en="Emotional Wellbeing" data-te="భావోద్వేగ ఆరోగ్యం">Emotional Wellbeing</span>
+              </div>
+              <h3 data-en="Stress Lab: Body Signals, Control &amp; Reset" data-te="ఒత్తిడి ల్యాబ్: శరీర సంకేతాలు, నియంత్రణ &amp; ప్రశాంతత">Stress Lab: Body Signals, Control &amp; Reset</h3>
+              <p data-en="Somatic stress body-map, Locus of Control sorting for school and hostel stressors, 4-4-4-4 paced breathing, and optional 5-4-3-2-1 sensory grounding." data-te="శరీర ఒత్తిడి మ్యాప్, నియంత్రణ వర్గీకరణ, 4-4-4-4 శ్వాస అభ్యాసం మరియు 5-4-3-2-1 గ్రౌండింగ్.">
+                Somatic stress body-map, Locus of Control sorting for school and hostel stressors, 4-4-4-4 paced breathing, and optional 5-4-3-2-1 sensory grounding.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Hostel &amp; Day</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/01_stress_lab.html">
+              <span data-en="Open Module 01" data-te="మాడ్యూల్ 01 తెరవండి">Open Module 01</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 02 -->
+          <article class="mod-card lab-safety" id="card-m2" data-lab="safety" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="M9 12l2 2 4-4" /></svg>
+                  </span>
+                  Module 02
+                </span>
+                <span class="mod-lab-tag" data-en="Relationships &amp; Safety" data-te="సంబంధాలు &amp; భద్రత">Relationships &amp; Safety</span>
+              </div>
+              <h3 data-en="Safe Boundaries &amp; POCSO Shield" data-te="సురక్షిత హద్దులు &amp; POCSO రక్షణ కవచం">Safe Boundaries &amp; POCSO Shield</h3>
+              <p data-en="Zero-blame child safety education, Myth vs. Law checks, Boundary Radar sorting, NO–GO–TELL practice, and verified Section 19 SJPU / Police escalation pathways." data-te="పిల్లల భద్రతా హక్కులు, అపోహలు vs చట్టం, సరిహద్దుల గుర్తింపు, NO–GO–TELL సాధన &amp; అధికారిక హెల్ప్‌లైన్లు.">
+                Zero-blame child safety education, Myth vs. Law checks, Boundary Radar sorting, NO–GO–TELL practice, and verified Section 19 SJPU / Police escalation pathways.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Boys / Girls Batches</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/02_pocso_shield.html">
+              <span data-en="Open Module 02" data-te="మాడ్యూల్ 02 తెరవండి">Open Module 02</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 03 -->
+          <article class="mod-card lab-emotional" id="card-m3" data-lab="emotional" data-bands="6-8 9-10 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /></svg>
+                  </span>
+                  Module 03
+                </span>
+                <span class="mod-lab-tag" data-en="Emotional Wellbeing" data-te="భావోద్వేగ ఆరోగ్యం">Emotional Wellbeing</span>
+              </div>
+              <h3 data-en="Rooted &amp; Ready: Hostel Adjustment" data-te="హాస్టల్ సర్దుబాటు &amp; స్థిరత్వం">Rooted &amp; Ready: Hostel Adjustment</h3>
+              <p data-en="Normalising homesickness across separation, routine, and belonging facets; building evening prep habits and trusted campus support circles." data-te="ఇంటి బెంగను అర్థం చేసుకోవడం, సాయంత్రం చదువు ప్రణాళిక మరియు క్యాంపస్‌లో స్నేహపూర్వక సహాయ వలయాన్ని నిర్మించుకోవడం.">
+                Normalising homesickness across separation, routine, and belonging facets; building evening prep habits and trusted campus support circles.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–10</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Residential / Hostel</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/03_hostel_resilience.html">
+              <span data-en="Open Module 03" data-te="మాడ్యూల్ 03 తెరవండి">Open Module 03</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 04 -->
+          <article class="mod-card lab-focus" id="card-m4" data-lab="focus" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /></svg>
+                  </span>
+                  Module 04
+                </span>
+                <span class="mod-lab-tag" data-en="Focus &amp; Learning" data-te="ఏకాగ్రత &amp; అభ్యాసం">Focus &amp; Learning</span>
+              </div>
+              <h3 data-en="Focus, Self-Control &amp; Friendship Boundaries" data-te="ఏకాగ్రత, ఆత్మనియంత్రణ &amp; స్నేహ హద్దులు">Focus, Self-Control &amp; Friendship Boundaries</h3>
+              <p data-en="Distraction-blocker mapping, Thought Parking Lot, DBT-informed 24-hour cool-down, healthy attraction boundaries, and Circles of Trust." data-te="దృష్టి మళ్లించే అంశాల గుర్తింపు, ఆలోచనల పార్కింగ్, 24 గంటల కూల్-డౌన్ నియమం &amp; నమ్మక వలయాలు.">
+                Distraction-blocker mapping, Thought Parking Lot, DBT-informed 24-hour cool-down, healthy attraction boundaries, and Circles of Trust.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Student Co-Designed</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/04_focus_boundaries_trust.html">
+              <span data-en="Open Module 04" data-te="మాడ్యూల్ 04 తెరవండి">Open Module 04</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 05 -->
+          <article class="mod-card lab-safety" id="card-m5" data-lab="safety" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-4 0v4" /><path d="M14 10V4a2 2 0 0 0-4 0v6" /><path d="M10 10.5V6a2 2 0 0 0-4 0v8" /><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg>
+                  </span>
+                  Module 05
+                </span>
+                <span class="mod-lab-tag" data-en="Relationships &amp; Safety" data-te="సంబంధాలు &amp; భద్రత">Relationships &amp; Safety</span>
+              </div>
+              <h3 data-en="Peer Pressure &amp; Substance Refusal" data-te="పీర్ ప్రెజర్ &amp; మత్తుపదార్థాల నిరాకరణ">Peer Pressure &amp; Substance Refusal</h3>
+              <p data-en="Nasha Mukt Vidyalaya-aligned R.E.A.L. refusal scripts (Refuse, Explain, Avoid, Leave), norm-correction myths, and assertive role-play practice." data-te="నషా ముక్త్ విద్యాలయ మార్గదర్శకాలకు అనుగుణంగా R.E.A.L. నిరాకరణ నైపుణ్యాలు &amp; ఆత్మవిశ్వాస సంభాషణ సాధన.">
+                Nasha Mukt Vidyalaya-aligned R.E.A.L. refusal scripts (Refuse, Explain, Avoid, Leave), norm-correction myths, and assertive role-play practice.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">NMBA 14446</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/05_peer_pressure_refusal.html">
+              <span data-en="Open Module 05" data-te="మాడ్యూల్ 05 తెరవండి">Open Module 05</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 06 -->
+          <article class="mod-card lab-focus" id="card-m6" data-lab="focus" data-bands="6-8 9-10 11-12">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+                  </span>
+                  Module 06
+                </span>
+                <span class="mod-lab-tag" data-en="Focus &amp; Learning" data-te="ఏకాగ్రత &amp; అభ్యాసం">Focus &amp; Learning</span>
+              </div>
+              <h3 data-en="Digital Wellbeing &amp; Screen Habits" data-te="డిజిటల్ వెల్‌బీయింగ్ &amp; స్క్రీన్ అలవాట్లు">Digital Wellbeing &amp; Screen Habits</h3>
+              <p data-en="Age-appropriate sleep protection (AASM: 9–12 hrs ages 6–12; 8–10 hrs ages 13–18), attention hygiene, and verified cyber-harassment reporting via cybercrime.gov.in." data-te="వయస్సుకు తగిన నిద్ర పరిరక్షణ, స్క్రీన్ సమతుల్యత మరియు cybercrime.gov.in ద్వారా సైబర్ భద్రతా చర్యలు.">
+                Age-appropriate sleep protection (AASM: 9–12 hrs ages 6–12; 8–10 hrs ages 13–18), attention hygiene, and verified cyber-harassment reporting via cybercrime.gov.in.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Cyber Safety</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/06_digital_wellbeing.html">
+              <span data-en="Open Module 06" data-te="మాడ్యూల్ 06 తెరవండి">Open Module 06</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 07 -->
+          <article class="mod-card lab-focus" id="card-m7" data-lab="focus" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                  </span>
+                  Module 07
+                </span>
+                <span class="mod-lab-tag" data-en="Focus &amp; Learning" data-te="ఏకాగ్రత &amp; అభ్యాసం">Focus &amp; Learning</span>
+              </div>
+              <h3 data-en="Exam Readiness &amp; Memory Skills" data-te="పరీక్షా సన్నద్ధత &amp; జ్ఞాపకశక్తి నైపుణ్యాలు">Exam Readiness &amp; Memory Skills</h3>
+              <p data-en="Active recall vs. passive rereading, spaced 1–3–7 revision planning, exam-hall anxiety reframing, and NCERT Manodarpan study support." data-te="యాక్టివ్ రీకాల్, 1–3–7 రివిజన్ ప్రణాళిక, పరీక్షా భయం తగ్గించుకోవడం &amp; NCERT మనోదర్పణ్ మార్గదర్శకాలు.">
+                Active recall vs. passive rereading, spaced 1–3–7 revision planning, exam-hall anxiety reframing, and NCERT Manodarpan study support.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">Board Prep Ready</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/07_exam_readiness_memory.html">
+              <span data-en="Open Module 07" data-te="మాడ్యూల్ 07 తెరవండి">Open Module 07</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 08 -->
+          <article class="mod-card lab-career" id="card-m8" data-lab="career" data-bands="9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2" /></svg>
+                  </span>
+                  Module 08
+                </span>
+                <span class="mod-lab-tag" data-en="Identity &amp; Careers" data-te="గుర్తింపు &amp; కెరీర్">Identity &amp; Careers</span>
+              </div>
+              <h3 data-en="Strengths &amp; Career Exploration" data-te="బలాలు &amp; కెరీర్ అన్వేషణ">Strengths &amp; Career Exploration</h3>
+              <p data-en="Exploratory Holland RIASEC interest radar, work values, Savickas 4Cs crossroads, and official Indian portals (NCERT Tamanna for Classes 9–10, NCS, NSP)." data-te="ఆసక్తుల RIASEC రాడార్, విలువల స్పష్టత, Savickas 4Cs నిర్ణయ సాధన &amp; NCERT Tamanna, NCS పోర్టల్స్.">
+                Exploratory Holland RIASEC interest radar, work values, Savickas 4Cs crossroads, and official Indian portals (NCERT Tamanna for Classes 9–10, NCS, NSP).
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 9–12</span>
+                <span class="meta-pill">45 min</span>
+                <span class="meta-pill">Exploratory Tool</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/08_strengths_career_exploration.html">
+              <span data-en="Open Module 08" data-te="మాడ్యూల్ 08 తెరవండి">Open Module 08</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Module 09 -->
+          <article class="mod-card lab-safety" id="card-m9" data-lab="safety" data-bands="6-8 9-10 11-12 hostel">
+            <div>
+              <div class="mod-card-top">
+                <span class="mod-num-badge">
+                  <span class="mod-svg-box" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                  </span>
+                  Module 09
+                </span>
+                <span class="mod-lab-tag" data-en="Relationships &amp; Safety" data-te="సంబంధాలు &amp; భద్రత">Relationships &amp; Safety</span>
+              </div>
+              <h3 data-en="Anti-Bullying, Empathy &amp; Upstander Action" data-te="వేధింపుల నివారణ, సానుభూతి &amp; అండగా నిలబడటం">Anti-Bullying, Empathy &amp; Upstander Action</h3>
+              <p data-en="KiVa bystander crowd-ring visualiser, 3-signal Banter vs. Bullying detector, 4D non-violent Upstander role-play, and CBSE Acad.-17/2015 protection." data-te="గుంపు పాత్రల విశ్లేషణ, 3-సంకేతాల వేధింపు పరీక్ష, 4D Upstander సాధన &amp; CBSE రక్షణ మార్గదర్శకాలు.">
+                KiVa bystander crowd-ring visualiser, 3-signal Banter vs. Bullying detector, 4D non-violent Upstander role-play, and CBSE Acad.-17/2015 protection.
+              </p>
+              <div class="mod-meta-tags">
+                <span class="meta-pill">Classes 6–12</span>
+                <span class="meta-pill">40 min</span>
+                <span class="meta-pill">CBSE Acad.-17/2015</span>
+              </div>
+            </div>
+            <a class="mod-launch-btn" href="worksheets/09_antibullying_upstander.html">
+              <span data-en="Open Module 09" data-te="మాడ్యూల్ 09 తెరవండి">Open Module 09</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- 30-Second Classroom Arrival Reset (Breath + Sensory Grounding Alternative) -->
+        <div class="reset-panel" aria-label="Classroom Arrival Reset">
+          <div>
+            <h3 data-en="30-Second Classroom Arrival Reset" data-te="30 సెకన్ల తరగతి ప్రశాంతత అభ్యాసం">30-Second Classroom Arrival Reset</h3>
+            <p id="resetInstruction" data-en="Begin any class period calmly with 4-4-4 paced breathing—or switch to the 5-4-3-2-1 sensory grounding cue for students who prefer a non-breath exercise." data-te="ఏదైనా తరగతిని ప్రశాంతంగా ప్రారంభించడానికి 4-4-4 శ్వాస అభ్యాసం లేదా 5-4-3-2-1 ఇంద్రియ గ్రౌండింగ్ ఉపయోగించండి.">
+              Begin any class period calmly with 4-4-4 paced breathing—or switch to the 5-4-3-2-1 sensory grounding cue for students who prefer a non-breath exercise.
+            </p>
+            <div class="reset-controls">
+              <button type="button" class="btn btn-primary" id="breathToggleBtn" data-en="Start 4-4-4 Pacer" data-te="శ్వాస అభ్యాసం ప్రారంభించండి">Start 4-4-4 Pacer</button>
+              <button type="button" class="btn btn-outline" id="groundingModeBtn" data-en="Use Non-Breath Grounding" data-te="శ్వాసేతర గ్రౌండింగ్ చూడండి">Use Non-Breath Grounding</button>
+            </div>
+          </div>
+          <div class="breath-visual" id="breathOrb" aria-live="polite">
+            <strong id="breathPhase">Ready</strong>
+            <span id="breathCount">4s rhythm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ZONE 3: COUNSELLOR WORKSPACE, SAFEGUARDING & INSTITUTIONAL GOVERNANCE
+         ====================================================================== -->
+    <section class="workspace-band" id="counsellorWorkspace" aria-labelledby="wsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-en="Facilitator &amp; Institutional Operations" data-te="కౌన్సెలర్ &amp; సంస్థాగత నిర్వహణ">Facilitator &amp; Institutional Operations</span>
+            <h2 id="wsHeading" data-en="Counsellor Workspace &amp; Platform Roadmap" data-te="కౌన్సెలర్ వర్క్‌స్పేస్ &amp; అభివృద్ధి దశలు">Counsellor Workspace &amp; Platform Roadmap</h2>
+            <p class="section-sub" data-en="Separated visually from student activities so school counsellors can manage session analytics, safeguarding SOPs, and upcoming Zero-PII workflow tools efficiently." data-te="విద్యార్థుల స్మార్ట్‌బోర్డ్ విభాగం నుండి వేరుగా — కౌన్సెలర్ సెషన్ నివేదికలు, భద్రతా ప్రోటోకాల్‌లు మరియు ప్రణాళికా సాధనాలు.">
+              Separated visually from student activities so school counsellors can manage session analytics, safeguarding SOPs, and upcoming Zero-PII workflow tools efficiently.
+            </p>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="ws-card">
+            <div>
+              <span class="ws-status live">Live Now</span>
+              <h3 data-en="Session Records &amp; Term Analytics" data-te="సెషన్ రికార్డులు &amp; విశ్లేషణ">Session Records &amp; Term Analytics</h3>
+              <p data-en="Review group pulse summaries, verified matched-code statistics (n ≥ 10), Boys vs. Girls cohort comparisons, PIN lock, and JSON/CSV backup." data-te="గ్రూప్ సెషన్ ఫలితాలు, కోడ్-మ్యాచ్ గణాంకాలు, బ్యాచ్ పోలికలు, PIN లాక్ &amp; JSON/CSV బ్యాకప్.">
+                Review group pulse summaries, verified matched-code statistics (n ≥ 10), Boys vs. Girls cohort comparisons, PIN lock, and JSON/CSV backup.
+              </p>
+            </div>
+            <a class="ws-link" href="dashboard.html" data-en="Open Session Records &rarr;" data-te="సెషన్ రికార్డులు తెరవండి &rarr;">Open Session Records &rarr;</a>
+          </div>
+
+          <div class="ws-card">
+            <div>
+              <span class="ws-status live">Live Now</span>
+              <h3 data-en="Crisis &amp; Disclosure Action SOP" data-te="అత్యవసర &amp; POCSO ప్రోటోకాల్">Crisis &amp; Disclosure Action SOP</h3>
+              <p data-en="60-second classroom containment, mandatory POCSO Section 19 SJPU / local police workflow, and verified Indian helplines (1098, 14416, 112, cybercrime.gov.in)." data-te="60 సెకన్ల తరగతి నిర్వహణ, POCSO సెక్షన్ 19 SJPU/పోలీసు నివేదిక విధానం &amp; అధికారిక హెల్ప్‌లైన్లు.">
+                60-second classroom containment, mandatory POCSO Section 19 SJPU / local police workflow, and verified Indian helplines (1098, 14416, 112, cybercrime.gov.in).
+              </p>
+            </div>
+            <button type="button" class="ws-link" id="openCrisisCardBtn" data-en="Open Crisis SOP &rarr;" data-te="క్రైసిస్ SOP తెరవండి &rarr;">Open Crisis SOP &rarr;</button>
+          </div>
+
+          <div class="ws-card">
+            <div>
+              <span class="ws-status live">Live Now</span>
+              <h3 data-en="Evidence &amp; Policy Register" data-te="పరిశోధన ఆధారాల రిజిస్టర్">Evidence &amp; Policy Register</h3>
+              <p data-en="Complete mapping of all nine modules to NEP 2020, NCERT Manodarpan, CBSE SASHAKT, POCSO Act 2012, and peer-reviewed psychology literature." data-te="NEP 2020, NCERT మనోదర్పణ్, CBSE SASHAKT, POCSO చట్టం &amp; పరిశోధన ఆధారాల సమగ్ర జాబితా.">
+                Complete mapping of all nine modules to NEP 2020, NCERT Manodarpan, CBSE SASHAKT, POCSO Act 2012, and peer-reviewed psychology literature.
+              </p>
+            </div>
+            <button type="button" class="ws-link" id="openEvidenceCardBtn" data-en="Inspect Evidence Register &rarr;" data-te="ఆధారాల జాబితా చూడండి &rarr;">Inspect Evidence Register &rarr;</button>
+          </div>
+
+          <div class="ws-card">
+            <div>
+              <span class="ws-status planned">Phase 2 • Next Build</span>
+              <h3 data-en="Zero-PII Referral &amp; Follow-Up Tracker" data-te="రిఫరల్ &amp; ఫాలో-అప్ ట్రాకర్ (దశ 2)">Zero-PII Referral &amp; Follow-Up Tracker</h3>
+              <p data-en="Track pending referrals, priorities, and overdue follow-ups inside the Counsellor Workspace using restricted school ID codes only—zero student names or clinical disclosures stored online." data-te="పేర్లు లేకుండా పాఠశాల కోడ్‌లతో మాత్రమే రిఫరల్ మరియు ఫాలో-అప్ స్థితిని ట్రాక్ చేసే సురక్షిత విభాగం.">
+                Track pending referrals, priorities, and overdue follow-ups inside the Counsellor Workspace using restricted school ID codes only—zero student names or clinical disclosures stored online.
+              </p>
+            </div>
+          </div>
+
+          <div class="ws-card">
+            <div>
+              <span class="ws-status planned">Phase 3 • Scheduled</span>
+              <h3 data-en="Focus &amp; Cognitive Development Lab" data-te="ఫోకస్ &amp; కాగ్నిటివ్ ల్యాబ్ (దశ 3)">Focus &amp; Cognitive Development Lab</h3>
+              <p data-en="Non-diagnostic smartboard skill stations: Stroop selective attention, Go/No-Go inhibitory control, working memory sequence span, and rule-switching demos." data-te="క్లినికల్ పరీక్షలు కాకుండా తరగతిలో ఏకాగ్రత, నియంత్రణ మరియు జ్ఞాపకశక్తి అభ్యాసాల కోసం ఇంటరాక్టివ్ స్టేషన్లు.">
+                Non-diagnostic smartboard skill stations: Stroop selective attention, Go/No-Go inhibitory control, working memory sequence span, and rule-switching demos.
+              </p>
+            </div>
+          </div>
+
+          <div class="ws-card">
+            <div>
+              <span class="ws-status planned">Phase 4 • Scheduled</span>
+              <h3 data-en="Safeguarding Guides &amp; Observation Forms" data-te="భద్రతా గైడ్ &amp; పరిశీలన ఫారాలు (దశ 4)">Safeguarding Guides &amp; Observation Forms</h3>
+              <p data-en="Interactive decision-support checklists for risk escalation plus printable Teacher, Parent, and Classroom Observation templates for physical school registers." data-te="ఉపాధ్యాయులు, తల్లిదండ్రులు మరియు కౌన్సెలర్ల కోసం ముద్రించదగిన పరిశీలన &amp; రిఫరల్ ఫారాలు.">
+                Interactive decision-support checklists for risk escalation plus printable Teacher, Parent, and Classroom Observation templates for physical school registers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flexible Annual School-Context Schedule -->
+    <section class="section-block" aria-labelledby="scheduleHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-en="Adaptable School Implementation" data-te="పాఠశాల అవసరాలకు అనుగుణంగా">Adaptable School Implementation</span>
+            <h2 id="scheduleHeading" data-en="Flexible Annual Term Framework" data-te="వార్షిక సెషన్ ప్రణాళికా చట్రం">Flexible Annual Term Framework</h2>
+            <p class="section-sub" data-en="Select your school ecosystem below to view a suggested four-term module sequence. Final dates are tailored locally following each school's student needs review." data-te="మీ పాఠశాల విధానాన్ని ఎంచుకుని సూచించిన నాలుగు దశల ప్రణాళికను చూడండి.">
+              Select your school ecosystem below to view a suggested four-term module sequence. Final dates are tailored locally following each school's student needs review.
+            </p>
+          </div>
+        </div>
+
+        <div class="context-tabs" role="tablist" aria-label="School context selector">
+          <button type="button" class="filter-btn active" data-school="emrs" role="tab" aria-selected="true">EMRS / Central Residential</button>
+          <button type="button" class="filter-btn" data-school="apreis" role="tab" aria-selected="false">AP Residential (APREIS / Gurukulam)</button>
+          <button type="button" class="filter-btn" data-school="kvs" role="tab" aria-selected="false">Central Day Schools (KVS / CBSE)</button>
+          <button type="button" class="filter-btn" data-school="zphs" role="tab" aria-selected="false">State Govt. / ZPHS Schools</button>
+        </div>
+
+        <div class="term-grid" id="termGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Scope, Privacy & Offline Governance Charter -->
+    <section class="section-block" aria-labelledby="charterHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker" data-en="Ethics, Safety &amp; Transparency" data-te="నైతికత, గోప్యత &amp; పారదర్శకత">Ethics, Safety &amp; Transparency</span>
+            <h2 id="charterHeading" data-en="Data Privacy, Scope &amp; Offline Architecture" data-te="గోప్యత, పరిధి &amp; ఆఫ్‌లైన్ విధానం">Data Privacy, Scope &amp; Offline Architecture</h2>
+          </div>
+        </div>
+
+        <div class="charter-grid">
+          <div class="charter-card">
+            <h3 data-en="Tier-1 Universal Scope Boundary" data-te="టైర్-1 పరిధి స్పష్టత">Tier-1 Universal Scope Boundary</h3>
+            <p data-en="All classroom activities and 0–10 group check-ins are non-diagnostic psychoeducational tools. Unmatched classroom polls report descriptive summaries only; inferential statistics apply strictly when verified anonymous code pairs (n ≥ 10) are collected." data-te="అన్ని తరగతి కార్యకలాపాలు మరియు 0–10 పల్స్ రేటింగ్‌లు క్లినికల్ నిర్ధారణ పరీక్షలు కావు — ఇవి విద్యార్థుల అవగాహన కోసం మాత్రమే.">
+              All classroom activities and 0–10 group check-ins are non-diagnostic psychoeducational tools. Unmatched classroom polls report descriptive summaries only; inferential statistics apply strictly when verified anonymous code pairs (n ≥ 10) are collected.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <h3 data-en="Strict Separation of Public vs. Identifiable Data" data-te="విద్యార్థుల గోప్యతా రక్షణ">Strict Separation of Public vs. Identifiable Data</h3>
+            <p data-en="This public platform is designed for anonymous group metrics and structured non-PII session logs. Optional facilitator notes stay device-only and never sync to cloud storage. Identifiable student case notes and abuse disclosures must remain strictly in locked school registers or formally audited institutional systems." data-te="ఈ వేదికలో విద్యార్థుల పేర్లు, రోల్ నంబర్లు లేదా వ్యక్తిగత వివరాలను నిల్వ చేయకూడదు. సున్నితమైన వ్యక్తిగత రికార్డులను పాఠశాల లాక్ చేసిన రిజిస్టర్‌లో మాత్రమే ఉంచాలి.">
+              This public platform is designed for anonymous group metrics and structured non-PII session logs. Optional facilitator notes stay device-only and never sync to cloud storage. Identifiable student case notes and abuse disclosures must remain strictly in locked school registers or formally audited institutional systems.
+            </p>
+          </div>
+
+          <div class="charter-card">
+            <h3 data-en="Offline Support &amp; Shared-Smartboard Safety" data-te="ఆఫ్‌లైన్ &amp; షేర్డ్ స్మార్ట్‌బోర్డ్ భద్రత">Offline Support &amp; Shared-Smartboard Safety</h3>
+            <p data-en="Offline classroom use is supported after the initial successful loading and caching of the application. On shared school smartboards, facilitators can activate the 4-digit PIN lock, Privacy Curtain (B key), and Shared Smartboard sign-out wipe." data-te="మొదటిసారి పూర్తిగా లోడ్ అయిన తర్వాత ఆఫ్‌లైన్‌లో వినియోగించవచ్చు. షేర్డ్ స్మార్ట్‌బోర్డ్‌లపై PIN లాక్ మరియు ప్రైవసీ కర్టెన్ (B) అందుబాటులో ఉన్నాయి.">
+              Offline classroom use is supported after the initial successful loading and caching of the application. On shared school smartboards, facilitators can activate the 4-digit PIN lock, Privacy Curtain (B key), and Shared Smartboard sign-out wipe.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>MindBridge Counselling Lab</strong>
+          <p data-en="Designed and maintained by B. Bhuvan — School Counsellor, M.Sc. Psychology, DCGC (NCERT). Built for participatory, ethical school wellbeing delivery across Classes 6–12." data-te="రూపకల్పన: B. భువన్ — స్కూల్ కౌన్సెలర్, M.Sc. సైకాలజీ, DCGC (NCERT). 6–12 తరగతుల విద్యార్థుల మానసిక ఆరోగ్య వికాసం కోసం.">
+            Designed and maintained by B. Bhuvan — School Counsellor, M.Sc. Psychology, DCGC (NCERT). Built for participatory, ethical school wellbeing delivery across Classes 6–12.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="dashboard.html">Counsellor Workspace</a>
+          <button type="button" id="footerGuideBtn">Facilitator Guide</button>
+          <button type="button" id="footerEvidenceBtn">Evidence Register</button>
+          <button type="button" id="footerCounsellorBtn">Author Profile</button>
+          <a href="https://github.com/balisetty-bhuvan/mindbridge-counselling-lab/issues" target="_blank" rel="noopener noreferrer">Feedback / Issues</a>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span><strong>Version:</strong> v5.0 (Phase 1 Redesign • Dec 2026)</span>
+        <span><strong>Licence:</strong> CC BY-NC-SA 4.0 (Non-Commercial Educational Attribution)</span>
+        <span><strong>Helplines (India):</strong> Childline 1098 • Tele-MANAS 14416 • Emergency 112 • Cyber Portal cybercrime.gov.in</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: FACILITATOR QUICK-START GUIDE (6-STAGE WORKFLOW)
+       ======================================================================== -->
+  <div class="v5-modal-backdrop" id="quickStartModal" role="dialog" aria-modal="true" aria-labelledby="qsTitle">
+    <div class="v5-modal">
+      <div class="v5-modal-head">
+        <h3 id="qsTitle">Facilitator Quick-Start Guide — Standard 40-Minute Session</h3>
+        <button type="button" class="v5-modal-close" data-close-modal="quickStartModal">Close</button>
+      </div>
+      <div class="v5-modal-body">
+        <p>Every MindBridge group module follows one predictable six-stage rhythm tailored for a 35–45 minute school period on a single classroom smartboard:</p>
+        <div class="stage-list">
+          <div class="stage-box"><strong>Stage 1 — Setup &amp; Ground Rules (3 min)</strong><span>Enter your school, class, and batch cohort. Establish group confidentiality and the right to pass on any question.</span></div>
+          <div class="stage-box"><strong>Stage 2 — Baseline Pulse (4 min)</strong><span>Collect anonymous 0–10 group ratings (show-of-hands or private paper slips for sensitive topics). Non-diagnostic classroom snapshot.</span></div>
+          <div class="stage-box"><strong>Stage 3 — Interactive Psychoeducation (12 min)</strong><span>Run the visual activity (body-map, myth vs. law, RIASEC radar, or bystander ring) with pair-share discussion.</span></div>
+          <div class="stage-box"><strong>Stage 4 — Scenario &amp; Skill Practice (12 min)</strong><span>Rehearse realistic Indian school and hostel dilemmas aloud using structured scripts and guided debriefing.</span></div>
+          <div class="stage-box"><strong>Stage 5 — Post-Check &amp; Takeaway (5 min)</strong><span>Collect comparable post-session ratings, review verified helplines, and optionally print the 1-page B&amp;W hostel/class takeaway sheet.</span></div>
+          <div class="stage-box"><strong>Stage 6 — Session Documentation (4 min)</strong><span>Save anonymised batch summary to Session Records. Use descriptive summaries for unmatched polls; inferential tests apply only to matched anonymous codes (n ≥ 10).</span></div>
+        </div>
+        <p><strong>Smartboard Shortcuts:</strong> Press <b>B</b> at any time to raise the Privacy Curtain, use <b>A− / A+</b> for back-bench visibility, tap <b>◐</b> for sunlit projector high-contrast mode, and tap <b>🚨 Crisis SOP</b> if a student discloses acute distress or harm.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: EVIDENCE & POLICY REGISTER (MODULES 01–09)
+       ======================================================================== -->
+  <div class="v5-modal-backdrop" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <div class="v5-modal">
+      <div class="v5-modal-head">
+        <h3 id="evTitle">Evidence &amp; National Policy Register (Modules 01–09)</h3>
+        <button type="button" class="v5-modal-close" data-close-modal="evidenceModal">Close</button>
+      </div>
+      <div class="v5-modal-body">
+        <p><em>Note: Citing foundational psychology research and Indian policy frameworks documents theoretical alignment; it does not substitute for local longitudinal outcome evaluation.</em></p>
+        <div class="ev-item"><strong>National Frameworks</strong>NEP 2020 Holistic Student Wellbeing; NCERT Manodarpan National Survey; CBSE SASHAKT Counsellors' Manual (2024); CBSE Adolescence Education Programme (AEP); NIMHANS SAMVAD Child &amp; Adolescent Mental Health Guidelines.</div>
+        <div class="ev-item"><strong>Module 01 — Stress Lab</strong>Wolpe (1969) Subjective Units of Distress Scale (adapted for non-diagnostic group check-in); Nummenmaa et al. (2014) Bodily Maps of Emotions; Rotter (1966) Locus of Control; Lazarus &amp; Folkman (1984) Transactional Coping Model.</div>
+        <div class="ev-item"><strong>Module 02 — Safe Boundaries &amp; POCSO Shield</strong>Protection of Children from Sexual Offences (POCSO) Act, 2012 (Sections 19, 21, 23, 24 — mandatory reporting to SJPU or local police); NCPCR School Safety Guidelines; zero-blame protective safety framing.</div>
+        <div class="ev-item"><strong>Module 03 — Rooted &amp; Ready (Hostel Adjustment)</strong>Thurber &amp; Walton (2007/2012) Homesickness Prevention &amp; Treatment Framework; NEP 2020 Residential School Wellbeing Practices.</div>
+        <div class="ev-item"><strong>Module 04 — Focus, Self-Control &amp; Boundaries</strong>DBT-informed emotion regulation &amp; distress tolerance skills (Linehan / Rathus &amp; Miller DBT Skills in Schools); CBT cognitive offloading and healthy peer boundary frameworks.</div>
+        <div class="ev-item"><strong>Module 05 — Peer Pressure &amp; Substance Refusal</strong>Nasha Mukt Bharat Abhiyaan / Nasha Mukt Vidyalaya (Helpline 14446); keepin' it REAL refusal skills framework (Refuse, Explain, Avoid, Leave); normative education principles.</div>
+        <div class="ev-item"><strong>Module 06 — Digital Wellbeing &amp; Screen Habits</strong>American Academy of Sleep Medicine (AASM) pediatric sleep consensus (9–12 hrs ages 6–12; 8–10 hrs ages 13–18); NCERT Cyber Safety &amp; Security Guidelines; National Cyber Crime Reporting Portal (cybercrime.gov.in; 1930 specifically for financial cyber fraud).</div>
+        <div class="ev-item"><strong>Module 07 — Exam Readiness &amp; Memory Skills</strong>Dunlosky et al. (2013) Effective Learning Techniques (practice testing &amp; distributed practice); Roediger &amp; Karpicke retrieval practice; NCERT Manodarpan (8448440632).</div>
+        <div class="ev-item"><strong>Module 08 — Strengths &amp; Career Exploration</strong>Whiston et al. (2017) Career Intervention Meta-Analysis; Arulmani (2011) Jiva Cultural Preparedness Approach; Savickas Career Construction Theory (4Cs); Holland RIASEC (exploratory use); NCERT Tamanna (Classes 9–10) &amp; National Career Service (ncs.gov.in).</div>
+        <div class="ev-item"><strong>Module 09 — Anti-Bullying &amp; Upstander Action</strong>Gaffney, Ttofi &amp; Farrington (2019/2021) Global Anti-Bullying Meta-Analysis; Salmivalli Participant Role Theory &amp; KiVa RCT (Garandeau et al., 2022); CBSE Circular No. Acad.-17/2015 (Prevention of Bullying &amp; Ragging in Schools).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: COUNSELLOR & AUTHOR PROFILE
+       ======================================================================== -->
+  <div class="v5-modal-backdrop" id="counsellorModal" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+    <div class="v5-modal">
+      <div class="v5-modal-head">
+        <h3 id="cpTitle">Platform Designer &amp; School Counsellor Profile</h3>
+        <button type="button" class="v5-modal-close" data-close-modal="counsellorModal">Close</button>
+      </div>
+      <div class="v5-modal-body">
+        <h4 style="margin:0 0 6px; color:#174B50; font-size:1.12rem;">B. Bhuvan (Balisetty Bhuvan)</h4>
+        <p style="margin:0 0 12px; color:#445959; font-weight:600;">School Counsellor • M.Sc. Psychology • Diploma in Guidance and Counselling (DCGC, NCERT)</p>
+        <p>MindBridge Counselling Lab was conceptualised and piloted in an Eklavya Model Residential School (EMRS) setting in Andhra Pradesh to address a practical gap in Indian school counselling: making group guidance participatory, culturally grounded, multilingual, and usable on classroom smartboards even where internet connectivity is unreliable.</p>
+        <div class="ev-item">
+          <strong>Professional Scope &amp; Design Ownership</strong>
+          Focused on Tier-1 universal school psychoeducation, adolescent life skills, residential adjustment, child safety awareness, and structured non-diagnostic session documentation. Developed using evidence-based school counselling principles paired with modern web development workflows.
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/balisetty-bhuvan-601b331a4" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+          <a class="btn btn-outline" href="mailto:Bhuvansetty.b@outlook.com">Email: Bhuvansetty.b@outlook.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Existing v4.1 Shared Engine (Auto-loads mindbridge-ui.css, hindi-pack.js, cloud-sync.js, module-patches-v4.js & sw.js) -->
+  <script src="mindbridge-engine.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // -----------------------------------------------------------------------
+      // 1. BILINGUAL FALLBACK HOOK (Works seamlessly alongside mindbridge-engine.js v4.1)
+      // -----------------------------------------------------------------------
+      let localLang = "en";
+      window.toggleLanguage = function () {
+        localLang = localLang === "en" ? "te" : "en";
+        document.querySelectorAll("[data-en][data-te]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + localLang);
+        });
+        const btn = document.getElementById("langBtn");
+        if (btn) btn.textContent = localLang === "en" ? "EN / తెలుగు" : "తెలుగు / EN";
+      };
+
+      // -----------------------------------------------------------------------
+      // 2. FULLSCREEN SMARTBOARD TOGGLE
+      // -----------------------------------------------------------------------
+      const fsBtn = document.getElementById("fullscreenBtn");
+      if (fsBtn) {
+        fsBtn.addEventListener("click", function () {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
+          } else {
+            document.exitFullscreen && document.exitFullscreen().catch(function () {});
+          }
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 3. CLASSROOM TOPIC MATCHER (NAVIGATION AID)
+      // -----------------------------------------------------------------------
+      const TOPIC_MAP = {
+        stress: {
+          text: "Recommended: Module 01 (Stress Lab) for body signals, control sorting, and calm reset.",
+          links: [{ label: "Open Module 01", href: "worksheets/01_stress_lab.html", card: "card-m1" }]
+        },
+        safety: {
+          text: "Recommended: Module 02 (Safe Boundaries & POCSO Shield) for boys' and girls' batches.",
+          links: [{ label: "Open Module 02", href: "worksheets/02_pocso_shield.html", card: "card-m2" }]
+        },
+        hostel: {
+          text: "Recommended: Module 03 (Rooted & Ready) for residential transition and homesickness.",
+          links: [{ label: "Open Module 03", href: "worksheets/03_hostel_resilience.html", card: "card-m3" }]
+        },
+        focus: {
+          text: "Recommended: Module 04 (Focus, Self-Control & Friendship Boundaries) for distraction and trust skills.",
+          links: [{ label: "Open Module 04", href: "worksheets/04_focus_boundaries_trust.html", card: "card-m4" }]
+        },
+        peers: {
+          text: "Recommended for peer and online safety: Module 05 (Peer Pressure), Module 06 (Digital), or Module 09 (Anti-Bullying).",
+          links: [
+            { label: "Module 05", href: "worksheets/05_peer_pressure_refusal.html", card: "card-m5" },
+            { label: "Module 06", href: "worksheets/06_digital_wellbeing.html", card: "card-m6" },
+            { label: "Module 09", href: "worksheets/09_antibullying_upstander.html", card: "card-m9" }
+          ]
+        },
+        study: {
+          text: "Recommended for academic & future clarity: Module 07 (Exam Readiness) or Module 08 (Strengths & Career).",
+          links: [
+            { label: "Module 07", href: "worksheets/07_exam_readiness_memory.html", card: "card-m7" },
+            { label: "Module 08", href: "worksheets/08_strengths_career_exploration.html", card: "card-m8" }
+          ]
+        }
+      };
+
+      const finderResult = document.getElementById("finderResult");
+      document.querySelectorAll(".finder-choice").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".finder-choice").forEach(function (b) { b.classList.remove("selected"); });
+          btn.classList.add("selected");
+          const item = TOPIC_MAP[btn.dataset.topic];
+          if (!item || !finderResult) return;
+
+          const linksHtml = item.links.map(function (l) {
+            return '<a class="finder-launch" href="' + l.href + '">' + l.label + ' &rarr;</a>';
+          }).join("");
+          finderResult.innerHTML = '<p>' + item.text + '</p><div class="finder-result-actions">' + linksHtml + '</div>';
+
+          // Reset filters and subtly highlight matched cards below
+          activeLab = "all";
+          activeBand = "all";
+          applyModuleFilters();
+          document.querySelectorAll(".mod-card").forEach(function (c) { c.classList.remove("highlighted"); });
+          item.links.forEach(function (l) {
+            const card = document.getElementById(l.card);
+            if (card) card.classList.add("highlighted");
+          });
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 4. FOUR WELLBEING LABS + GRADE-BAND FILTERING
+      // -----------------------------------------------------------------------
+      let activeLab = "all";
+      let activeBand = "all";
+
+      function applyModuleFilters() {
+        let shown = 0;
+        document.querySelectorAll(".mod-card").forEach(function (card) {
+          const cardLab = card.dataset.lab || "";
+          const cardBands = (card.dataset.bands || "").split(" ");
+          const matchLab = activeLab === "all" || cardLab === activeLab;
+          const matchBand = activeBand === "all" || cardBands.indexOf(activeBand) !== -1;
+          const visible = matchLab && matchBand;
+          card.classList.toggle("hidden-card", !visible);
+          if (visible) shown += 1;
+        });
+
+        document.querySelectorAll(".lab-pill-card").forEach(function (tab) {
+          const isAct = tab.dataset.labFilter === activeLab;
+          tab.classList.toggle("active", isAct);
+          tab.setAttribute("aria-selected", isAct ? "true" : "false");
+        });
+
+        document.querySelectorAll(".filter-bar .filter-btn").forEach(function (b) {
+          b.classList.toggle("active", b.dataset.band === activeBand);
+        });
+
+        const readout = document.getElementById("filterCountReadout");
+        if (readout) {
+          const labLabel = activeLab === "all" ? "" : " in " + activeLab + " lab";
+          readout.textContent = "Showing " + shown + " of 9 active modules" + labLabel;
+        }
+      }
+
+      document.querySelectorAll(".lab-pill-card").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const clicked = tab.dataset.labFilter;
+          activeLab = activeLab === clicked ? "all" : clicked;
+          applyModuleFilters();
+        });
+      });
+
+      document.querySelectorAll(".filter-bar .filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeBand = btn.dataset.band;
+          if (activeBand === "all") activeLab = "all";
+          applyModuleFilters();
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 5. 30-SECOND ARRIVAL RESET (BREATH PACER + NON-BREATH GROUNDING)
+      // -----------------------------------------------------------------------
+      const breathBtn = document.getElementById("breathToggleBtn");
+      const groundBtn = document.getElementById("groundingModeBtn");
+      const orb = document.getElementById("breathOrb");
+      const phaseEl = document.getElementById("breathPhase");
+      const countEl = document.getElementById("breathCount");
+      const resetInstr = document.getElementById("resetInstruction");
+      let breathTimer = null;
+      let runningBreath = false;
+
+      function stopBreath() {
+        runningBreath = false;
+        if (breathTimer) clearInterval(breathTimer);
+        breathTimer = null;
+        if (orb) orb.className = "breath-visual";
+        if (phaseEl) phaseEl.textContent = "Ready";
+        if (countEl) countEl.textContent = "4s rhythm";
+        if (breathBtn) breathBtn.textContent = "Start 4-4-4 Pacer";
+      }
+
+      if (breathBtn) {
+        breathBtn.addEventListener("click", function () {
+          if (runningBreath) {
+            stopBreath();
+            return;
+          }
+          runningBreath = true;
+          breathBtn.textContent = "Stop Pacer";
+          const steps = [
+            { cls: "inhale", label: "Breathe In", sec: 4 },
+            { cls: "hold", label: "Hold Gently", sec: 4 },
+            { cls: "exhale", label: "Breathe Out", sec: 4 }
+          ];
+          let sIdx = 0;
+          let rem = 4;
+
+          function tick() {
+            const st = steps[sIdx];
+            orb.className = "breath-visual " + st.cls;
+            phaseEl.textContent = st.label;
+            countEl.textContent = rem + "s";
+            rem -= 1;
+            if (rem <= 0) {
+              sIdx = (sIdx + 1) % steps.length;
+              rem = steps[sIdx].sec;
+            }
+          }
+          tick();
+          breathTimer = setInterval(tick, 1000);
+        });
+      }
+
+      if (groundBtn) {
+        groundBtn.addEventListener("click", function () {
+          stopBreath();
+          if (resetInstr) {
+            resetInstr.textContent = "5-4-3-2-1 Sensory Grounding (Non-Breath Option): Quietly notice 5 things you can see in the room, 4 surfaces you can feel (desk, chair, floor), 3 sounds around you, 2 scents or fresh air cues, and 1 calm goal for this period.";
+          }
+          if (phaseEl) phaseEl.textContent = "5-4-3-2-1";
+          if (countEl) countEl.textContent = "Sensory focus";
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 6. FLEXIBLE SCHOOL-CONTEXT TERM FRAMEWORK (ZERO PLACEHOLDER BRACKETS)
+      // -----------------------------------------------------------------------
+      const SCHOOL_PLANS = {
+        emrs: [
+          { n: "1", title: "Term 1 — Arrival & Belonging", timing: "Scheduled per residential academic calendar", desc: "Module 03 (Hostel Adjustment) & Module 02 (POCSO Shield) for incoming and returning hostel cohorts." },
+          { n: "2", title: "Term 2 — Regulation & Safety", timing: "Mid-year residential review window", desc: "Module 01 (Stress Lab), Module 04 (Focus & Boundaries), and Module 09 (Anti-Bullying)." },
+          { n: "3", title: "Term 3 — Peer Resilience & Habits", timing: "Pre-examination preparation phase", desc: "Module 05 (Peer Pressure & Substance Refusal) and Module 06 (Digital Wellbeing & Sleep)." },
+          { n: "4", title: "Term 4 — Exams & Future Pathways", timing: "Board & annual assessment window", desc: "Module 07 (Exam Readiness & Memory) and Module 08 (Strengths & Career Exploration for Classes 9–12)." }
+        ],
+        apreis: [
+          { n: "1", title: "Phase 1 — Campus Settling", timing: "Aligned to AP residential opening schedule", desc: "Module 03 (Rooted & Ready) & Module 02 (Safe Boundaries) in bilingual English / Telugu batches." },
+          { n: "2", title: "Phase 2 — Attention & Peer Harmony", timing: "First formative assessment cycle", desc: "Module 04 (Focus & Self-Control) and Module 09 (Anti-Bullying & Upstander Action)." },
+          { n: "3", title: "Phase 3 — Healthy Choices", timing: "Second academic quarter", desc: "Module 01 (Stress Lab), Module 05 (Peer Pressure Refusal), and Module 06 (Digital Balance)." },
+          { n: "4", title: "Phase 4 — SSC / Inter Readiness", timing: "Pre-final & board preparation window", desc: "Module 07 (Exam Memory Skills) and Module 08 (Career Exploration & Polytechnic/Degree Pathways)." }
+        ],
+        kvs: [
+          { n: "1", title: "Quarter 1 — Safety & Climate", timing: "Aligned to CBSE term calendar", desc: "Module 02 (POCSO Shield) and Module 09 (CBSE Acad.-17/2015 Anti-Bullying) across middle & secondary sections." },
+          { n: "2", title: "Quarter 2 — Emotional & Focus Skills", timing: "Mid-term pastoral periods", desc: "Module 01 (Stress Lab) and Module 04 (Focus, Self-Control & Friendship Boundaries)." },
+          { n: "3", title: "Quarter 3 — Digital & Peer Agency", timing: "Post-autumn term periods", desc: "Module 06 (Digital Wellbeing) and Module 05 (Peer Pressure & Substance Refusal)." },
+          { n: "4", title: "Quarter 4 — Boards & Stream Clarity", timing: "Pre-board & Tamanna window", desc: "Module 07 (Exam Readiness) and Module 08 (Strengths & Career Exploration with NCERT Tamanna)." }
+        ],
+        zphs: [
+          { n: "1", title: "Stage 1 — Foundation Safety", timing: "Scheduled per state school timetable", desc: "Module 02 (POCSO Rights) and Module 09 (Respectful Classrooms) using bilingual smartboard prompts." },
+          { n: "2", title: "Stage 2 — Everyday Stress & Focus", timing: "Mid-year guidance periods", desc: "Module 01 (Stress Lab) and Module 04 (Classroom Focus & Friendship Boundaries)." },
+          { n: "3", title: "Stage 3 — Youth Protection", timing: "Adolescence Education periods", desc: "Module 05 (Peer Pressure & NMBA Refusal) and Module 06 (Responsible Mobile & Cyber Safety)." },
+          { n: "4", title: "Stage 4 — SSC Exams & Careers", timing: "Pre-examination & transition phase", desc: "Module 07 (Exam Memory Skills) and Module 08 (Careers, ITI/Polytechnic, and NSP Scholarships)." }
+        ]
+      };
+
+      const termGrid = document.getElementById("termGrid");
+      function renderSchoolPlan(key) {
+        const rows = SCHOOL_PLANS[key] || SCHOOL_PLANS.emrs;
+        if (!termGrid) return;
+        termGrid.innerHTML = rows.map(function (r) {
+          return '<div class="term-card">' +
+            '<span class="term-num">' + r.n + '</span>' +
+            '<h3>' + r.title + '</h3>' +
+            '<span class="term-timing">' + r.timing + '</span>' +
+            '<p>' + r.desc + '</p>' +
+          '</div>';
+        }).join("");
+      }
+
+      document.querySelectorAll(".context-tabs .filter-btn").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".context-tabs .filter-btn").forEach(function (t) {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          renderSchoolPlan(tab.dataset.school);
+        });
+      });
+      renderSchoolPlan("emrs");
+
+      // -----------------------------------------------------------------------
+      // 7. MODAL CONTROLS & CRISIS SOP BRIDGE
+      // -----------------------------------------------------------------------
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("open");
+      }
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("open");
+      }
+
+      [
+        ["openQuickStartBtn", "quickStartModal"],
+        ["heroGuideBtn", "quickStartModal"],
+        ["footerGuideBtn", "quickStartModal"],
+        ["openEvidenceBtn", "evidenceModal"],
+        ["openEvidenceCardBtn", "evidenceModal"],
+        ["footerEvidenceBtn", "evidenceModal"],
+        ["openCounsellorBtn", "counsellorModal"],
+        ["footerCounsellorBtn", "counsellorModal"]
+      ].forEach(function (pair) {
+        const trigger = document.getElementById(pair[0]);
+        if (trigger) trigger.addEventListener("click", function () { openModal(pair[1]); });
+      });
+
+      document.querySelectorAll("[data-close-modal]").forEach(function (btn) {
+        btn.addEventListener("click", function () { closeModal(btn.dataset.closeModal); });
+      });
+
+      document.querySelectorAll(".v5-modal-backdrop").forEach(function (ov) {
+        ov.addEventListener("click", function (e) {
+          if (e.target === ov) ov.classList.remove("open");
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".v5-modal-backdrop.open").forEach(function (m) { m.classList.remove("open"); });
+        }
+      });
+
+      const crisisCardBtn = document.getElementById("openCrisisCardBtn");
+      if (crisisCardBtn) {
+        crisisCardBtn.addEventListener("click", function () {
+          if (window.MindBridgeEngine && typeof window.MindBridgeEngine.openCrisisSOP === "function") {
+            window.MindBridgeEngine.openCrisisSOP();
+          } else {
+            alert("Immediate Indian Helplines: Childline 1098 | Tele-MANAS 14416 | Emergency / Police 112 | National Cyber Portal cybercrime.gov.in.");
+          }
+        });
+      }
+
+      // Sync vault counter on load even before engine finishes async checks
+      try {
+        const raw = localStorage.getItem("mindbridge_sessions_v2");
+        if (raw) {
+          const arr = JSON.parse(raw);
+          const badge = document.getElementById("vaultCountBadge");
+          if (badge && Array.isArray(arr)) badge.textContent = String(arr.length);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
