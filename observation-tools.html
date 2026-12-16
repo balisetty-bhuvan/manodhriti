@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observation &amp; Referral Forms Library — MindBridge Counselling Lab (v5.0)</title>
+  <meta name="description" content="Printable, photocopy-ready non-diagnostic school observation, referral, hostel adjustment, parent consultation, and student reflection forms for Indian schools — zero browser PII storage." />
+  <meta name="author" content="B. Bhuvan, School Counsellor, M.Sc. Psychology, DCGC (NCERT)" />
+  <meta name="theme-color" content="#174B50" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mindbridge-theme-v5.css" />
+  <style>
+    /* ========================================================================
+       OBSERVATION & PRINTABLE FORMS LIBRARY (v5.0)
+       On-screen calm v5.0 interface + crisp ink-saving B&W A4 print output.
+       ======================================================================== */
+    .obs-hero {
+      padding: 26px 0 18px;
+    }
+
+    .obs-hero-card {
+      background: var(--mb-teal-deep);
+      color: #FFFFFF;
+      border-radius: var(--mb-radius-lg);
+      padding: 26px 30px;
+      box-shadow: var(--mb-shadow-md);
+    }
+
+    .obs-hero-card h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      line-height: 1.2;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .obs-hero-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #DCECE9;
+      max-width: 72ch;
+    }
+
+    /* 3-Tier Assessment Distinction Strip */
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .tier-card {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-border);
+      border-top: 4px solid var(--mb-teal-mid);
+      border-radius: var(--mb-radius-md);
+      padding: 14px 16px;
+      font-size: 0.84rem;
+    }
+    .tier-card.tier-excluded {
+      border-top-color: var(--mb-coral);
+      background: var(--mb-ivory);
+    }
+    .tier-card strong {
+      display: block;
+      color: var(--mb-teal-deep);
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+    .tier-card span {
+      color: var(--mb-ink-muted);
+      line-height: 1.48;
+      display: block;
+    }
+
+    /* Ephemeral Print Header Customiser */
+    .customiser-bar {
+      background: var(--mb-surface);
+      border: 1px solid var(--mb-border);
+      border-radius: var(--mb-radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .c-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .c-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--mb-teal-deep);
+    }
+    .c-input {
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--mb-border-strong);
+      font-size: 0.86rem;
+      font-family: inherit;
+      color: var(--mb-ink);
+      background: #FFFFFF;
+    }
+
+    /* 6 Form Selector Tabs */
+    .form-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .form-tab {
+      text-align: left;
+      background: var(--mb-surface);
+      border: 1.5px solid var(--mb-border);
+      border-radius: var(--mb-radius-md);
+      padding: 13px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .form-tab:hover {
+      background: var(--mb-teal-soft);
+      border-color: var(--mb-teal-mid);
+    }
+    .form-tab.active {
+      background: var(--mb-teal-deep);
+      border-color: var(--mb-teal-deep);
+      color: #FFFFFF;
+    }
+    .ft-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--mb-teal-mid);
+    }
+    .form-tab.active .ft-num {
+      color: var(--mb-amber);
+    }
+    .form-tab strong {
+      font-size: 0.92rem;
+      color: var(--mb-ink);
+    }
+    .form-tab.active strong {
+      color: #FFFFFF;
+    }
+    .form-tab span.ft-sub {
+      font-size: 0.76rem;
+      color: var(--mb-ink-muted);
+    }
+    .form-tab.active span.ft-sub {
+      color: #DCECE9;
+    }
+
+    /* Printable A4 Sheet Preview Container */
+    .sheet-frame {
+      background: #FFFFFF;
+      border: 1.5px solid var(--mb-border-strong);
+      border-radius: var(--mb-radius-md);
+      padding: 30px 34px;
+      box-shadow: var(--mb-shadow-md);
+      margin-bottom: 36px;
+      color: #111827;
+    }
+
+    .sheet-panel {
+      display: none;
+    }
+    .sheet-panel.active {
+      display: block;
+    }
+
+    .sheet-letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2.5px solid #174B50;
+      margin-bottom: 16px;
+    }
+    .sheet-letterhead h2 {
+      margin: 0 0 3px;
+      font-size: 1.25rem;
+      color: #174B50;
+    }
+    .sheet-letterhead p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #374151;
+    }
+    .sheet-code-box {
+      border: 1.5px solid #174B50;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      text-align: right;
+      min-width: 170px;
+      background: #F9FAFB;
+    }
+    .sheet-code-box strong {
+      display: block;
+      color: #174B50;
+      margin-bottom: 3px;
+    }
+
+    .sheet-warning {
+      background: #FBF4E2;
+      border: 1px solid #C89B3C;
+      border-left: 4px solid #174B50;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      color: #1F2937;
+    }
+
+    .sheet-sec-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #174B50;
+      background: #E9F2EF;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 16px 0 10px;
+    }
+
+    .meta-fill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .fill-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #9CA3AF;
+    }
+    .fill-line strong {
+      white-space: nowrap;
+      color: #111827;
+      font-size: 0.82rem;
+    }
+    .fill-line span {
+      flex: 1;
+      color: #6B7280;
+      font-size: 0.8rem;
+    }
+
+    .chk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 16px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+    .chk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .box-sq {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #1F2937;
+      border-radius: 2px;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    table.obs-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+    table.obs-matrix th,
+    table.obs-matrix td {
+      border: 1px solid #9CA3AF;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    table.obs-matrix th {
+      background: #F3F4F6;
+      color: #111827;
+      font-weight: 700;
+    }
+    table.obs-matrix td.ctr,
+    table.obs-matrix th.ctr {
+      text-align: center;
+      width: 78px;
+    }
+
+    .write-lines {
+      border: 1px solid #9CA3AF;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .write-lines p {
+      margin: 0 0 18px;
+      border-bottom: 1px dotted #9CA3AF;
+      min-height: 18px;
+      font-size: 0.8rem;
+      color: #4B5563;
+    }
+    .write-lines p:last-child {
+      margin-bottom: 2px;
+    }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1.5px solid #D1D5DB;
+      font-size: 0.8rem;
+    }
+    .sig-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sig-slot span {
+      border-top: 1px solid #374151;
+      padding-top: 4px;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    .sheet-footer-note {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #E5E7EB;
+      font-size: 0.74rem;
+      color: #4B5563;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Paper Backup Slip Grid (Form 6) */
+    .slip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .anon-slip {
+      border: 1.5px dashed #374151;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      break-inside: avoid;
+    }
+    .anon-slip strong {
+      display: block;
+      color: #174B50;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+    }
+    .scale-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 3px;
+      margin: 6px 0 8px;
+    }
+    .scale-bubble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border: 1px solid #1F2937;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1020px) {
+      .tier-strip { grid-template-columns: 1fr; }
+      .customiser-bar { grid-template-columns: 1fr 1fr; }
+      .form-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .customiser-bar { grid-template-columns: 1fr; }
+      .form-tabs { grid-template-columns: 1fr; }
+      .meta-fill-grid, .chk-grid, .sig-row, .slip-grid { grid-template-columns: 1fr; }
+      .sheet-frame { padding: 18px 16px; }
+    }
+
+    @media print {
+      .site-header, .utility-strip, .obs-hero, .tier-strip, .customiser-bar, .form-tabs, .no-print {
+        display: none !important;
+      }
+      body { background: #FFFFFF; color: #000000; }
+      .container { max-width: 100%; padding: 0; }
+      .sheet-frame {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+      }
+      .sheet-letterhead { border-bottom-color: #000000; }
+      .sheet-letterhead h2, .sheet-sec-title, .sheet-code-box strong { color: #000000; }
+      .sheet-sec-title { background: #EDEDED; border: 1px solid #000000; }
+      .sheet-warning { background: #FFFFFF; border: 1px solid #000000; border-left: 4px solid #000000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to printable forms</a>
+
+  <!-- ========================================================================
+       TWO-TIER COLLISION-FREE HEADER
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-main">
+      <a href="index.html" class="brand-lockup" aria-label="Return to MindBridge Homepage">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-en="MindBridge Observation &amp; Forms Library" data-te="మైండ్‌బ్రిడ్జ్ పరిశీలన &amp; రిఫరల్ ఫారాలు">MindBridge Observation &amp; Forms Library</strong>
+          <span data-en="Photocopy-Ready Non-Diagnostic School Tools (A4 Print)" data-te="ముద్రించదగిన పాఠశాల పరిశీలన &amp; రిఫరల్ ఫారాలు (A4)">Photocopy-Ready Non-Diagnostic School Tools (A4 Print)</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Forms Navigation">
+        <a class="nav-link" href="index.html" data-en="&larr; All Wellbeing Labs" data-te="&larr; అన్ని మాడ్యూల్స్">&larr; All Wellbeing Labs</a>
+        <a class="nav-link" href="dashboard.html" data-en="Counsellor Workspace" data-te="కౌన్సెలర్ వర్క్‌స్పేస్">Counsellor Workspace</a>
+        <a class="nav-link" href="safeguarding-guide.html" data-en="Safeguarding Guide" data-te="భద్రతా గైడ్">Safeguarding Guide</a>
+        <button type="button" class="nav-link workspace-pill" onclick="window.print()" data-en="Print Active Form (A4)" data-te="ఈ ఫారం ప్రింట్ (A4)">Print Active Form (A4)</button>
+      </nav>
+    </div>
+
+    <div class="utility-strip">
+      <div class="container utility-inner">
+        <span class="utility-label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span data-en="Print &amp; Facilitator Controls" data-te="ప్రింట్ &amp; ఫెసిలిటేటర్ నియంత్రణలు">Print &amp; Facilitator Controls</span>
+        </span>
+        <div class="nav-actions" role="toolbar" aria-label="Language, Display, Offline and Crisis Controls">
+          <button type="button" class="util-btn" id="langBtn" onclick="toggleLanguage()">EN / తెలుగు</button>
+          <button type="button" class="util-btn" id="fullscreenBtn" data-en="Fullscreen" data-te="ఫుల్ స్క్రీన్">Fullscreen</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="container">
+    <!-- Hero -->
+    <section class="obs-hero">
+      <div class="obs-hero-card">
+        <span class="finder-head-tag" data-en="Paper-First Privacy • Ink-Saving B&amp;W A4 Print • Zero Browser PII" data-te="కాగితపు రిజిస్టర్ భద్రత • A4 ప్రింట్ • జీరో-PII">
+          Paper-First Privacy • Ink-Saving B&amp;W A4 Print • Zero Browser PII
+        </span>
+        <h1 data-en="Non-Diagnostic Observation &amp; Referral Forms Library" data-te="పాఠశాల పరిశీలన &amp; రిఫరల్ ఫారాల గ్రంథాలయం">
+          Non-Diagnostic Observation &amp; Referral Forms Library
+        </h1>
+        <p data-en="Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online." data-te="ఉపాధ్యాయులు, హాస్టల్ వార్డెన్లు, తల్లిదండ్రులు మరియు విద్యార్థుల కోసం ఆరు ముద్రించదగిన ఫారాలు — సురక్షిత పాఠశాల రిజిస్టర్‌లో భద్రపరచడానికి.">
+          Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online.
+        </p>
+      </div>
+    </section>
+
+    <!-- Honest 3-Tier Assessment Distinction -->
+    <div class="tier-strip no-print" role="note" aria-label="Distinction between observation tools and clinical tests">
+      <div class="tier-card">
+        <strong>1. Classroom &amp; Hostel Observation (Included Here)</strong>
+        <span>Structured behavioural cues to notice attendance, focus habits, peer belonging, and strengths in everyday school environments.</span>
+      </div>
+      <div class="tier-card">
+        <strong>2. Informal Needs &amp; Support Forms (Included Here)</strong>
+        <span>Practical referral, parent consultation, and student reflection templates to plan Tier-1/Tier-2 school guidance and follow-up.</span>
+      </div>
+      <div class="tier-card tier-excluded">
+        <strong>3. Standardised Clinical / Psychometric Tests (Excluded)</strong>
+        <span>Formal diagnostic scales require qualified clinical training, publisher licensing, and validated norms—never reproduced or implied here.</span>
+      </div>
+    </div>
+
+    <!-- Ephemeral School Header Customiser (For Printing Clean Blank Forms) -->
+    <div class="customiser-bar no-print" role="region" aria-label="Customise printed school header">
+      <div class="c-field">
+        <label for="inpSchool">School Name (Printed on Header)</label>
+        <input type="text" id="inpSchool" class="c-input" placeholder="e.g., EMRS, Gangaraju Madugula" value="Eklavya Model Residential School (EMRS)" />
+      </div>
+      <div class="c-field">
+        <label for="inpYear">Academic Year</label>
+        <input type="text" id="inpYear" class="c-input" value="2026–27" />
+      </div>
+      <div class="c-field">
+        <label for="inpCounsellor">Counsellor / Guidance Cell</label>
+        <input type="text" id="inpCounsellor" class="c-input" value="School Counselling &amp; Guidance Cell" />
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()" style="min-height:40px; padding:8px 18px; font-size:0.86rem;">Print Active Form</button>
+    </div>
+
+    <!-- 6 Form Selector Tabs -->
+    <div class="form-tabs no-print" role="tablist" aria-label="Select printable form">
+      <button type="button" class="form-tab active" data-form="referral" role="tab" aria-selected="true">
+        <span class="ft-num">Form 01</span>
+        <strong>Confidential Student Referral Form</strong>
+        <span class="ft-sub">Teacher / Warden / Staff &rarr; Counsellor</span>
+      </button>
+
+      <button type="button" class="form-tab" data-form="classroom" role="tab" aria-selected="false">
+        <span class="ft-num">Form 02</span>
+        <strong>Classroom Attention &amp; Environment</strong>
+        <span class="ft-sub">Non-diagnostic teacher observation</span>
+      </button>
+
+      <button type="button" class="form-tab" data-form="hostel" role="tab" aria-selected="false">
+        <span class="ft-num">Form 03</span>
+        <strong>Hostel Adjustment Observation</strong>
+        <span class="ft-sub">Warden / Matron residential check</span>
+      </button>
+
+      <button type="button" class="form-tab" data-form="student" role="tab" aria-selected="false">
+        <span class="ft-num">Form 04</span>
+        <strong>Student Strengths &amp; Support Sheet</strong>
+        <span class="ft-sub">Classes 6–12 self-reflection</span>
+      </button>
+
+      <button type="button" class="form-tab" data-form="parent" role="tab" aria-selected="false">
+        <span class="ft-num">Form 05</span>
+        <strong>Parent / Guardian Consultation</strong>
+        <span class="ft-sub">PTM &amp; home-school support plan</span>
+      </button>
+
+      <button type="button" class="form-tab" data-form="slips" role="tab" aria-selected="false">
+        <span class="ft-num">Form 06</span>
+        <strong>Private Anonymous 0–10 Paper Slips</strong>
+        <span class="ft-sub">4-per-page matched code slips for class</span>
+      </button>
+    </div>
+
+    <!-- ======================================================================
+         PRINTABLE SHEET CONTAINER (ONLY ACTIVE FORM PRINTS)
+         ====================================================================== -->
+    <div class="sheet-frame" id="printableSheet">
+
+      <!-- ====================================================================
+           FORM 01: CONFIDENTIAL STUDENT REFERRAL FORM
+           ==================================================================== -->
+      <article id="form-referral" class="sheet-panel active">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>CONFIDENTIAL STUDENT REFERRAL FORM</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Assigned Case Code</strong>
+            <span>MB-2026-_________</span>
+          </div>
+        </div>
+
+        <div class="sheet-warning">
+          <strong>Safeguarding &amp; Confidentiality Notice:</strong> Hand this completed form directly to the School Counsellor in a folded/sealed envelope—never photograph it onto WhatsApp. <b>Do NOT write suspected abuse/POCSO disclosure details or acute self-harm disclosures on a general referral form:</b> escalate those immediately in person to the Principal / Safeguarding Lead per POCSO Section 19 (SJPU / Local Police) &amp; Childline 1098.
+        </div>
+
+        <div class="sheet-sec-title">Section A — Referral &amp; Student Details (Kept in Locked Physical Register)</div>
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Date:</strong><span>____ / ____ / 202__</span></div>
+          <div class="fill-line"><strong>Referred By (Name &amp; Role):</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Student Name:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Class / Section &amp; Hostel:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Referral Source:</strong><span>[ ] Teacher &nbsp; [ ] Warden &nbsp; [ ] Parent &nbsp; [ ] Self</span></div>
+          <div class="fill-line"><strong>Priority:</strong><span>[ ] Routine &nbsp; [ ] Prompt (48h) &nbsp; [ ] Urgent (Today)</span></div>
+        </div>
+
+        <div class="sheet-sec-title">Section B — Observable Support Areas (Tick All That Apply — Non-Diagnostic)</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Academic &amp; Study:</strong> Sudden drop in classwork, exam fear, difficulty organising revision</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Emotional Wellbeing:</strong> Noticeable sadness, frequent worry, tearfulness, or withdrawal</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Focus &amp; Self-Control:</strong> Frequent restlessness, impulsive conflicts, or zoning out in class</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Peer &amp; Social:</strong> Isolation, repeated teasing/bullying, or friendship distress</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Hostel Adjustment:</strong> Persistent homesickness, disturbed sleep, or skipping mess meals</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Career / Stream Clarity:</strong> Confusion about Class 10/12 streams, subjects, or pathways</span></div>
+        </div>
+
+        <div class="sheet-sec-title">Section C — Brief Factual Observations &amp; Student Strengths</div>
+        <div class="write-lines">
+          <p>Observed pattern &amp; duration (factual only — avoid diagnostic labels):</p>
+          <p></p>
+          <p>Student strengths, interests, or adults they connect well with:</p>
+          <p></p>
+        </div>
+
+        <div class="sheet-sec-title">Section D — Counsellor Action &amp; Coded Tracker Cross-Reference</div>
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Date Received:</strong><span>____ / ____ / 202__</span></div>
+          <div class="fill-line"><strong>Initial Check-In Date:</strong><span>____ / ____ / 202__</span></div>
+          <div class="fill-line"><strong>Status:</strong><span>[ ] Scheduled &nbsp; [ ] Ongoing &nbsp; [ ] External Ref. &nbsp; [ ] Closed</span></div>
+          <div class="fill-line"><strong>Next Follow-Up Date:</strong><span>____ / ____ / 202__</span></div>
+        </div>
+
+        <div class="sig-row">
+          <div class="sig-slot"><span>Referring Staff Signature</span></div>
+          <div class="sig-slot"><span>School Counsellor Signature</span></div>
+          <div class="sig-slot"><span>Principal (Only if Escalated)</span></div>
+        </div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 01 (Sync code only to Counsellor Workspace)</span>
+          <span>Confidential — Store in Locked Physical School Register</span>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           FORM 02: CLASSROOM ATTENTION & LEARNING ENVIRONMENT OBSERVATION
+           ==================================================================== -->
+      <article id="form-classroom" class="sheet-panel">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>CLASSROOM ATTENTION &amp; LEARNING ENVIRONMENT OBSERVATION</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Non-Diagnostic Guide</strong>
+            <span>Code: ______________</span>
+          </div>
+        </div>
+
+        <div class="sheet-warning">
+          <strong>Scope Note:</strong> This structured observation helps teachers and counsellors identify practical classroom supports (seating, chunked instructions, study routines). It is <b>NOT</b> a clinical screening for ADHD or learning disabilities.
+        </div>
+
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Date &amp; Period:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Subject &amp; Class:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Observer Name &amp; Role:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Student Code / Ref:</strong><span>_________________________</span></div>
+        </div>
+
+        <div class="sheet-sec-title">Part 1 — Classroom Participation &amp; Task Observations</div>
+        <table class="obs-matrix">
+          <thead>
+            <tr>
+              <th>Observable Classroom Behaviour</th>
+              <th class="ctr">Rarely</th>
+              <th class="ctr">Sometimes</th>
+              <th class="ctr">Often</th>
+              <th>Helpful Context / Trigger</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Begins written or group tasks within 2–3 minutes of instruction</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td>Follows multi-step verbal instructions without needing repetition</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td>Maintains focus during 10–15 minutes of quiet reading/writing</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td>Shifts smoothly between activities (e.g., lecture &rarr; notebook work)</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td>Participates comfortably in pair or small-group activities</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td>Shows visible signs of fatigue, headache, or restlessness</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sheet-sec-title">Part 2 — Learning Environment Factors &amp; Strengths</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span>Seating near window/door or noisy peers increases distraction</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Performs noticeably better with visual diagrams / smartboard cues</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Possible vision or hearing check recommended (squinting/leaning in)</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Responds well to encouraging feedback and structured checklists</span></div>
+        </div>
+
+        <div class="write-lines">
+          <p>Observed student strengths &amp; classroom adjustments to try for 2 weeks:</p>
+          <p></p>
+          <p></p>
+        </div>
+
+        <div class="sig-row">
+          <div class="sig-slot"><span>Teacher / Observer Signature</span></div>
+          <div class="sig-slot"><span>School Counsellor Review</span></div>
+          <div class="sig-slot"><span>2-Week Review Date</span></div>
+        </div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 02 (Non-Diagnostic Observation)</span>
+          <span>Confidential — File in School Support Folder</span>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           FORM 03: HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION (WARDEN)
+           ==================================================================== -->
+      <article id="form-hostel" class="sheet-panel">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Warden / Matron Tool</strong>
+            <span>Code: ______________</span>
+          </div>
+        </div>
+
+        <div class="sheet-warning">
+          <strong>Residential Care Purpose:</strong> Designed for EMRS, APREIS, and Gurukulam hostel wardens/matrons to spot early adjustment needs calmly without scolding or public singling-out. Pair with <b>Module 03 (Rooted &amp; Ready)</b>.
+        </div>
+
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Date:</strong><span>____ / ____ / 202__</span></div>
+          <div class="fill-line"><strong>Hostel Block &amp; Room:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Warden / Matron Name:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Student Ref / Class:</strong><span>_________________________</span></div>
+        </div>
+
+        <div class="sheet-sec-title">Daily Residential Routine &amp; Wellbeing Indicators</div>
+        <table class="obs-matrix">
+          <thead>
+            <tr>
+              <th>Residential Domain</th>
+              <th class="ctr">Settled</th>
+              <th class="ctr">Mild Dip</th>
+              <th class="ctr">Needs Check-In</th>
+              <th>Brief Factual Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Sleep &amp; Morning Wake-Up:</strong> Sleeps on time, wakes without chronic exhaustion</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td><strong>Mess &amp; Nutrition:</strong> Attends meals regularly, eats adequately</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td><strong>Evening Study Hour:</strong> Settles into prep without frequent distress or drift</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td><strong>Dormitory Peer Belonging:</strong> Has at least 1–2 friendly peers; no teasing/exclusion</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td><strong>Post-Visit / Phone Call Recovery:</strong> Recovers smoothly after talking with home</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+            <tr><td><strong>Personal Hygiene &amp; Health:</strong> Regular care; no frequent unexplained sick-bay visits</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td class="ctr">&square;</td><td></td></tr>
+          </tbody>
+        </table>
+
+        <div class="sheet-sec-title">Protective Anchors &amp; Recommended Support</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span>Enjoys sports, music, drawing, or campus club activities</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Assign a supportive senior buddy / peer mentor in dormitory</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Schedule calm 1-on-1 check-in with School Counsellor</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Arrange scheduled reassuring call with parents</span></div>
+        </div>
+
+        <div class="write-lines">
+          <p>Additional supportive observations from Warden / Matron:</p>
+          <p></p>
+        </div>
+
+        <div class="sig-row">
+          <div class="sig-slot"><span>Hostel Warden / Matron</span></div>
+          <div class="sig-slot"><span>School Counsellor</span></div>
+          <div class="sig-slot"><span>Follow-Up Date</span></div>
+        </div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 03 (Residential Adjustment Support)</span>
+          <span>Confidential — Hand Directly to School Counsellor</span>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           FORM 04: STUDENT STRENGTHS, INTERESTS & SUPPORT REFLECTION SHEET
+           ==================================================================== -->
+      <article id="form-student" class="sheet-panel">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>MY STRENGTHS, HABITS &amp; SUPPORT CHECK-IN (CLASSES 6–12)</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Student Reflection</strong>
+            <span>Not a Test / No Marks</span>
+          </div>
+        </div>
+
+        <div class="sheet-warning">
+          <strong>To the Student:</strong> This is NOT an exam and there are no right or wrong answers. Your counsellor uses this sheet to understand your strengths, study style, and how the school can support you better.
+        </div>
+
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Name (or Code if Anonymous):</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Class &amp; Section:</strong><span>_________________________</span></div>
+        </div>
+
+        <div class="sheet-sec-title">1. Things I Enjoy &amp; Feel Good At (Tick Any That Fit You)</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span>Solving maths, puzzles, or science experiments</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Drawing, craft, music, singing, or dance</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Sports, athletics, yoga, or outdoor teamwork</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Helping friends, listening, or organising events</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Building, fixing things, computers, or hands-on work</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Reading stories, writing, or speaking on stage</span></div>
+        </div>
+
+        <div class="sheet-sec-title">2. Areas Where I Would Like Practical Tips This Term</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span>Managing exam stress or nervousness</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Staying focused during class and evening study</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Remembering answers better for tests</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Handling peer pressure, teasing, or conflicts</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Adjusting to hostel life / missing home</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span>Choosing subjects, streams, or future careers</span></div>
+        </div>
+
+        <div class="sheet-sec-title">3. My Support Circle &amp; One Goal This Month</div>
+        <div class="write-lines">
+          <p>One adult on campus I feel comfortable talking to (teacher, warden, counsellor, coach):</p>
+          <p>One small habit I want to build this month (sleep, revision, calm breathing, sports):</p>
+          <p>Anything else I would like my counsellor to know (optional):</p>
+        </div>
+
+        <div class="chk-row" style="font-size:0.86rem; font-weight:600; margin-top:8px;">
+          <span class="box-sq"></span>
+          <span>I would like to have a quiet, private 1-on-1 chat with the School Counsellor this week.</span>
+        </div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 04 (Student Self-Reflection)</span>
+          <span>Indian Helplines: Childline 1098 &bull; Tele-MANAS 14416 &bull; NCERT Manodarpan 8448440632</span>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           FORM 05: PARENT / GUARDIAN CONSULTATION SUMMARY FORM
+           ==================================================================== -->
+      <article id="form-parent" class="sheet-panel">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>PARENT / GUARDIAN CONSULTATION &amp; SUPPORT PLAN</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Consultation Record</strong>
+            <span>Code: ______________</span>
+          </div>
+        </div>
+
+        <div class="meta-fill-grid">
+          <div class="fill-line"><strong>Date &amp; Mode:</strong><span>____/____/202__ &nbsp; [ ] In-Person &nbsp; [ ] Phone</span></div>
+          <div class="fill-line"><strong>Parent / Guardian Name &amp; Relation:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Student Name &amp; Class:</strong><span>_________________________</span></div>
+          <div class="fill-line"><strong>Counsellor / Teacher Present:</strong><span>_________________________</span></div>
+        </div>
+
+        <div class="sheet-sec-title">1. Home Routine &amp; Wellbeing Snapshot (AASM Age-Appropriate Sleep Check)</div>
+        <div class="chk-grid">
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Sleep Routine:</strong> Ages 6–12 need 9–12 hrs; Ages 13–18 need 8–10 hrs</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Screen Habits:</strong> Phone/TV kept off during meals &amp; 45 min before sleep</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Physical Health:</strong> Recent check-up / vision / appetite / fatigue noted</span></div>
+          <div class="chk-row"><span class="box-sq"></span><span><strong>Family Strengths:</strong> Encouraging home conversations &amp; realistic expectations</span></div>
+        </div>
+
+        <div class="sheet-sec-title">2. Parent's Perspective &amp; Student Strengths at Home</div>
+        <div class="write-lines">
+          <p>Key concerns or changes noticed by the family (factual summary):</p>
+          <p></p>
+          <p>What helps the student feel calm, motivated, and confident at home:</p>
+          <p></p>
+        </div>
+
+        <div class="sheet-sec-title">3. Agreed Joint Support Steps (Next 2–4 Weeks)</div>
+        <div class="write-lines">
+          <p>School / Hostel Action:</p>
+          <p>Home / Parent Action:</p>
+          <p>External / Medical Referral Agreed (if applicable — DMHP / Tele-MANAS 14416 / Doctor):</p>
+        </div>
+
+        <div class="sig-row">
+          <div class="sig-slot"><span>Parent / Guardian Signature</span></div>
+          <div class="sig-slot"><span>School Counsellor Signature</span></div>
+          <div class="sig-slot"><span>Next Review Date</span></div>
+        </div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 05 (Parent Consultation Summary)</span>
+          <span>Confidential — Store in Locked School Counselling File</span>
+        </div>
+      </article>
+
+      <!-- ====================================================================
+           FORM 06: PRIVATE ANONYMOUS 0-10 MATCHED-CODE PAPER SLIPS (4 PER PAGE)
+           ==================================================================== -->
+      <article id="form-slips" class="sheet-panel">
+        <div class="sheet-letterhead">
+          <div>
+            <h2>PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)</h2>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; Use for sensitive modules (Stress, POCSO, Hostel, Bullying) or matched-code Pre/Post analysis</p>
+          </div>
+          <div class="sheet-code-box">
+            <strong>Zero-PII Classroom Slip</strong>
+            <span>Do NOT Write Name</span>
+          </div>
+        </div>
+
+        <div class="sheet-warning">
+          <strong>How to Use for Valid Matched Pre/Post Data (n &ge; 10):</strong> Hand one slip to each student at Stage 1. Ask them to invent a <b>4-character secret code</b> (e.g., first letter of favourite fruit + last 2 digits of birthday + favourite colour letter, like <code>M14B</code>). Students circle their <b>Pre (0–10)</b> privately at Stage 2, keep the slip face-down during the session, circle <b>Post (0–10)</b> at Stage 5, and drop it into a collection box. Enter the matched pairs cleanly into MindBridge!
+        </div>
+
+        <div class="slip-grid" id="paperSlipsGrid"></div>
+
+        <div class="sheet-footer-note">
+          <span>MindBridge Counselling Lab v5.0 • Form 06 (Private Matched-Code Classroom Slips)</span>
+          <span>Non-diagnostic classroom check-in — Destroy slips after entering aggregate scores</span>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="site-footer no-print" role="contentinfo">
+    <div class="container">
+      <div class="footer-meta" style="padding-top:0;">
+        <span><strong>MindBridge Observation &amp; Forms Library</strong> • v5.0 (Complete Release)</span>
+        <span>Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser</span>
+        <span><strong>Helplines:</strong> Childline 1098 &bull; Tele-MANAS 14416 &bull; Emergency 112 &bull; cybercrime.gov.in</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Existing v4.1 Shared Engine -->
+  <script src="mindbridge-engine.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Generate 4 identical crisp cut-out anonymous slips for Form 06
+      (function buildPaperSlips() {
+        const grid = document.getElementById("paperSlipsGrid");
+        if (!grid) return;
+        let bubbles = "";
+        for (let i = 0; i <= 10; i++) bubbles += '<span class="scale-bubble">' + i + '</span>';
+        let html = "";
+        for (let k = 1; k <= 4; k++) {
+          html += '<div class="anon-slip">' +
+            '<strong>MindBridge Private Check-In Slip (DO NOT WRITE YOUR NAME)</strong>' +
+            '<div style="display:flex; justify-content:space-between; margin-bottom:6px;">' +
+              '<span>Secret 4-Char Code: <b>[ __ __ __ __ ]</b></span>' +
+              '<span>Class: ______</span>' +
+            '</div>' +
+            '<div><b>Stage 2 — BEFORE Session (Circle 0–10):</b></div>' +
+            '<div class="scale-row">' + bubbles + '</div>' +
+            '<div><b>Stage 5 — AFTER Session (Circle 0–10):</b></div>' +
+            '<div class="scale-row">' + bubbles + '</div>' +
+            '<div style="margin-top:6px; display:flex; gap:10px; flex-wrap:wrap; font-size:0.74rem;">' +
+              '<span>&square; Felt Safe</span>' +
+              '<span>&square; Learned Useful Skill</span>' +
+              '<span>&square; Want Private Check-In (write code on separate card)</span>' +
+            '</div>' +
+          '</div>';
+        }
+        grid.innerHTML = html;
+      })();
+
+      // Tab Switching
+      document.querySelectorAll(".form-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const target = tab.dataset.form;
+          document.querySelectorAll(".form-tab").forEach(function (t) {
+            const act = t.dataset.form === target;
+            t.classList.toggle("active", act);
+            t.setAttribute("aria-selected", act ? "true" : "false");
+          });
+          document.querySelectorAll(".sheet-panel").forEach(function (p) {
+            p.classList.toggle("active", p.id === "form-" + target);
+          });
+        });
+      });
+
+      // Live Ephemeral School Header Updater (Not Stored)
+      function syncHeaders() {
+        const s = document.getElementById("inpSchool").value.trim() || "School Name";
+        const y = document.getElementById("inpYear").value.trim() || "2026–27";
+        const c = document.getElementById("inpCounsellor").value.trim() || "School Counselling & Guidance Cell";
+        document.querySelectorAll(".dyn-school").forEach(function (el) { el.textContent = s; });
+        document.querySelectorAll(".dyn-year").forEach(function (el) { el.textContent = y; });
+        document.querySelectorAll(".dyn-counsellor").forEach(function (el) { el.textContent = c; });
+      }
+      ["inpSchool", "inpYear", "inpCounsellor"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", syncHeaders);
+      });
+
+      // Language & Fullscreen
+      let localLang = "en";
+      window.toggleLanguage = function () {
+        localLang = localLang === "en" ? "te" : "en";
+        document.querySelectorAll("[data-en][data-te]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-" + localLang);
+        });
+        const btn = document.getElementById("langBtn");
+        if (btn) btn.textContent = localLang === "en" ? "EN / తెలుగు" : "తెలుగు / EN";
+      };
+
+      document.getElementById("fullscreenBtn").addEventListener("click", function () {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
+        } else {
+          document.exitFullscreen && document.exitFullscreen().catch(function () {});
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
