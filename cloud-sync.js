@@ -1,21 +1,25 @@
 /**
- * MindBridge Counselling Lab — Firebase Email/Password Login & Cloud Sync (v4.0)
- * Author: Balachetti Bhuvan (School Counsellor, EMRS G. Madugula | NCERT DCGC)
+ * MindBridge Counselling Lab — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.4)
+ * Author: B. Bhuvan (School Counsellor, M.Sc. Psychology, DCGC — NCERT)
  *
- * PRIVACY & DATA-MINIMISATION ARCHITECTURE (v4.0):
- *  - Strict Payload Allowlist: ONLY anonymised class-level counts/scores, anonymous
- *    4-char matched tokens (if used), and structured non-PII checkboxes sync to Firestore.
- *  - Free-text facilitator notes (`localOnlyNote` / `notes`) are NEVER uploaded to Firebase.
- *  - Every counsellor's vault is isolated under `users/{uid}/sessions/{sessionId}`.
- *  - Shared Smartboard Mode enforces SESSION persistence, 30-min idle auto-sign-out,
- *    and 1-click local cache wipe after cloud confirmation.
+ * ARCHITECTURE (Option B — Smart Hybrid Gate):
+ *  - Homepage (index.html) stays open for principals, NCERT reviewers, and visitors.
+ *  - Opening any tool (Modules 01-09, FocusLab Pro, Safeguarding Guide, Printable Forms,
+ *    or Counsellor Workspace) requires a free Email/Password sign-in.
+ *  - Offline Classroom Safety: Once signed in at least once on a device, an offline Wi-Fi drop
+ *    never locks out the facilitator (cleared immediately on "Sign Out & Clear Smartboard").
+ *  - Private Author Usage Dashboard: Exclusively visible & Firestore-authorised for
+ *    bhuvanakash36@gmail.com — displays registered users, schools, roles, last active time,
+ *    most-used tools, login counts, and 1-click CSV export.
+ *  - Zero Student PII: Only aggregate group session metrics sync under users/{uid}/sessions;
+ *    device-only facilitator notes are stripped before cloud upload and kept local-only.
  */
 (function (global) {
   "use strict";
 
-  const CLOUD_VERSION = "4.1";
+  const ADMIN_EMAIL = "bhuvanakash36@gmail.com";
 
-  // Verified Firebase Web Configuration for mindbridge-counselling-lab
+  // Embedded MindBridge Firebase Web App Config
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyCNTthHjqpRU-CqsoACTMmroo8aPI8Xhzc",
     authDomain: "mindbridge-counselling-lab.firebaseapp.com",
@@ -28,10 +32,11 @@
 
   const FB_SDK_VER = "10.13.2";
   const FB_BASE = `https://www.gstatic.com/firebasejs/${FB_SDK_VER}`;
-  const PENDING_DEL_KEY = "mindbridge_cloud_pending_deletes_v4";
-  const LAST_SYNC_KEY = "mindbridge_cloud_last_sync_v4";
-  const SMARTBOARD_PREF_KEY = "mindbridge_shared_smartboard_mode_v4";
-  const IDLE_LOGOUT_MS = 30 * 60 * 1000; // 30 minutes on shared smartboards
+  const PENDING_DEL_KEY = "mindbridge_cloud_pending_deletes_v3";
+  const LAST_SYNC_KEY = "mindbridge_cloud_last_sync_v3";
+  const SMARTBOARD_PREF_KEY = "mindbridge_shared_smartboard_mode_v3";
+  const OFFLINE_PASS_KEY = "mindbridge_auth_offline_pass_v5";
+  const SESSION_COUNTED_KEY = "mindbridge_login_counted_v5";
 
   let sdkLoaded = false;
   let sdkLoadingPromise = null;
@@ -39,9 +44,53 @@
   let fbAuth = null;
   let fbDb = null;
   let currentUser = null;
+  let authResolved = false;
   let isSyncing = false;
   let authTab = "signin"; // "signin" | "signup"
-  let idleLogoutTimer = null;
+  let pendingRedirectUrl = null;
+  let pendingToolLabel = "";
+  let cachedProfiles = [];
+
+  // ---------------------------------------------------------------------------
+  // 0. PAGE DETECTION & HELPERS
+  // ---------------------------------------------------------------------------
+  function getPageInfo() {
+    const path = ((global.location && global.location.pathname) || "").replace(/\\/g, "/").toLowerCase();
+    const isSubdir = path.includes("/worksheets/");
+    const prefix = isSubdir ? "../" : "";
+    let file = path.split("/").pop() || "index.html";
+    if (!file || !file.includes(".")) file = "index.html";
+
+    const isHomepage = file === "index.html";
+    const labels = {
+      "index.html": "Homepage",
+      "dashboard.html": "Counsellor Workspace",
+      "focus-lab.html": "FocusLab Pro (6 Games)",
+      "safeguarding-guide.html": "Safeguarding & Crisis Guide",
+      "observation-tools.html": "Observation & Printable Forms",
+      "01_stress_lab.html": "Module 01: Stress Lab",
+      "02_pocso_shield.html": "Module 02: POCSO Shield",
+      "03_hostel_resilience.html": "Module 03: Hostel Adjustment",
+      "04_focus_boundaries_trust.html": "Module 04: Focus & Boundaries",
+      "05_peer_pressure_refusal.html": "Module 05: Peer Pressure Refusal",
+      "06_digital_wellbeing.html": "Module 06: Digital Wellbeing",
+      "07_exam_readiness_memory.html": "Module 07: Exam Readiness",
+      "08_strengths_career_exploration.html": "Module 08: Strengths & Career",
+      "09_antibullying_upstander.html": "Module 09: Anti-Bullying"
+    };
+    return {
+      file,
+      prefix,
+      isHomepage,
+      isProtected: !isHomepage,
+      toolLabel: labels[file] || file
+    };
+  }
+
+  function isAdmin(user) {
+    const u = user || currentUser;
+    return !!(u && u.email && String(u.email).trim().toLowerCase() === ADMIN_EMAIL);
+  }
 
   function isConfigured() {
     return !!(
@@ -53,13 +102,32 @@
     );
   }
 
-  function isSharedBoardMode() {
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getOfflinePass() {
     try {
-      const v = localStorage.getItem(SMARTBOARD_PREF_KEY);
-      return v === null ? true : v === "1";
-    } catch (e) {
-      return true;
-    }
+      const raw = localStorage.getItem(OFFLINE_PASS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function setOfflinePass(user) {
+    try {
+      if (!user) { localStorage.removeItem(OFFLINE_PASS_KEY); return; }
+      localStorage.setItem(OFFLINE_PASS_KEY, JSON.stringify({
+        uid: user.uid,
+        email: user.email || "",
+        displayName: user.displayName || "",
+        savedAt: new Date().toISOString()
+      }));
+    } catch (e) {}
   }
 
   function getPendingDeletes() {
@@ -97,161 +165,180 @@
     try { localStorage.setItem(LAST_SYNC_KEY, new Date().toISOString()); } catch (e) {}
   }
 
-  // ---------------------------------------------------------------------------
-  // 1. STRICT NON-PII CLOUD PAYLOAD ALLOWLIST (NEVER SYNCS FREE-TEXT NOTES)
-  // ---------------------------------------------------------------------------
-  const ALLOWED_STATUS = new Set(["Completed", "Partially Completed", "Follow-up Planned"]);
-  const ALLOWED_ENGAGEMENT = new Set(["High", "Moderate", "Mixed / Quiet"]);
-  const ALLOWED_OBS_TAGS = new Set([
-    "Active classroom discussion",
-    "Private 1-on-1 office hours announced",
-    "Non-PII batch summary shared with Principal",
-    "Hostel Warden briefed (general themes only)",
-    "Follow-up module scheduled",
-    "Private paper-slip / anonymous-code check-in used",
-    "Safeguarding protocol reviewed with staff"
-  ]);
-
-  function cleanShortString(val, maxLen) {
-    if (val === null || val === undefined) return "";
-    return String(val).replace(/[\r\n\t]+/g, " ").trim().slice(0, maxLen || 120);
-  }
-
-  function cleanNumericArray(arr, minVal, maxVal) {
-    if (!Array.isArray(arr)) return [];
-    const out = [];
-    for (let i = 0; i < arr.length && out.length < 500; i++) {
-      const n = Number(arr[i]);
-      if (Number.isFinite(n) && n >= minVal && n <= maxVal) out.push(n);
-    }
-    return out;
-  }
-
-  function sanitizeMatchedPairs(pairs) {
-    if (!Array.isArray(pairs)) return [];
-    const out = [];
-    for (let i = 0; i < pairs.length && out.length < 250; i++) {
-      const p = pairs[i];
-      if (!p || typeof p !== "object") continue;
-      // Enforce short anonymous alphanumeric token only (prevents names/emails)
-      const code = String(p.code || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 8);
-      const pre = p.pre !== undefined && p.pre !== null && p.pre !== "" ? Number(p.pre) : null;
-      const post = p.post !== undefined && p.post !== null && p.post !== "" ? Number(p.post) : null;
-      if (!code) continue;
-      out.push({
-        code,
-        pre: (pre !== null && Number.isFinite(pre) && pre >= 0 && pre <= 10) ? pre : null,
-        post: (post !== null && Number.isFinite(post) && post >= 0 && post <= 10) ? post : null
-      });
-    }
-    return out;
-  }
-
-  function sanitizeStructuredLog(logObj) {
-    const src = (logObj && typeof logObj === "object") ? logObj : {};
-    const rawTags = Array.isArray(src.observationTags) ? src.observationTags : [];
-    const safeTags = rawTags.filter(t => ALLOWED_OBS_TAGS.has(String(t)));
-    return {
-      sessionStatus: ALLOWED_STATUS.has(src.sessionStatus) ? src.sessionStatus : "Completed",
-      engagementBand: ALLOWED_ENGAGEMENT.has(src.engagementBand) ? src.engagementBand : "Moderate",
-      followUpRequired: !!src.followUpRequired,
-      referralInitiated: !!src.referralInitiated,
-      observationTags: safeTags
-    };
-  }
-
-  function sanitizeCategories(cats) {
-    if (!cats || typeof cats !== "object") return {};
-    if (Array.isArray(cats)) {
-      return cats.slice(0, 30).map(item => {
-        if (item && typeof item === "object") {
-          return {
-            label: cleanShortString(item.label || item.name || item.id, 60),
-            count: Math.max(0, Math.min(500, Math.floor(Number(item.count || 0))))
-          };
-        }
-        return { label: cleanShortString(item, 60), count: 0 };
-      });
-    }
-    const clean = {};
-    Object.keys(cats).slice(0, 30).forEach(k => {
-      const safeKey = cleanShortString(k, 60);
-      const val = Number(cats[k]);
-      if (safeKey && Number.isFinite(val)) clean[safeKey] = Math.max(0, Math.min(500, val));
-    });
-    return clean;
-  }
-
-  function sanitizeFeedback(fb) {
-    if (!fb || typeof fb !== "object") return {};
-    const clean = {};
-    Object.keys(fb).slice(0, 12).forEach(k => {
-      const safeKey = cleanShortString(k, 60);
-      const val = Number(fb[k]);
-      if (safeKey && Number.isFinite(val)) clean[safeKey] = Math.max(0, Math.min(500, val));
-    });
-    return clean;
-  }
-
-  function sanitizeForFirestore(obj) {
-    // STRICT ALLOWLIST: Free-text `notes` and `localOnlyNote` are deliberately excluded!
-    const src = (obj && typeof obj === "object") ? obj : {};
-    const safe = {
-      id: cleanShortString(src.id, 64),
-      schemaVersion: CLOUD_VERSION,
-      savedAt: cleanShortString(src.savedAt || new Date().toISOString(), 40),
-      updatedAt: cleanShortString(src.updatedAt || new Date().toISOString(), 40),
-      moduleId: cleanShortString(src.moduleId || src.module || "", 60),
-      moduleName: cleanShortString(src.moduleName || src.title || "", 100),
-      schoolType: cleanShortString(src.schoolType || "", 60),
-      schoolName: cleanShortString(src.schoolName || "", 100),
-      classGrade: cleanShortString(src.classGrade || src.grade || "", 40),
-      cohort: cleanShortString(src.cohort || "", 30),
-      facilitator: cleanShortString(src.facilitator || "", 80),
-      statMode: (src.statMode === "matched_codes" || src.statMode === "paired") ? "matched_codes" : "group_pulse",
-      higherIsBetter: !!src.higherIsBetter,
-      scaleLabel: cleanShortString(src.scaleLabel || "", 80),
-      preScores: cleanNumericArray(src.preScores, 0, 10),
-      postScores: cleanNumericArray(src.postScores, 0, 10),
-      matchedPairs: sanitizeMatchedPairs(src.matchedPairs),
-      categories: sanitizeCategories(src.categories || src.categoryCounts || src.zones),
-      activityScore: Number.isFinite(Number(src.activityScore)) ? Number(src.activityScore) : null,
-      activityTotal: Number.isFinite(Number(src.activityTotal)) ? Number(src.activityTotal) : null,
-      feedback: sanitizeFeedback(src.feedback),
-      structuredLog: sanitizeStructuredLog(src.structuredLog)
-    };
-    return JSON.parse(JSON.stringify(safe));
+  function formatIST(iso) {
+    if (!iso) return "—";
+    try {
+      const d = typeof iso === "object" && iso.toDate ? iso.toDate() : new Date(iso);
+      if (Number.isNaN(d.getTime())) return "—";
+      return d.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    } catch (e) { return "—"; }
   }
 
   // ---------------------------------------------------------------------------
-  // 2. IDLE AUTO-SIGN-OUT ON SHARED SMARTBOARDS
+  // 1. SELF-CONTAINED SCOPED STYLES (WORKS ON LIGHT MINDBRIDGE + DARK FOCUSLAB)
   // ---------------------------------------------------------------------------
-  function resetIdleLogoutTimer() {
-    if (idleLogoutTimer) { clearTimeout(idleLogoutTimer); idleLogoutTimer = null; }
-    if (!currentUser || !isSharedBoardMode()) return;
-    idleLogoutTimer = setTimeout(() => {
-      if (currentUser && isSharedBoardMode() && fbAuth) {
-        fbAuth.signOut().catch(() => {});
-        currentUser = null;
-        updateCloudPill();
-        if (global.MindBridgeEngine && typeof global.MindBridgeEngine.togglePrivacyCurtain === "function") {
-          const curt = document.getElementById("mbPrivacyCurtain");
-          if (curt && !curt.classList.contains("open")) global.MindBridgeEngine.togglePrivacyCurtain();
-        }
+  function injectStyles() {
+    if (document.getElementById("mbAuthV54Style")) return;
+    const st = document.createElement("style");
+    st.id = "mbAuthV54Style";
+    st.textContent = `
+      .mb-gate-overlay {
+        position: fixed; inset: 0; z-index: 9990;
+        background: rgba(15, 29, 34, 0.86);
+        backdrop-filter: blur(10px);
+        display: none; align-items: center; justify-content: center;
+        padding: 18px; overflow-y: auto;
+        font-family: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
       }
-    }, IDLE_LOGOUT_MS);
-  }
+      .mb-gate-overlay.open { display: flex; }
+      .mb-gate-card {
+        background: #ffffff; color: #203333;
+        width: 100%; max-width: 520px; max-height: 92vh;
+        border-radius: 22px; overflow: hidden;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+        display: flex; flex-direction: column;
+        border: 1px solid #d3e0dc;
+      }
+      .mb-gate-head {
+        background: linear-gradient(135deg, #174B50, #235f63);
+        color: #ffffff; padding: 20px 24px;
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      }
+      .mb-gate-head h3 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 800; color: #ffffff; }
+      .mb-gate-head p { margin: 0; font-size: 0.82rem; color: #dcece9; line-height: 1.4; }
+      .mb-gate-close {
+        background: rgba(255,255,255,0.16); color: #ffffff;
+        border: 1px solid rgba(255,255,255,0.35); border-radius: 9px;
+        padding: 6px 12px; font-size: 0.82rem; font-weight: 700;
+        cursor: pointer; font-family: inherit; white-space: nowrap;
+      }
+      .mb-gate-close:hover { background: rgba(255,255,255,0.28); }
+      .mb-gate-body { padding: 20px 24px 22px; overflow-y: auto; }
+      .mb-auth-tabs {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        background: #e9f2ef; padding: 4px; border-radius: 12px; margin-bottom: 14px;
+      }
+      .mb-auth-tab {
+        border: none; background: transparent; color: #203333;
+        padding: 9px 10px; border-radius: 9px; font-weight: 700; font-size: 0.86rem;
+        cursor: pointer; font-family: inherit; transition: background 0.15s ease;
+      }
+      .mb-auth-tab.active { background: #174B50; color: #ffffff; }
+      .mb-auth-form { display: flex; flex-direction: column; gap: 11px; }
+      .mb-auth-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mb-auth-field { display: flex; flex-direction: column; gap: 4px; text-align: left; }
+      .mb-auth-field label { font-size: 0.78rem; font-weight: 700; color: #174B50; }
+      .mb-auth-field input, .mb-auth-field select {
+        width: 100%; min-height: 40px; padding: 8px 12px;
+        border: 1.5px solid #b4c9c3; border-radius: 10px;
+        font-size: 0.88rem; font-family: inherit; color: #203333; background: #ffffff;
+      }
+      .mb-auth-field input:focus, .mb-auth-field select:focus {
+        outline: none; border-color: #174B50; box-shadow: 0 0 0 3px rgba(23,75,80,0.14);
+      }
+      .mb-auth-status {
+        display: none; padding: 10px 12px; border-radius: 10px;
+        font-size: 0.83rem; font-weight: 600; margin-bottom: 10px; line-height: 1.45;
+      }
+      .mb-auth-status.show { display: block; }
+      .mb-auth-status.info  { background: #e9f2ef; color: #174B50; border: 1px solid #b4c9c3; }
+      .mb-auth-status.ok    { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+      .mb-auth-status.warn  { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+      .mb-auth-status.error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+      .mb-auth-chk {
+        display: flex; align-items: flex-start; gap: 9px;
+        background: #f5f4ed; border: 1px solid #d3e0dc; border-radius: 11px;
+        padding: 10px 12px; font-size: 0.8rem; color: #203333; cursor: pointer;
+      }
+      .mb-auth-chk input { width: 17px; height: 17px; margin-top: 2px; accent-color: #174B50; flex-shrink: 0; }
+      .mb-btn-main {
+        background: #174B50; color: #ffffff; border: none; border-radius: 11px;
+        padding: 11px 18px; min-height: 44px; font-size: 0.92rem; font-weight: 700;
+        cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      }
+      .mb-btn-main:hover { background: #2F766F; }
+      .mb-btn-soft {
+        background: #e9f2ef; color: #174B50; border: 1px solid #b4c9c3; border-radius: 10px;
+        padding: 8px 13px; min-height: 38px; font-size: 0.83rem; font-weight: 700;
+        cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .mb-btn-soft:hover { background: #d6e7e1; }
+      .mb-btn-danger {
+        background: #ffffff; color: #a61b1b; border: 1.5px solid #e5a0a0; border-radius: 10px;
+        padding: 8px 13px; min-height: 38px; font-size: 0.83rem; font-weight: 700;
+        cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
+      }
+      .mb-btn-danger:hover { background: #a61b1b; color: #ffffff; border-color: #a61b1b; }
+      .mb-btn-link {
+        background: transparent; border: none; color: #174B50; font-size: 0.82rem;
+        font-weight: 700; cursor: pointer; text-decoration: underline; font-family: inherit; padding: 4px;
+      }
+      .mb-admin-pill {
+        background: linear-gradient(135deg, #E8BD65, #E58C70) !important;
+        color: #1a2424 !important; border: 1.5px solid #b8892c !important;
+        border-radius: 9px !important; padding: 6px 12px !important;
+        font-size: 0.8rem !important; font-weight: 800 !important;
+        cursor: pointer !important; min-height: 34px !important;
+        display: inline-flex !important; align-items: center !important; gap: 5px !important;
+        font-family: inherit !important;
+      }
+      .mb-admin-pill:hover { filter: brightness(1.04); }
+      .mb-cloud-pill {
+        background: #ffffff; color: #174B50; border: 1.5px solid #2F766F;
+        border-radius: 9px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700;
+        cursor: pointer; min-height: 34px; display: inline-flex; align-items: center; gap: 5px;
+        font-family: inherit;
+      }
+      .mb-cloud-pill.signed-in { background: #2F766F; color: #ffffff; border-color: #2F766F; }
+      .mb-cloud-pill.syncing { background: #E8BD65; color: #203333; border-color: #c89b3c; }
+      .mb-cloud-pill.queued { background: #FBF4E2; color: #92400e; border-color: #E8BD65; }
 
-  function bindIdleActivity() {
-    if (global._mbCloudIdleBound) return;
-    global._mbCloudIdleBound = true;
-    ["click", "keydown", "touchstart", "mousemove"].forEach(ev => {
-      document.addEventListener(ev, resetIdleLogoutTimer, { passive: true });
-    });
+      /* Author Usage Dashboard Modal */
+      .mb-admin-card { max-width: 1020px; }
+      .mb-admin-kpis {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px; margin-bottom: 16px;
+      }
+      .mb-admin-kpi {
+        background: #f5f4ed; border: 1px solid #d3e0dc; border-radius: 13px; padding: 13px 15px;
+      }
+      .mb-admin-kpi span { display: block; font-size: 0.74rem; font-weight: 700; color: #445959; }
+      .mb-admin-kpi strong { display: block; font-size: 1.45rem; font-weight: 900; color: #174B50; margin-top: 2px; }
+      .mb-admin-filters {
+        display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-bottom: 12px;
+      }
+      .mb-admin-filters input, .mb-admin-filters select {
+        min-height: 38px; padding: 6px 11px; border-radius: 9px;
+        border: 1.5px solid #b4c9c3; font-size: 0.84rem; font-family: inherit; color: #203333; background: #fff;
+      }
+      .mb-admin-table-wrap {
+        width: 100%; overflow-x: auto; border: 1px solid #d3e0dc; border-radius: 12px;
+      }
+      table.mb-admin-table {
+        width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left;
+      }
+      table.mb-admin-table th {
+        background: #e9f2ef; color: #174B50; font-weight: 800; padding: 10px 11px;
+        border-bottom: 1.5px solid #b4c9c3; white-space: nowrap;
+      }
+      table.mb-admin-table td {
+        padding: 10px 11px; border-bottom: 1px solid #e2ece8; color: #203333; vertical-align: middle;
+      }
+      table.mb-admin-table tbody tr:last-child td { border-bottom: none; }
+      .mb-role-chip {
+        display: inline-block; padding: 2px 8px; border-radius: 999px;
+        background: #e9f2ef; color: #174B50; font-weight: 700; font-size: 0.72rem; white-space: nowrap;
+      }
+      .mb-role-chip.owner { background: #E8BD65; color: #1a2424; }
+      @media (max-width: 720px) {
+        .mb-auth-row2 { grid-template-columns: 1fr; }
+        .mb-admin-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+    `;
+    document.head.appendChild(st);
   }
 
   // ---------------------------------------------------------------------------
-  // 3. LAZY FIREBASE SDK LOADER (OFFLINE-SAFE)
+  // 2. LAZY FIREBASE SDK LOADER (OFFLINE-SAFE)
   // ---------------------------------------------------------------------------
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -286,13 +373,30 @@
         fbDb = global.firebase.firestore();
         sdkLoaded = true;
 
-        fbAuth.onAuthStateChanged(user => {
+        fbAuth.onAuthStateChanged(async user => {
+          authResolved = true;
           currentUser = user || null;
-          updateCloudPill();
-          renderModalBody();
-          resetIdleLogoutTimer();
-          if (currentUser && navigator.onLine) {
-            syncNow(true);
+          if (currentUser) {
+            setOfflinePass(currentUser);
+            closeAuthGate();
+            updateCloudPill();
+            updateAdminButtons();
+            renderModalBody();
+            if (navigator.onLine) {
+              recordUserActivity(currentUser, false);
+              syncNow(true);
+            }
+            if (pendingRedirectUrl) {
+              const target = pendingRedirectUrl;
+              pendingRedirectUrl = null;
+              pendingToolLabel = "";
+              global.location.href = target;
+            }
+          } else {
+            updateCloudPill();
+            updateAdminButtons();
+            renderModalBody();
+            enforceProtectedPageGate();
           }
         });
         return true;
@@ -306,10 +410,70 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 4. TWO-WAY OFFLINE-FIRST FIRESTORE SYNC ENGINE
+  // 3. USER PROFILE & USAGE TELEMETRY (profiles/{uid} — ZERO STUDENT PII)
+  // ---------------------------------------------------------------------------
+  async function recordUserActivity(user, isExplicitLogin, extraProfile) {
+    if (!user || !navigator.onLine || !fbDb) return;
+    try {
+      const info = getPageInfo();
+      const nowISO = new Date().toISOString();
+      const docRef = fbDb.collection("profiles").doc(user.uid);
+      const FieldValue = global.firebase && global.firebase.firestore && global.firebase.firestore.FieldValue;
+
+      // Only increment loginCount once per browser session (or on explicit login)
+      let shouldIncLogin = !!isExplicitLogin;
+      if (!shouldIncLogin) {
+        try {
+          if (sessionStorage.getItem(SESSION_COUNTED_KEY) !== user.uid) {
+            sessionStorage.setItem(SESSION_COUNTED_KEY, user.uid);
+            shouldIncLogin = true;
+          }
+        } catch (e) {}
+      }
+
+      const payload = {
+        uid: user.uid,
+        email: String(user.email || "").trim().toLowerCase(),
+        lastActiveAt: nowISO,
+        lastTool: info.toolLabel,
+        pageVisits: FieldValue ? FieldValue.increment(1) : 1
+      };
+
+      if (user.displayName) payload.displayName = user.displayName;
+      if (shouldIncLogin) {
+        payload.lastLoginAt = nowISO;
+        payload.loginCount = FieldValue ? FieldValue.increment(1) : 1;
+      }
+      if (FieldValue && info.isProtected) {
+        payload.toolsUsed = FieldValue.arrayUnion(info.toolLabel);
+      }
+      if (extraProfile) {
+        if (extraProfile.displayName) payload.displayName = extraProfile.displayName;
+        if (extraProfile.school) payload.school = extraProfile.school;
+        if (extraProfile.role) payload.role = extraProfile.role;
+        if (extraProfile.createdAt) payload.createdAt = extraProfile.createdAt;
+      }
+
+      await docRef.set(payload, { merge: true });
+    } catch (e) {
+      // Fail silently if rules haven't been updated yet so login/sync never breaks
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. TWO-WAY OFFLINE-FIRST SESSION SYNC (WITH DEVICE-ONLY NOTES PROTECTION)
   // ---------------------------------------------------------------------------
   function userSessionsRef(uid) {
     return fbDb.collection("users").doc(uid).collection("sessions");
+  }
+
+  function sanitizeForFirestore(obj) {
+    const clean = JSON.parse(JSON.stringify(obj));
+    // Strip optional device-only facilitator notes so private reflections never leave device
+    if (clean && Object.prototype.hasOwnProperty.call(clean, "notes")) {
+      delete clean.notes;
+    }
+    return clean;
   }
 
   function getTimestamp(rec) {
@@ -328,7 +492,9 @@
     const ok = await ensureFirebaseReady();
     if (!ok || !fbDb) return;
     try {
-      const payload = sanitizeForFirestore(record);
+      const payload = sanitizeForFirestore(Object.assign({}, record, {
+        updatedAt: record.updatedAt || new Date().toISOString()
+      }));
       await userSessionsRef(currentUser.uid).doc(String(record.id)).set(payload, { merge: true });
       markSyncedNow();
       updateCloudPill("synced");
@@ -358,13 +524,10 @@
 
   async function syncNow(silent = false) {
     if (isSyncing) return { ok: false, reason: "busy" };
-    if (!isConfigured()) {
-      if (!silent) showModalStatus("Paste your Firebase config into cloud-sync.js first.", "error");
-      return { ok: false, reason: "unconfigured" };
-    }
+    if (!isConfigured()) return { ok: false, reason: "unconfigured" };
     if (!navigator.onLine) {
       updateCloudPill("offline");
-      if (!silent) showModalStatus("You are offline. Aggregate records stay safe locally and will auto-sync when online.", "warn");
+      if (!silent) showModalStatus("You are currently offline. Sessions stay safe on this device and auto-sync when online.", "warn");
       return { ok: false, reason: "offline" };
     }
 
@@ -373,13 +536,12 @@
 
     isSyncing = true;
     updateCloudPill("syncing");
-    if (!silent) showModalStatus("Syncing aggregate session records with Firebase Cloud...", "info");
+    if (!silent) showModalStatus("Syncing your sessions with Firebase Cloud...", "info");
 
     try {
       const uid = currentUser.uid;
       const colRef = userSessionsRef(uid);
 
-      // Step 1: Process pending deletions
       const pendingDel = getPendingDeletes();
       for (const delId of pendingDel) {
         try {
@@ -388,7 +550,6 @@
         } catch (e) {}
       }
 
-      // Step 2: Pull all cloud sessions for this counsellor
       const snap = await colRef.get();
       const cloudMap = new Map();
       snap.forEach(doc => {
@@ -396,21 +557,16 @@
         if (d && d.id) cloudMap.set(String(d.id), d);
       });
 
-      // Step 3: Merge with local vault (preserving device-only local notes!)
       const localList = global.MindBridgeEngine ? global.MindBridgeEngine.getSessions() : [];
       const localNotesMap = new Map();
-      localList.forEach(lRec => {
-        if (lRec && lRec.id && (lRec.localOnlyNote || lRec.notes)) {
-          localNotesMap.set(String(lRec.id), lRec.localOnlyNote || lRec.notes);
-        }
-      });
+      localList.forEach(l => { if (l && l.id && l.notes) localNotesMap.set(String(l.id), l.notes); });
 
       const mergedMap = new Map();
       const toUpload = [];
 
       cloudMap.forEach((cRec, id) => {
         const merged = Object.assign({}, cRec);
-        if (localNotesMap.has(id)) merged.localOnlyNote = localNotesMap.get(id);
+        if (localNotesMap.has(id)) merged.notes = localNotesMap.get(id);
         mergedMap.set(id, merged);
       });
 
@@ -418,27 +574,25 @@
         if (!lRec || !lRec.id) return;
         const id = String(lRec.id);
         const cRec = cloudMap.get(id);
-        if (!cRec) {
-          mergedMap.set(id, lRec);
-          toUpload.push(lRec);
-        } else if (getTimestamp(lRec) > getTimestamp(cRec)) {
+        if (!cRec || getTimestamp(lRec) > getTimestamp(cRec)) {
           mergedMap.set(id, lRec);
           toUpload.push(lRec);
         }
       });
 
-      // Step 4: Upload strictly sanitized (zero free-text) payloads
       for (const rec of toUpload) {
-        const payload = sanitizeForFirestore(rec);
+        const payload = sanitizeForFirestore(Object.assign({}, rec, {
+          updatedAt: rec.updatedAt || rec.savedAt || new Date().toISOString()
+        }));
         await colRef.doc(String(rec.id)).set(payload, { merge: true });
       }
 
-      // Step 5: Update local vault & refresh UI
-      const mergedList = Array.from(mergedMap.values())
-        .sort((a, b) => getTimestamp(b) - getTimestamp(a));
-
+      const mergedList = Array.from(mergedMap.values()).sort((a, b) => getTimestamp(b) - getTimestamp(a));
       if (global.MindBridgeEngine && typeof global.MindBridgeEngine.replaceSessionsFromCloud === "function") {
         global.MindBridgeEngine.replaceSessionsFromCloud(mergedList);
+      } else {
+        try { localStorage.setItem("mindbridge_session_vault_v2", JSON.stringify(mergedList)); } catch (e) {}
+        if (typeof global.renderVaultTable === "function") global.renderVaultTable();
       }
 
       markSyncedNow();
@@ -446,7 +600,7 @@
       updateCloudPill("synced");
       renderModalBody();
       if (!silent) {
-        showModalStatus(`Synced ${mergedList.length} aggregate record(s) (uploaded ${toUpload.length}). Free-text local notes stayed strictly on this device.`, "ok");
+        showModalStatus(`Synced ${mergedList.length} session(s) cleanly (uploaded ${toUpload.length}, cloud total ${mergedList.length}).`, "ok");
       }
       return { ok: true, total: mergedList.length, uploaded: toUpload.length };
     } catch (e) {
@@ -454,7 +608,7 @@
       updateCloudPill("error");
       if (!silent) {
         const msg = e && e.code === "permission-denied"
-          ? "Firestore permission denied — verify your Firestore Security Rules in Firebase Console."
+          ? "Firestore permission denied — publish the updated Firestore Security Rules in Firebase Console."
           : ("Sync failed: " + (e.message || e));
         showModalStatus(msg, "error");
       }
@@ -463,28 +617,95 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 5. AUTH ACTIONS
+  // 5. OPTION B: SMART HYBRID LOGIN GATE (OPEN HOMEPAGE + GATED TOOLS)
+  // ---------------------------------------------------------------------------
+  function isProtectedHref(href) {
+    if (!href) return false;
+    const h = String(href).trim();
+    if (!h || h.startsWith("#") || h.startsWith("mailto:") || h.startsWith("tel:") || h.startsWith("http://") || h.startsWith("https://")) {
+      return false;
+    }
+    return (
+      h.includes("worksheets/") ||
+      h.includes("focus-lab.html") ||
+      h.includes("dashboard.html") ||
+      h.includes("safeguarding-guide.html") ||
+      h.includes("observation-tools.html")
+    );
+  }
+
+  function hasValidOfflinePass() {
+    return !navigator.onLine && !!getOfflinePass();
+  }
+
+  function enforceProtectedPageGate() {
+    const info = getPageInfo();
+    if (!info.isProtected) return;
+    if (currentUser || hasValidOfflinePass()) {
+      closeAuthGate();
+      return;
+    }
+    openCloudModal({
+      mandatory: true,
+      toolLabel: info.toolLabel
+    });
+  }
+
+  function attachHomepageGateInterceptor() {
+    const info = getPageInfo();
+    if (!info.isHomepage) return;
+
+    document.addEventListener("click", function (e) {
+      const a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!isProtectedHref(href)) return;
+      if (currentUser || hasValidOfflinePass()) return;
+
+      e.preventDefault();
+      pendingRedirectUrl = href;
+      pendingToolLabel = (a.textContent || "MindBridge Tool").replace(/[→←]/g, "").trim();
+      openCloudModal({
+        mandatory: false,
+        toolLabel: pendingToolLabel
+      });
+    }, true);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. AUTH ACTIONS (SIGN IN, SIGN UP WITH SCHOOL/ROLE, RESET, SIGN OUT)
   // ---------------------------------------------------------------------------
   async function handleAuthSubmit(e) {
     e.preventDefault();
     if (!navigator.onLine) {
-      showModalStatus("Internet connection is required to sign in. Offline sessions still save locally.", "warn");
+      showModalStatus("Internet connection is required to sign in for the first time on this device.", "warn");
       return;
     }
-    const email = (document.getElementById("mbCloudEmail").value || "").trim();
+    const email = (document.getElementById("mbCloudEmail").value || "").trim().toLowerCase();
     const pass = document.getElementById("mbCloudPass").value || "";
     const sharedBoard = !!document.getElementById("mbSharedBoardChk").checked;
     try { localStorage.setItem(SMARTBOARD_PREF_KEY, sharedBoard ? "1" : "0"); } catch (err) {}
 
     if (!email || pass.length < 6) {
-      showModalStatus("Enter a valid email and a password of at least 6 characters.", "error");
+      showModalStatus("Enter a valid email address and a password of at least 6 characters.", "error");
       return;
     }
 
-    showModalStatus(authTab === "signup" ? "Creating your counsellor account..." : "Signing in...", "info");
+    let name = "", school = "", role = "";
+    if (authTab === "signup") {
+      name = (document.getElementById("mbCloudName").value || "").trim();
+      school = (document.getElementById("mbCloudSchool").value || "").trim();
+      role = (document.getElementById("mbCloudRole").value || "School Counsellor").trim();
+      if (!name || !school) {
+        showModalStatus("Please enter your Full Name and School / Organisation to create your free account.", "error");
+        return;
+      }
+    }
+
+    showModalStatus(authTab === "signup" ? "Creating your MindBridge account..." : "Signing in...", "info");
     const ready = await ensureFirebaseReady();
     if (!ready || !fbAuth) {
-      showModalStatus("Could not connect to Firebase. Check your internet connection.", "error");
+      showModalStatus("Could not connect to Firebase. Check your internet connection and try again.", "error");
       return;
     }
 
@@ -495,24 +716,32 @@
       await fbAuth.setPersistence(persistence);
 
       if (authTab === "signup") {
-        const name = (document.getElementById("mbCloudName").value || "").trim();
         const cred = await fbAuth.createUserWithEmailAndPassword(email, pass);
         if (name && cred.user && cred.user.updateProfile) {
           await cred.user.updateProfile({ displayName: name }).catch(() => {});
         }
-        showModalStatus("Account created! Syncing aggregate records now...", "ok");
+        await recordUserActivity(cred.user, true, {
+          displayName: name,
+          school,
+          role,
+          createdAt: new Date().toISOString()
+        });
+        showModalStatus("Account created! Opening MindBridge...", "ok");
       } else {
-        await fbAuth.signInWithEmailAndPassword(email, pass);
-        showModalStatus("Signed in! Syncing aggregate records across devices...", "ok");
+        const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
+        await recordUserActivity(cred.user, true);
+        showModalStatus("Signed in! Opening MindBridge...", "ok");
       }
     } catch (err) {
       let friendly = err.message || "Authentication failed.";
       if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
         friendly = "Incorrect email or password. Double-check or click 'Forgot Password?'.";
       } else if (err.code === "auth/email-already-in-use") {
-        friendly = "An account with this email already exists — switch to Sign In.";
+        friendly = "This email is already registered — switch to the Sign In tab.";
       } else if (err.code === "auth/operation-not-allowed") {
-        friendly = "Email/Password sign-in is not enabled in Firebase Console -> Authentication -> Sign-in method.";
+        friendly = "Email/Password sign-up is currently disabled in Firebase Console -> Authentication -> Settings -> User actions.";
+      } else if (err.code === "auth/too-many-requests") {
+        friendly = "Too many attempts. Please wait a minute or use 'Forgot Password?'.";
       }
       showModalStatus(friendly, "error");
     }
@@ -531,7 +760,7 @@
     }
     try {
       await fbAuth.sendPasswordResetEmail(email);
-      showModalStatus(`Password reset link sent to ${email}. Check Inbox or Spam.`, "ok");
+      showModalStatus(`Password reset link sent to ${email}. Check Inbox or Spam folder.`, "ok");
     } catch (err) {
       showModalStatus(err.message || "Could not send reset email.", "error");
     }
@@ -539,29 +768,254 @@
 
   async function handleSignOut(wipeLocalSmartboard) {
     if (wipeLocalSmartboard) {
-      if (navigator.onLine && currentUser) {
-        await syncNow(true);
-      }
-      if (!confirm("Sign out AND clear all local session records (including device-only notes) from this shared smartboard? Synced aggregate records remain safe in your cloud account.")) {
+      if (navigator.onLine && currentUser) await syncNow(true);
+      if (!confirm("Sign out AND clear local sessions & offline pass from this shared smartboard? (Your synced records stay safe in Firebase Cloud.)")) {
         return;
       }
-      if (global.MindBridgeEngine) {
+      if (global.MindBridgeEngine && typeof global.MindBridgeEngine.replaceSessionsFromCloud === "function") {
         global.MindBridgeEngine.replaceSessionsFromCloud([]);
+      } else {
+        try { localStorage.removeItem("mindbridge_session_vault_v2"); } catch (e) {}
       }
       setPendingDeletes([]);
     }
+    setOfflinePass(null);
+    try { sessionStorage.removeItem(SESSION_COUNTED_KEY); } catch (e) {}
     if (fbAuth) {
       try { await fbAuth.signOut(); } catch (e) {}
     }
     currentUser = null;
     updateCloudPill();
+    updateAdminButtons();
+    const info = getPageInfo();
+    if (info.isProtected) {
+      global.location.href = info.prefix + "index.html";
+      return;
+    }
     renderModalBody();
-    showModalStatus(wipeLocalSmartboard ? "Signed out and cleared local smartboard storage cleanly." : "Signed out.", "ok");
+    showModalStatus(wipeLocalSmartboard ? "Signed out and wiped shared smartboard cache safely." : "Signed out.", "ok");
   }
 
   // ---------------------------------------------------------------------------
-  // 6. TOPBAR PILL & LOGIN / ACCOUNT MODAL UI
+  // 7. PRIVATE AUTHOR USAGE DASHBOARD (LOCKED TO bhuvanakash36@gmail.com)
   // ---------------------------------------------------------------------------
+  async function loadAuthorUsageData() {
+    const statusEl = document.getElementById("mbAdminStatus");
+    const tbody = document.getElementById("mbAdminTableBody");
+    if (!isAdmin()) {
+      if (statusEl) { statusEl.className = "mb-auth-status show error"; statusEl.textContent = "Access restricted to main platform author."; }
+      return;
+    }
+    if (!navigator.onLine) {
+      if (statusEl) { statusEl.className = "mb-auth-status show warn"; statusEl.textContent = "Connect to the internet to fetch live user directory from Firebase."; }
+      return;
+    }
+
+    if (statusEl) { statusEl.className = "mb-auth-status show info"; statusEl.textContent = "Loading live registered users & usage activity from Firestore..."; }
+    const ok = await ensureFirebaseReady();
+    if (!ok || !fbDb) return;
+
+    try {
+      const snap = await fbDb.collection("profiles").get();
+      const rows = [];
+      snap.forEach(doc => {
+        const d = doc.data() || {};
+        rows.push({
+          uid: doc.id,
+          displayName: d.displayName || "—",
+          email: d.email || "—",
+          school: d.school || "Not specified",
+          role: d.role || "Counsellor / Visitor",
+          loginCount: Number(d.loginCount || 1),
+          pageVisits: Number(d.pageVisits || 1),
+          lastTool: d.lastTool || "Homepage",
+          toolsUsed: Array.isArray(d.toolsUsed) ? d.toolsUsed : [],
+          lastActiveAt: d.lastActiveAt || d.lastLoginAt || d.createdAt || "",
+          createdAt: d.createdAt || ""
+        });
+      });
+
+      rows.sort((a, b) => new Date(b.lastActiveAt || 0).getTime() - new Date(a.lastActiveAt || 0).getTime());
+      cachedProfiles = rows;
+
+      if (statusEl) {
+        statusEl.className = "mb-auth-status show ok";
+        statusEl.textContent = `Live Firebase Directory loaded — ${rows.length} registered account(s).`;
+      }
+      renderAdminMetricsAndTable();
+    } catch (err) {
+      if (statusEl) {
+        statusEl.className = "mb-auth-status show error";
+        statusEl.textContent = err && err.code === "permission-denied"
+          ? "Firestore permission denied for 'profiles' collection. Please publish the updated Firestore Security Rules (provided in instructions) in Firebase Console -> Firestore -> Rules."
+          : ("Could not load usage directory: " + (err.message || err));
+      }
+      if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:22px; color:#991b1b;">Publish the updated Firestore rules to view all registered profiles here.</td></tr>`;
+    }
+  }
+
+  function renderAdminMetricsAndTable() {
+    const now = Date.now();
+    const dayMs = 24 * 3600 * 1000;
+    const weekMs = 7 * dayMs;
+
+    let activeToday = 0, activeWeek = 0, totalVisits = 0;
+    cachedProfiles.forEach(u => {
+      const ts = new Date(u.lastActiveAt || 0).getTime();
+      if (ts && (now - ts) <= dayMs) activeToday++;
+      if (ts && (now - ts) <= weekMs) activeWeek++;
+      totalVisits += Number(u.pageVisits || 0);
+    });
+
+    const elTot = document.getElementById("mbAdminKpiTotal");
+    const elDay = document.getElementById("mbAdminKpiToday");
+    const elWk  = document.getElementById("mbAdminKpiWeek");
+    const elVis = document.getElementById("mbAdminKpiVisits");
+    if (elTot) elTot.textContent = String(cachedProfiles.length);
+    if (elDay) elDay.textContent = String(activeToday);
+    if (elWk)  elWk.textContent  = String(activeWeek);
+    if (elVis) elVis.textContent = String(totalVisits);
+
+    const roleF = (document.getElementById("mbAdminRoleFilter")?.value || "all");
+    const q = (document.getElementById("mbAdminSearch")?.value || "").trim().toLowerCase();
+
+    const filtered = cachedProfiles.filter(u => {
+      if (roleF !== "all" && u.role !== roleF) return false;
+      if (q) {
+        const hay = `${u.displayName} ${u.email} ${u.school} ${u.role} ${u.lastTool}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("mbAdminTableBody");
+    if (!tbody) return;
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#445959;">No matching registered users found yet.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(u => {
+      const ownerTag = String(u.email).toLowerCase() === ADMIN_EMAIL ? ' <span class="mb-role-chip owner">Main Author</span>' : "";
+      return `<tr>
+        <td><strong>${escHtml(u.displayName)}</strong>${ownerTag}<br><span style="font-size:0.75rem; color:#445959;">${escHtml(u.email)}</span></td>
+        <td>${escHtml(u.school)}</td>
+        <td><span class="mb-role-chip">${escHtml(u.role)}</span></td>
+        <td><strong>${escHtml(u.lastTool)}</strong><br><span style="font-size:0.74rem; color:#445959;">${u.toolsUsed.length} unique tool(s)</span></td>
+        <td style="white-space:nowrap;"><strong>${u.loginCount}</strong> logins<br><span style="font-size:0.74rem; color:#445959;">${u.pageVisits} opens</span></td>
+        <td style="white-space:nowrap;">${escHtml(formatIST(u.lastActiveAt))}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  function exportUsersCSV() {
+    if (!cachedProfiles.length) {
+      alert("No user profiles loaded yet. Click Refresh first.");
+      return;
+    }
+    const headers = ["Name", "Email", "School_Organisation", "Role", "Login_Count", "Tool_Opens", "Last_Tool", "Unique_Tools_Used", "Last_Active_IST", "Registered_At"];
+    const lines = [headers.join(",")];
+    cachedProfiles.forEach(u => {
+      const vals = [
+        u.displayName, u.email, u.school, u.role, u.loginCount, u.pageVisits,
+        u.lastTool, (u.toolsUsed || []).join(" | "), formatIST(u.lastActiveAt), formatIST(u.createdAt)
+      ].map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"');
+      lines.push(vals.join(","));
+    });
+    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `MindBridge_User_Adoption_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function openAuthorPanel() {
+    if (!isAdmin()) {
+      alert("This panel is restricted to the platform author (" + ADMIN_EMAIL + ").");
+      return;
+    }
+    let ov = document.getElementById("mbAuthorPanelModal");
+    if (!ov) {
+      ov = document.createElement("div");
+      ov.id = "mbAuthorPanelModal";
+      ov.className = "mb-gate-overlay";
+      ov.innerHTML = `
+        <div class="mb-gate-card mb-admin-card" role="dialog" aria-modal="true" aria-label="Author Usage Dashboard">
+          <div class="mb-gate-head">
+            <div>
+              <h3>👑 Author Usage &amp; Adoption Dashboard</h3>
+              <p>Private Admin View (${ADMIN_EMAIL}) • Live Firebase User Directory • Zero Student PII</p>
+            </div>
+            <button type="button" class="mb-gate-close" id="mbAdminCloseBtn">✕ Close</button>
+          </div>
+          <div class="mb-gate-body">
+            <div id="mbAdminStatus" class="mb-auth-status"></div>
+
+            <div class="mb-admin-kpis">
+              <div class="mb-admin-kpi"><span>Total Registered Users</span><strong id="mbAdminKpiTotal">—</strong></div>
+              <div class="mb-admin-kpi"><span>Active Today (24h)</span><strong id="mbAdminKpiToday">—</strong></div>
+              <div class="mb-admin-kpi"><span>Active This Week (7d)</span><strong id="mbAdminKpiWeek">—</strong></div>
+              <div class="mb-admin-kpi"><span>Total Tool Opens</span><strong id="mbAdminKpiVisits">—</strong></div>
+            </div>
+
+            <div class="mb-admin-filters">
+              <input type="search" id="mbAdminSearch" placeholder="Search name, school, email, tool..." style="flex:1; min-width:200px;" />
+              <select id="mbAdminRoleFilter">
+                <option value="all">All Roles</option>
+                <option value="School Counsellor">School Counsellor</option>
+                <option value="Principal / Head of School">Principal / Head of School</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Hostel Warden">Hostel Warden</option>
+                <option value="NCERT / Official / Reviewer">NCERT / Official / Reviewer</option>
+                <option value="Psychology Trainee / Other">Psychology Trainee / Other</option>
+              </select>
+              <button type="button" class="mb-btn-soft" id="mbAdminRefreshBtn">↻ Refresh</button>
+              <button type="button" class="mb-btn-main" id="mbAdminCsvBtn" style="min-height:38px; padding:7px 14px; font-size:0.83rem;">⬇️ Export Users CSV</button>
+            </div>
+
+            <div class="mb-admin-table-wrap">
+              <table class="mb-admin-table">
+                <thead>
+                  <tr>
+                    <th>User &amp; Email</th>
+                    <th>School / Organisation</th>
+                    <th>Role</th>
+                    <th>Last Opened Tool</th>
+                    <th>Activity</th>
+                    <th>Last Active (IST)</th>
+                  </tr>
+                </thead>
+                <tbody id="mbAdminTableBody">
+                  <tr><td colspan="6" style="text-align:center; padding:24px; color:#445959;">Loading user directory...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(ov);
+      document.getElementById("mbAdminCloseBtn").addEventListener("click", () => ov.classList.remove("open"));
+      ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
+      document.getElementById("mbAdminRefreshBtn").addEventListener("click", loadAuthorUsageData);
+      document.getElementById("mbAdminCsvBtn").addEventListener("click", exportUsersCSV);
+      document.getElementById("mbAdminSearch").addEventListener("input", renderAdminMetricsAndTable);
+      document.getElementById("mbAdminRoleFilter").addEventListener("change", renderAdminMetricsAndTable);
+    }
+    ov.classList.add("open");
+    loadAuthorUsageData();
+  }
+
+  // ---------------------------------------------------------------------------
+  // 8. TOPBAR BUTTONS & LOGIN / ACCOUNT MODAL UI
+  // ---------------------------------------------------------------------------
+  function getToolbarContainer() {
+    return document.querySelector(".top-actions, .nav-actions, .header-right");
+  }
+
   function updateCloudPill(stateOverride) {
     const btn = document.getElementById("mbCloudBtn");
     if (!btn) return;
@@ -572,8 +1026,14 @@
       return;
     }
     if (!currentUser) {
-      btn.textContent = "☁️ Sign In";
-      btn.title = "Sign in with Email & Password to sync aggregate session summaries";
+      const offPass = hasValidOfflinePass() ? getOfflinePass() : null;
+      if (offPass) {
+        btn.classList.add("queued");
+        btn.textContent = "☁️ " + (offPass.displayName || offPass.email || "Offline").split("@")[0].slice(0, 12) + " (Offline)";
+        return;
+      }
+      btn.textContent = "🔐 Sign In";
+      btn.title = "Sign in or create a free MindBridge facilitator account";
       return;
     }
     const shortName = (currentUser.displayName || currentUser.email || "Synced").split("@")[0].slice(0, 14);
@@ -587,103 +1047,168 @@
       btn.classList.add("signed-in");
       btn.textContent = `☁️ ${shortName}`;
     }
-    btn.title = `Signed in as ${currentUser.email} • Click to manage sync or sign out`;
+    btn.title = `Signed in as ${currentUser.email} • Click to manage account, sync, or sign out`;
+  }
+
+  function updateAdminButtons() {
+    const adminVisible = isAdmin();
+    const topBtn = document.getElementById("mbAdminTopBtn");
+    if (topBtn) topBtn.style.display = adminVisible ? "inline-flex" : "none";
+    const dashTab = document.getElementById("mbDashAuthorBtn");
+    if (dashTab) dashTab.style.display = adminVisible ? "inline-flex" : "none";
   }
 
   function showModalStatus(msg, type) {
     const el = document.getElementById("mbCloudStatus");
     if (!el) return;
-    el.className = "mb-cloud-status show " + (type || "info");
+    el.className = "mb-auth-status show " + (type || "info");
     el.textContent = msg;
   }
 
+  function closeAuthGate() {
+    const ov = document.getElementById("mbCloudModal");
+    if (ov) ov.classList.remove("open");
+  }
+
+  let modalMandatory = false;
+
   function renderModalBody() {
     const body = document.getElementById("mbCloudModalBody");
+    const headTitle = document.getElementById("mbCloudHeadTitle");
+    const headSub = document.getElementById("mbCloudHeadSub");
+    const closeBtn = document.getElementById("mbCloudClose");
     if (!body) return;
 
+    const info = getPageInfo();
+
+    // Signed In -> Account, Sync & Author Panel Controls
     if (currentUser) {
+      if (headTitle) headTitle.textContent = "☁️ MindBridge Account & Cloud Sync";
+      if (headSub) headSub.textContent = isAdmin() ? "Signed in as Main Platform Author" : "Signed in • Cross-Device Zero-PII Sync Active";
+      if (closeBtn) closeBtn.style.display = "inline-flex";
+
       const count = global.MindBridgeEngine ? global.MindBridgeEngine.getSessions().length : 0;
       const pendingDel = getPendingDeletes().length;
-      const sharedOn = isSharedBoardMode();
       body.innerHTML = `
-        <div class="mb-cloud-account-box">
+        <div style="background:#e9f2ef; border:1px solid #b4c9c3; border-radius:14px; padding:14px 16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px;">
           <div>
-            <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:#0f766e;">Signed In • Structured Non-PII Sync (v${CLOUD_VERSION})</span>
-            <h4 style="font-size:1.06rem; margin:2px 0;">${currentUser.displayName ? currentUser.displayName + " • " : ""}${currentUser.email}</h4>
-            <p style="font-size:0.84rem; color:#334155;">Sessions in Vault: <strong>${count}</strong> • Last Sync: <strong>${getLastSyncLabel()}</strong>${pendingDel ? ` • Pending deletes: ${pendingDel}` : ""}</p>
-            <p style="font-size:0.78rem; color:#475569; margin-top:3px;">${sharedOn ? "🏫 Shared Smartboard Mode ON (auto sign-out on browser close or 30 min idle)" : "💻 Personal Device Mode (stays signed in)"}</p>
+            <span style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:#174B50;">${isAdmin() ? "👑 Main Author Account" : "✓ Verified Facilitator Account"}</span>
+            <div style="font-size:1.02rem; font-weight:800; color:#203333; margin:2px 0;">${escHtml(currentUser.displayName ? currentUser.displayName + " • " : "")}${escHtml(currentUser.email)}</div>
+            <div style="font-size:0.8rem; color:#445959;">Sessions in Vault: <strong>${count}</strong> • Last Sync: <strong>${escHtml(getLastSyncLabel())}</strong>${pendingDel ? ` • Pending deletes: ${pendingDel}` : ""}</div>
           </div>
-          <button type="button" class="mb-cloud-primary" id="mbSyncNowBtn">↻ Sync Now</button>
+          <button type="button" class="mb-btn-main" id="mbSyncNowBtn" style="min-height:38px; padding:8px 14px; font-size:0.84rem;">↻ Sync Now</button>
         </div>
 
-        <div class="mb-cloud-status" id="mbCloudStatus"></div>
+        <div id="mbCloudStatus" class="mb-auth-status"></div>
 
-        <div class="mb-sop-step legal" style="margin-top:12px;">
-          <h4>🔒 What Syncs vs. What Stays Local</h4>
-          <ul>
-            <li><strong>Synced to your private Firestore vault:</strong> School/grade/batch labels, anonymised 0–10 score arrays, optional 4-character anonymous codes, activity counts, and structured checkboxes (Status, Engagement, Follow-Up Y/N, Referral Y/N).</li>
-            <li><strong>Never synced to cloud:</strong> Optional free-text facilitator notes remain strictly inside this browser only and are stripped automatically before upload.</li>
-          </ul>
-        </div>
+        ${isAdmin() ? `
+          <div style="background:#fbf4e2; border:1.5px solid #E8BD65; border-radius:14px; padding:14px 16px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <strong style="display:block; font-size:0.92rem; color:#203333;">👑 Author Usage &amp; Adoption Panel</strong>
+              <span style="font-size:0.8rem; color:#445959;">See who registered, their school &amp; role, last active time, and export CSV.</span>
+            </div>
+            <button type="button" class="mb-admin-pill" id="mbOpenAdminInsideBtn">Open Usage Dashboard →</button>
+          </div>
+        ` : ""}
 
-        <div class="mb-sop-step" style="margin-top:12px;">
-          <h4>🏫 Leaving a Shared School Smartboard?</h4>
-          <p style="font-size:0.85rem; margin-bottom:10px;">Always use <b>Sign Out &amp; Clear This Smartboard</b> on shared classroom PCs so no local copy remains in browser storage.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:9px;">
-            <button type="button" class="mb-cloud-danger" id="mbSignOutWipeBtn">🧹 Sign Out &amp; Clear This Smartboard</button>
-            <button type="button" class="mb-cloud-soft" id="mbSignOutKeepBtn">🚪 Sign Out (Keep Local Copy)</button>
-            <a href="${global.MindBridgeEngine ? global.MindBridgeEngine.getAssetPrefix() : ""}dashboard.html" class="mb-cloud-soft" style="text-decoration:none;">📊 Open Session Records</a>
+        <div style="background:#f5f4ed; border:1px solid #d3e0dc; border-radius:14px; padding:14px 16px;">
+          <strong style="display:block; font-size:0.88rem; color:#174B50; margin-bottom:5px;">🏫 Leaving a Shared School Smartboard?</strong>
+          <p style="margin:0 0 11px; font-size:0.82rem; color:#445959; line-height:1.45;">Use <b>Sign Out &amp; Clear This Smartboard</b> so the next teacher or student cannot open your local records. Your synced sessions stay safely backed up in Firebase.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="mb-btn-danger" id="mbSignOutWipeBtn">🧹 Sign Out &amp; Clear Smartboard</button>
+            <button type="button" class="mb-btn-soft" id="mbSignOutKeepBtn">🚪 Sign Out</button>
+            <a href="${info.prefix}dashboard.html" class="mb-btn-soft">📊 Counsellor Workspace</a>
           </div>
         </div>
       `;
+
       document.getElementById("mbSyncNowBtn").addEventListener("click", () => syncNow(false));
       document.getElementById("mbSignOutWipeBtn").addEventListener("click", () => handleSignOut(true));
       document.getElementById("mbSignOutKeepBtn").addEventListener("click", () => handleSignOut(false));
+      const admBtn = document.getElementById("mbOpenAdminInsideBtn");
+      if (admBtn) admBtn.addEventListener("click", () => { closeAuthGate(); openAuthorPanel(); });
       return;
     }
 
-    const sharedPref = isSharedBoardMode();
+    // Signed Out -> Option B Hybrid Gate Form
+    const targetName = pendingToolLabel || (info.isProtected ? info.toolLabel : "MindBridge Tools");
+    if (headTitle) headTitle.textContent = "🔐 Sign In to MindBridge Counselling Lab";
+    if (headSub) {
+      headSub.textContent = modalMandatory
+        ? `Free facilitator login required to access ${targetName}.`
+        : `Sign in or create a free account to open ${targetName} and sync across devices.`;
+    }
+    if (closeBtn) {
+      closeBtn.style.display = modalMandatory ? "none" : "inline-flex";
+    }
+
+    const sharedPref = (() => {
+      try {
+        const v = localStorage.getItem(SMARTBOARD_PREF_KEY);
+        return v === null ? false : v === "1";
+      } catch (e) { return false; }
+    })();
+
     body.innerHTML = `
-      <div class="mb-cloud-tabs">
-        <button type="button" class="mb-cloud-tab ${authTab === 'signin' ? 'active' : ''}" data-atab="signin">Sign In</button>
-        <button type="button" class="mb-cloud-tab ${authTab === 'signup' ? 'active' : ''}" data-atab="signup">Create Counsellor Account</button>
+      <div class="mb-auth-tabs">
+        <button type="button" class="mb-auth-tab ${authTab === 'signin' ? 'active' : ''}" data-atab="signin">Sign In</button>
+        <button type="button" class="mb-auth-tab ${authTab === 'signup' ? 'active' : ''}" data-atab="signup">Create Free Account</button>
       </div>
 
-      <div class="mb-cloud-status" id="mbCloudStatus"></div>
+      <div id="mbCloudStatus" class="mb-auth-status"></div>
 
-      <form id="mbCloudForm" class="mb-cloud-form">
+      <form id="mbCloudForm" class="mb-auth-form">
         ${authTab === "signup" ? `
-          <div class="mb-cloud-field">
-            <label for="mbCloudName">Your Name / School (Optional)</label>
-            <input type="text" id="mbCloudName" placeholder="e.g., Counsellor Name — School" autocomplete="name" />
+          <div class="mb-auth-row2">
+            <div class="mb-auth-field">
+              <label for="mbCloudName">Full Name *</label>
+              <input type="text" id="mbCloudName" placeholder="e.g., B. Bhuvan" required autocomplete="name" />
+            </div>
+            <div class="mb-auth-field">
+              <label for="mbCloudRole">Your Role *</label>
+              <select id="mbCloudRole" required>
+                <option value="School Counsellor">School Counsellor</option>
+                <option value="Principal / Head of School">Principal / Head of School</option>
+                <option value="Teacher">Teacher</option>
+                <option value="Hostel Warden">Hostel Warden</option>
+                <option value="NCERT / Official / Reviewer">NCERT / Official / Reviewer</option>
+                <option value="Psychology Trainee / Other">Psychology Trainee / Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-auth-field">
+            <label for="mbCloudSchool">School / Institution / Organisation *</label>
+            <input type="text" id="mbCloudSchool" placeholder="e.g., EMRS G. Madugula / KVS / RIE NCERT" required autocomplete="organization" />
           </div>
         ` : ""}
-        <div class="mb-cloud-field">
-          <label for="mbCloudEmail">Email Address</label>
-          <input type="email" id="mbCloudEmail" placeholder="counsellor@school.edu.in" required autocomplete="email" />
+
+        <div class="mb-auth-field">
+          <label for="mbCloudEmail">Email Address *</label>
+          <input type="email" id="mbCloudEmail" placeholder="name@school.edu.in" required autocomplete="email" />
         </div>
-        <div class="mb-cloud-field">
-          <label for="mbCloudPass">Password (min 6 characters)</label>
+        <div class="mb-auth-field">
+          <label for="mbCloudPass">Password (min 6 characters) *</label>
           <input type="password" id="mbCloudPass" placeholder="••••••••" required minlength="6" autocomplete="${authTab === 'signup' ? 'new-password' : 'current-password'}" />
         </div>
 
-        <label class="mb-smartboard-chk">
+        <label class="mb-auth-chk">
           <input type="checkbox" id="mbSharedBoardChk" ${sharedPref ? "checked" : ""} />
           <span>
-            <strong>🏫 Shared School Smartboard Mode (Recommended in Classrooms)</strong><br />
-            <small>Auto signs out when the browser closes or after 30 min idle. Uncheck on your personal laptop/phone to stay signed in.</small>
+            <strong>🏫 Shared Classroom Smartboard Mode</strong><br />
+            <span style="color:#445959;">Auto sign-out when browser closes. Keep unchecked on your personal laptop or phone to stay signed in (and work offline later).</span>
           </span>
         </label>
 
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:6px;">
-          <button type="submit" class="mb-cloud-primary">${authTab === "signup" ? "✨ Create Account & Sync" : "🔐 Sign In & Sync"}</button>
-          ${authTab === "signin" ? `<button type="button" class="mb-cloud-link" id="mbForgotBtn">Forgot Password?</button>` : ""}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:4px;">
+          <button type="submit" class="mb-btn-main" style="flex:1;">${authTab === "signup" ? "✨ Create Account & Continue →" : "🔐 Sign In & Continue →"}</button>
+          ${authTab === "signin" ? `<button type="button" class="mb-btn-link" id="mbForgotBtn">Forgot Password?</button>` : ""}
         </div>
       </form>
 
-      <p style="font-size:0.79rem; color:#475569; margin-top:14px; border-top:1px solid #e2e8f0; padding-top:10px;">
-        🔒 <b>Privacy-Minimised Sync:</b> Only aggregate classroom counts, optional anonymous 4-character codes, and structured checkboxes sync to your private Firestore path. Free-text notes are stripped and never leave this device.
-      </p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid #d3e0dc; font-size:0.78rem; color:#445959;">
+        <span>🔒 Zero student PII is ever collected or stored online.</span>
+        ${modalMandatory ? `<a href="${info.prefix}index.html" class="mb-btn-soft" style="min-height:32px; padding:5px 11px; font-size:0.78rem;">← Back to Homepage</a>` : ""}
+      </div>
     `;
 
     body.querySelectorAll("[data-atab]").forEach(btn => {
@@ -697,55 +1222,124 @@
     if (fBtn) fBtn.addEventListener("click", handleForgotPassword);
   }
 
-  function openCloudModal() {
+  function openCloudModal(opts) {
+    injectStyles();
+    const o = opts || {};
+    modalMandatory = !!o.mandatory;
+    if (o.toolLabel) pendingToolLabel = o.toolLabel;
+
     let ov = document.getElementById("mbCloudModal");
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "mbCloudModal";
-      ov.className = "mb-modal-overlay mb-no-print";
+      ov.className = "mb-gate-overlay";
       ov.innerHTML = `
-        <div class="mb-modal-box" style="max-width:560px;" role="dialog" aria-modal="true" aria-label="MindBridge Cloud Login and Sync">
-          <div class="mb-modal-head" style="background:linear-gradient(135deg,#0f172a,#0f3e4e);">
-            <h3>☁️ Counsellor Cloud Login &amp; Sync (v${CLOUD_VERSION})</h3>
-            <button type="button" class="mb-modal-close" id="mbCloudClose">✕ Close</button>
+        <div class="mb-gate-card" role="dialog" aria-modal="true" aria-label="MindBridge Sign In">
+          <div class="mb-gate-head">
+            <div>
+              <h3 id="mbCloudHeadTitle">🔐 Sign In to MindBridge</h3>
+              <p id="mbCloudHeadSub">Facilitator Access &amp; Cross-Device Cloud Sync</p>
+            </div>
+            <button type="button" class="mb-gate-close" id="mbCloudClose">✕ Close</button>
           </div>
-          <div class="mb-modal-body" id="mbCloudModalBody"></div>
+          <div class="mb-gate-body" id="mbCloudModalBody"></div>
         </div>
       `;
       document.body.appendChild(ov);
-      document.getElementById("mbCloudClose").addEventListener("click", () => ov.classList.remove("open"));
-      ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
+      document.getElementById("mbCloudClose").addEventListener("click", () => {
+        if (!modalMandatory) {
+          pendingRedirectUrl = null;
+          pendingToolLabel = "";
+          ov.classList.remove("open");
+        }
+      });
+      ov.addEventListener("click", e => {
+        if (e.target === ov && !modalMandatory) {
+          pendingRedirectUrl = null;
+          pendingToolLabel = "";
+          ov.classList.remove("open");
+        }
+      });
     }
     renderModalBody();
     ov.classList.add("open");
     if (isConfigured() && navigator.onLine) ensureFirebaseReady();
   }
 
-  function injectCloudButton() {
-    const actionsContainer = document.querySelector(".top-actions, .nav-actions");
-    if (!actionsContainer || document.getElementById("mbCloudBtn")) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "mbCloudBtn";
-    btn.className = "mb-cloud-pill mb-no-print";
-    btn.textContent = isConfigured() ? "☁️ Sign In" : "☁️ Cloud Setup";
-    btn.addEventListener("click", openCloudModal);
+  function injectTopbarButtons() {
+    injectStyles();
+    const container = getToolbarContainer();
+    if (!container) return;
 
-    const crisisBtn = document.getElementById("mbCrisisBtn");
-    if (crisisBtn && crisisBtn.parentNode === actionsContainer) {
-      actionsContainer.insertBefore(btn, crisisBtn);
-    } else {
-      actionsContainer.appendChild(btn);
+    // 1. Admin Author Usage Panel pill (hidden unless signed in as bhuvanakash36@gmail.com)
+    if (!document.getElementById("mbAdminTopBtn")) {
+      const adm = document.createElement("button");
+      adm.type = "button";
+      adm.id = "mbAdminTopBtn";
+      adm.className = "mb-admin-pill mb-no-print";
+      adm.style.display = "none";
+      adm.textContent = "👑 Author Panel";
+      adm.title = "Open Private Author Usage & User Directory Dashboard";
+      adm.addEventListener("click", openAuthorPanel);
+      container.appendChild(adm);
     }
+
+    // 2. Cloud Sign In / Account pill
+    if (!document.getElementById("mbCloudBtn")) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "mbCloudBtn";
+      btn.className = "mb-cloud-pill mb-no-print";
+      btn.textContent = "🔐 Sign In";
+      btn.addEventListener("click", () => openCloudModal({ mandatory: false }));
+
+      const crisisBtn = document.getElementById("mbCrisisBtn");
+      if (crisisBtn && crisisBtn.parentNode === container) {
+        container.insertBefore(btn, crisisBtn);
+      } else {
+        container.appendChild(btn);
+      }
+    }
+
+    // 3. On dashboard.html, also inject an Author Panel tab right in .ws-tabs (shown only for bhuvanakash36@gmail.com)
+    const wsTabs = document.querySelector(".ws-tabs");
+    if (wsTabs && !document.getElementById("mbDashAuthorBtn")) {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = "mbDashAuthorBtn";
+      tab.className = "ws-tab-btn";
+      tab.style.display = "none";
+      tab.style.borderColor = "#E8BD65";
+      tab.style.background = "#FBF4E2";
+      tab.innerHTML = "<span>👑 Author Usage Panel (Users &amp; Activity)</span>";
+      tab.addEventListener("click", openAuthorPanel);
+      wsTabs.appendChild(tab);
+    }
+
     updateCloudPill();
+    updateAdminButtons();
   }
 
   function initCloudSync() {
-    injectCloudButton();
-    bindIdleActivity();
-    if (isConfigured() && navigator.onLine) {
-      ensureFirebaseReady();
+    injectTopbarButtons();
+    attachHomepageGateInterceptor();
+
+    const info = getPageInfo();
+    if (isConfigured()) {
+      if (navigator.onLine) {
+        ensureFirebaseReady();
+        // If Firebase takes >1.6s or user is definitely signed out on a protected page, show gate cleanly
+        if (info.isProtected && !hasValidOfflinePass()) {
+          setTimeout(() => {
+            if (!authResolved && !currentUser) enforceProtectedPageGate();
+          }, 1400);
+        }
+      } else {
+        // Offline launch: allow if user has previously authenticated on this device, else gate
+        enforceProtectedPageGate();
+      }
     }
+
     global.addEventListener("online", () => {
       if (isConfigured()) {
         ensureFirebaseReady().then(ok => {
@@ -754,21 +1348,23 @@
       }
     });
     global.addEventListener("offline", () => {
-      if (currentUser) updateCloudPill("offline");
+      updateCloudPill("offline");
     });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(initCloudSync, 60));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(initCloudSync, 50));
   } else {
-    setTimeout(initCloudSync, 60);
+    setTimeout(initCloudSync, 50);
   }
 
+  // Public API hooked automatically by mindbridge-engine.js
   global.MindBridgeCloud = {
-    version: CLOUD_VERSION,
+    version: "5.4",
     isConfigured,
-    sanitizeForFirestore,
+    isAdmin,
     openModal: openCloudModal,
+    openAuthorPanel,
     syncNow,
     getUser: () => currentUser,
     onLocalSave: record => pushSingleSession(record),
