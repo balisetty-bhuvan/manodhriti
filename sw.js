@@ -4,8 +4,8 @@
  * cloud-sync, module patches, Hindi pack, manifest & all 9 smartboard modules)
  * so classrooms and smartboards work reliably offline after initial load.
  */
-const SW_VERSION = "5.4";
-const CACHE_NAME = "mindbridge-lab-v5.4";
+const SW_VERSION = "5.5";
+const CACHE_NAME = "mindbridge-lab-v5.5";
 
 const CORE_ASSETS = [
   "./",
