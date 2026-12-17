@@ -11,7 +11,1364 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="mindbridge-theme-v5.css" />
+  <style id="mbThemeV5">
+/* ============================================================================
+   MindBridge Counselling Lab — v5.0 Visual Design System
+   Calm, trustworthy, WCAG 2.2 AA accessible school wellbeing architecture.
+   Brand Palette:
+     Deep Teal   #174B50 | Teal Green  #2F766F | Warm Ivory  #F5F4ED
+     Pale Mint   #E9F2EF | Muted Coral #E58C70 | Warm Amber  #E8BD65
+     Charcoal    #203333 | Muted Ink   #445959 | Border      #D3E0DC
+   ============================================================================ */
+
+:root {
+  --mb-teal-deep: #174B50;
+  --mb-teal-mid: #2F766F;
+  --mb-teal-soft: #E9F2EF;
+  --mb-ivory: #F5F4ED;
+  --mb-surface: #FFFFFF;
+  --mb-coral: #E58C70;
+  --mb-coral-soft: #FCEEE9;
+  --mb-amber: #E8BD65;
+  --mb-amber-soft: #FBF4E2;
+  --mb-indigo-soft: #ECEFF8;
+  --mb-indigo-ink: #2C3E6B;
+  --mb-ink: #203333;
+  --mb-ink-muted: #445959;
+  --mb-border: #D3E0DC;
+  --mb-border-strong: #B4C9C3;
+  --mb-crisis: #A61B1B;
+  --mb-crisis-hover: #881414;
+
+  --mb-font-sans: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mb-radius-sm: 10px;
+  --mb-radius-md: 16px;
+  --mb-radius-lg: 22px;
+  --mb-shadow-sm: 0 2px 8px rgba(23, 75, 80, 0.06);
+  --mb-shadow-md: 0 8px 24px rgba(23, 75, 80, 0.09);
+  --mb-max-w: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mb-font-sans);
+  background: var(--mb-ivory);
+  color: var(--mb-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--mb-teal-deep);
+}
+
+/* Visible keyboard accessibility focus ring (WCAG 2.2) */
+:focus-visible {
+  outline: 3px solid var(--mb-amber);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 9999;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--mb-max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================================
+   TWO-TIER COLLISION-FREE HEADER
+   Tier 1: Brand Identity + Calm Navigation
+   Tier 2: Facilitator & Smartboard Utility Bar (hosts mindbridge-engine.js hooks)
+   ============================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--mb-border);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 0;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--mb-ink);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+
+.brand-text span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--mb-ink-muted);
+  font-weight: 500;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mb-ink);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 40px;
+  font-family: inherit;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-link:hover {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+
+.nav-link.workspace-pill {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+.nav-link.workspace-pill:hover {
+  background: var(--mb-teal-mid);
+  color: #FFFFFF;
+}
+
+.vault-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--mb-amber);
+  color: var(--mb-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Tier 2: Smartboard & Accessibility Bar (Engine Auto-Injection Zone) */
+.utility-strip {
+  background: var(--mb-teal-soft);
+  border-top: 1px solid var(--mb-border);
+  padding: 6px 0;
+}
+
+.utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.utility-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mb-teal-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--mb-border-strong);
+  background: #FFFFFF;
+  color: var(--mb-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 34px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.util-btn:hover {
+  background: var(--mb-ivory);
+  border-color: var(--mb-teal-mid);
+}
+
+/* Harmonize auto-injected v4.1 engine controls to calm v5.0 palette */
+.site-header .mb-lang-seg,
+.site-header .mb-display-seg {
+  background: #FFFFFF !important;
+  border: 1px solid var(--mb-border-strong) !important;
+  border-radius: 8px !important;
+  padding: 2px !important;
+}
+
+.site-header .mb-lang-opt,
+.site-header .mb-disp-btn {
+  color: var(--mb-ink) !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+.site-header .mb-lang-opt.active,
+.site-header .mb-disp-btn.active {
+  background: var(--mb-teal-deep) !important;
+  color: #FFFFFF !important;
+}
+
+.site-header .mb-offline-pill {
+  background: #FFFFFF !important;
+  color: var(--mb-teal-deep) !important;
+  border: 1px solid var(--mb-border-strong) !important;
+  font-weight: 600 !important;
+}
+
+.site-header .mb-crisis-pill {
+  background: var(--mb-crisis) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--mb-crisis) !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+}
+.site-header .mb-crisis-pill:hover {
+  background: var(--mb-crisis-hover) !important;
+}
+
+.site-header .mb-cloud-btn {
+  background: #FFFFFF !important;
+  color: var(--mb-teal-deep) !important;
+  border: 1px solid var(--mb-teal-mid) !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.site-header .mb-cloud-btn.signed-in {
+  background: var(--mb-teal-mid) !important;
+  color: #FFFFFF !important;
+  border-color: var(--mb-teal-mid) !important;
+}
+
+/* ============================================================================
+   ZONE 1: CALM HERO & ROLE-BASED ENTRY
+   ============================================================================ */
+.hero-section {
+  padding: 40px 0 32px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  padding: 34px 36px;
+  box-shadow: var(--mb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scope-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--mb-teal-deep);
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  color: var(--mb-ink-muted);
+  max-width: 56ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background: var(--mb-teal-mid);
+}
+
+.btn-secondary {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  border-color: var(--mb-border-strong);
+}
+.btn-secondary:hover {
+  background: #DCEAE5;
+  border-color: var(--mb-teal-mid);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--mb-teal-deep);
+  border-color: var(--mb-border-strong);
+}
+.btn-outline:hover {
+  background: var(--mb-teal-soft);
+  border-color: var(--mb-teal-mid);
+}
+
+.btn-coral {
+  background: var(--mb-coral);
+  color: var(--mb-ink);
+}
+.btn-coral:hover {
+  background: #DC7B5D;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mb-border);
+}
+
+.metric-chip {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.metric-chip strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+.metric-chip span {
+  font-size: 0.76rem;
+  color: var(--mb-ink-muted);
+  font-weight: 500;
+}
+
+/* Right Hero Panel: Classroom Topic Matcher (Explicit Navigation Aid) */
+.hero-finder {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  border-radius: var(--mb-radius-lg);
+  padding: 28px;
+  box-shadow: var(--mb-shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.finder-head-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 600;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.hero-finder h2 {
+  margin: 0 0 6px;
+  font-size: 1.28rem;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.finder-desc {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: #DCECE9;
+}
+
+.finder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.finder-choice {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.finder-choice:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.finder-choice.selected {
+  background: var(--mb-amber);
+  color: var(--mb-ink);
+  border-color: var(--mb-amber);
+}
+
+.finder-result {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.finder-result p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #F2FAF8;
+}
+.finder-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.finder-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--mb-coral);
+  color: var(--mb-ink);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.finder-launch:hover {
+  background: #DC7B5D;
+}
+
+.finder-disclaimer {
+  margin: 12px 0 0;
+  font-size: 0.74rem;
+  color: #CDE2DE;
+  line-height: 1.45;
+}
+
+/* ============================================================================
+   ZONE 2: FOUR WELLBEING LABS & 9 GROUP MODULES
+   ============================================================================ */
+.section-block {
+  padding: 28px 0 36px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mb-teal-mid);
+  margin-bottom: 4px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: var(--mb-teal-deep);
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  color: var(--mb-ink-muted);
+  max-width: 64ch;
+}
+
+/* Four Wellbeing Lab Category Cards */
+.lab-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lab-pill-card {
+  text-align: left;
+  background: var(--mb-surface);
+  border: 1.5px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.lab-pill-card:hover {
+  border-color: var(--mb-teal-mid);
+  box-shadow: var(--mb-shadow-sm);
+}
+
+.lab-pill-card.active {
+  background: var(--mb-teal-soft);
+  border-color: var(--mb-teal-deep);
+  box-shadow: var(--mb-shadow-sm);
+}
+
+.lab-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+.lab-pill-card.active .lab-icon-badge {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+
+.lab-pill-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  color: var(--mb-ink);
+}
+
+.lab-pill-card p {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.45;
+}
+
+.lab-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+}
+
+/* Filter Toolbar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 22px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mb-ink-muted);
+  margin-right: 2px;
+}
+
+.filter-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--mb-border-strong);
+  background: var(--mb-ivory);
+  color: var(--mb-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--mb-teal-mid);
+  background: var(--mb-teal-soft);
+}
+
+.filter-btn.active {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  border-color: var(--mb-teal-deep);
+}
+
+.filter-count-readout {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mb-ink-muted);
+}
+
+/* Module Cards Grid — Clean White Cards, Consistent Icons, Restrained Accents */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mod-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-top: 4px solid var(--mb-teal-mid);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+  box-shadow: var(--mb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.mod-card:hover {
+  border-color: var(--mb-teal-deep);
+  box-shadow: var(--mb-shadow-md);
+  transform: translateY(-2px);
+}
+
+.mod-card.lab-emotional { border-top-color: var(--mb-teal-mid); }
+.mod-card.lab-focus     { border-top-color: var(--mb-amber); }
+.mod-card.lab-safety    { border-top-color: var(--mb-teal-deep); }
+.mod-card.lab-career    { border-top-color: var(--mb-coral); }
+
+.mod-card.highlighted {
+  box-shadow: 0 0 0 3px var(--mb-amber), var(--mb-shadow-md);
+}
+
+.mod-card.hidden-card {
+  display: none;
+}
+
+.mod-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mod-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+}
+
+.mod-svg-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mod-lab-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  color: var(--mb-ink);
+}
+
+.mod-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.32;
+  color: var(--mb-ink);
+}
+
+.mod-card p {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.52;
+}
+
+.mod-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+
+.mod-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.mod-launch-btn:hover {
+  background: var(--mb-teal-mid);
+}
+
+/* Upcoming Phase 3 Preview Card (Non-404 Roadmap Card) */
+.mod-card.upcoming-card {
+  background: var(--mb-ivory);
+  border-style: dashed;
+  border-color: var(--mb-border-strong);
+  border-top: 4px solid var(--mb-amber);
+}
+.upcoming-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--mb-amber-soft);
+  border: 1px solid var(--mb-amber);
+  color: var(--mb-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   CLASSROOM ARRIVAL RESET (Breath + Non-Breath Grounding Option)
+   ============================================================================ */
+.reset-panel {
+  margin-top: 26px;
+  background: var(--mb-teal-soft);
+  border: 1px solid var(--mb-border-strong);
+  border-radius: var(--mb-radius-lg);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.reset-panel h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--mb-teal-deep);
+}
+
+.reset-panel p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--mb-ink-muted);
+}
+
+.reset-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.breath-visual {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--mb-teal-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  transition: transform 4s ease-in-out, background 0.6s ease;
+}
+.breath-visual.inhale {
+  transform: scale(1.12);
+  background: #DDF0EA;
+}
+.breath-visual.hold {
+  transform: scale(1.12);
+  background: var(--mb-amber-soft);
+}
+.breath-visual.exhale {
+  transform: scale(0.95);
+  background: #FFFFFF;
+}
+.breath-visual strong {
+  font-size: 0.88rem;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+.breath-visual span {
+  font-size: 0.74rem;
+  color: var(--mb-ink-muted);
+}
+
+/* ============================================================================
+   ZONE 3: COUNSELLOR WORKSPACE & INSTITUTIONAL ARCHITECTURE
+   ============================================================================ */
+.workspace-band {
+  background: var(--mb-surface);
+  border-top: 1px solid var(--mb-border);
+  border-bottom: 1px solid var(--mb-border);
+  padding: 36px 0;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ws-card {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ws-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.ws-status.live {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+.ws-status.planned {
+  background: var(--mb-amber-soft);
+  color: var(--mb-ink);
+}
+
+.ws-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: var(--mb-ink);
+}
+
+.ws-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mb-ink-muted);
+}
+
+.ws-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font-family: inherit;
+  width: fit-content;
+}
+.ws-link:hover {
+  text-decoration: underline;
+}
+
+/* School-Context Flexible Schedule */
+.context-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.term-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 18px;
+}
+
+.term-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.term-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--mb-ink);
+}
+.term-timing {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mb-teal-mid);
+  margin-bottom: 8px;
+}
+.term-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--mb-ink-muted);
+}
+
+/* Governance & Privacy Charter */
+.charter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.charter-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+}
+
+.charter-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--mb-teal-deep);
+}
+
+.charter-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.56;
+}
+
+/* ============================================================================
+   MODALS (Quick-Start, Evidence Register, Counsellor Profile)
+   ============================================================================ */
+.v5-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 45, 48, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+.v5-modal-backdrop.open {
+  display: flex;
+}
+
+.v5-modal {
+  background: #FFFFFF;
+  color: var(--mb-ink);
+  width: 100%;
+  max-width: 760px;
+  max-height: 86vh;
+  border-radius: var(--mb-radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.v5-modal-head {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v5-modal-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.v5-modal-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.v5-modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.v5-modal-body {
+  padding: 22px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ev-item {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-left: 4px solid var(--mb-teal-mid);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.ev-item strong {
+  display: block;
+  color: var(--mb-teal-deep);
+  margin-bottom: 3px;
+}
+
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.stage-box {
+  background: var(--mb-teal-soft);
+  border: 1px solid var(--mb-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.stage-box strong {
+  display: block;
+  color: var(--mb-teal-deep);
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+.stage-box span {
+  font-size: 0.82rem;
+  color: var(--mb-ink-muted);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.site-footer {
+  background: var(--mb-teal-deep);
+  color: #E8F2F0;
+  padding: 30px 0 26px;
+  margin-top: 24px;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-brand strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+.footer-brand p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #CFE3DF;
+  max-width: 52ch;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.footer-links a,
+.footer-links button {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.footer-links a:hover,
+.footer-links button:hover {
+  text-decoration: underline;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  font-size: 0.78rem;
+  color: #CFE3DF;
+}
+
+/* ============================================================================
+   PROJECTOR-SAFE HIGH-CONTRAST MODE & REDUCED MOTION (WCAG 2.2)
+   ============================================================================ */
+html.mb-high-contrast body,
+html.mb-high-contrast .site-header,
+html.mb-high-contrast .utility-strip,
+html.mb-high-contrast .hero-copy,
+html.mb-high-contrast .mod-card,
+html.mb-high-contrast .lab-pill-card,
+html.mb-high-contrast .workspace-band,
+html.mb-high-contrast .ws-card,
+html.mb-high-contrast .term-card,
+html.mb-high-contrast .charter-card,
+html.mb-high-contrast .reset-panel,
+html.mb-high-contrast .filter-bar {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: none !important;
+}
+html.mb-high-contrast .hero-finder,
+html.mb-high-contrast .site-footer {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.mb-high-contrast p,
+html.mb-high-contrast span,
+html.mb-high-contrast h1,
+html.mb-high-contrast h2,
+html.mb-high-contrast h3 {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE LAYOUT (Smartboard, Tablet & Mobile)
+   ============================================================================ */
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .lab-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charter-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .header-main { flex-direction: column; align-items: flex-start; }
+  .hero-copy { padding: 24px 20px; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder-grid { grid-template-columns: 1fr; }
+  .lab-overview-grid { grid-template-columns: 1fr; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .term-grid { grid-template-columns: 1fr; }
+  .reset-panel { grid-template-columns: 1fr; text-align: left; }
+  .stage-list { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .site-header, .utility-strip, .hero-finder, .reset-panel, .filter-bar, .v5-modal-backdrop {
+    display: none !important;
+  }
+  body { background: #FFFFFF; color: #000000; }
+}
+  </style>
   <style>
     /* ========================================================================
        FOCUS & COGNITIVE DEVELOPMENT LAB — SMARTBOARD INTERACTION STYLES (v5.0)
@@ -594,6 +1951,8 @@
       <nav class="primary-nav" aria-label="Lab Navigation">
         <a class="nav-link" href="index.html" data-en="&larr; All Wellbeing Labs" data-te="&larr; అన్ని మాడ్యూల్స్">&larr; All Wellbeing Labs</a>
         <a class="nav-link" href="dashboard.html" data-en="Counsellor Workspace" data-te="కౌన్సెలర్ వర్క్‌స్పేస్">Counsellor Workspace</a>
+        <a class="nav-link" href="safeguarding-guide.html" data-en="Safeguarding" data-te="భద్రతా గైడ్">Safeguarding</a>
+        <a class="nav-link" href="observation-tools.html" data-en="Printable Forms" data-te="ప్రింట్ ఫారాలు">Printable Forms</a>
         <button type="button" class="nav-link workspace-pill" onclick="window.print()" data-en="Print Debrief Guide" data-te="గైడ్ ప్రింట్">Print Debrief Guide</button>
       </nav>
     </div>
@@ -1014,7 +2373,7 @@
   <footer class="site-footer no-print" role="contentinfo">
     <div class="container">
       <div class="footer-meta" style="padding-top:0;">
-        <span><strong>MindBridge Focus &amp; Cognitive Development Lab</strong> • v5.0 (Phase 3)</span>
+        <span><strong>MindBridge Focus &amp; Cognitive Development Lab</strong> • v5.0 (Complete Release)</span>
         <span>Non-Diagnostic Tier-1 Classroom Skill Lab • Zero Student PII Stored</span>
         <span><strong>Helplines:</strong> Childline 1098 • Tele-MANAS 14416 • Emergency 112 • cybercrime.gov.in</span>
       </div>
@@ -1673,6 +3032,210 @@
           handleGngTap();
         }
       });
+    })();
+  </script>
+
+  <!-- MindBridge v5.2 Self-Contained Universal Trilingual Engine (EN | తెలుగు | हिन्दी) -->
+  <script id="mbV5I18nScript">
+    (function () {
+      "use strict";
+      const LANG_STORAGE_KEY = "mindbridge_lang_v3";
+      const TE_DICT = {"Skip to Focus Lab stations": "ఫోకస్ ల్యాబ్ స్టేషన్లకు వెళ్లండి", "MindBridge Counselling Lab": "మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్", "Focus Lab": "ఫోకస్ ల్యాబ్", "Safeguarding": "భద్రతా గైడ్", "Printable Forms": "ప్రింట్ ఫారాలు", "Guide": "సెషన్ గైడ్", "Counsellor": "కౌన్సెలర్", "Counsellor Workspace": "కౌన్సెలర్ వర్క్‌స్పేస్", "Smartboard Controls": "స్మార్ట్‌బోర్డ్ నియంత్రణలు", "Fullscreen": "ఫుల్ స్క్రీన్", "← All Wellbeing Labs": "← అన్ని వెల్‌బీయింగ్ ల్యాబ్స్", "Evidence Register": "ఆధారాల రిజిస్టర్", "Close": "మూసివేయి", "• v5.0 (Complete Release)": "• v5.2 (పూర్తి విడుదల)", "Helplines:": "హెల్ప్‌లైన్లు:", "Childline 1098 • Tele-MANAS 14416 • Emergency 112 • cybercrime.gov.in": "చైల్డ్‌లైన్ 1098 • టెలీ-మానస్ 14416 • అత్యవసర 112 • cybercrime.gov.in", "Focus Lab Stations": "ఫోకస్ ల్యాబ్ స్టేషన్లు", "Classes 6–12": "6–12 తరగతులు", "Focus & Cognitive Development Lab": "ఫోకస్ & కాగ్నిటివ్ వికాస ల్యాబ్", "MindBridge Focus & Cognitive Lab": "మైండ్‌బ్రిడ్జ్ ఫోకస్ & కాగ్నిటివ్ ల్యాబ్", "Interactive Classroom Attention & Self-Control Stations": "ఇంటరాక్టివ్ ఏకాగ్రత & ఆత్మనియంత్రణ స్టేషన్లు", "Print Debrief Guide": "డిబ్రీఫ్ గైడ్ ప్రింట్", "Offline Smartboard Skill Lab • Classes 6–12 • Zero PII Stored": "ఆఫ్‌లైన్ స్మార్ట్‌బోర్డ్ స్కిల్ ల్యాబ్ • 6–12 తరగతులు • జీరో-PII", "Five interactive executive-function skill stations built to help students experience how attention, impulse control, working memory, visual scanning, and mental flexibility work in real study life.": "ఏకాగ్రత, ఆవేగ నియంత్రణ, వర్కింగ్ మెమరీ, దృశ్య పరిశీలన మరియు ఆలోచనా సౌలభ్యం చదువులో ఎలా పనిచేస్తాయో విద్యార్థులు స్వయంగా అనుభవించే ఐదు ఇంటరాక్టివ్ స్టేషన్లు.", "Non-Diagnostic Classroom Skill Lab Notice:": "క్లినికల్ పరీక్ష కాదు — తరగతి నైపుణ్య ల్యాబ్ గమనిక:", "These five activities are interactive psychoeducational demonstrations designed to spark discussion about study habits and attention. Classroom performance here is NOT a clinical test or screening for ADHD, learning disabilities, or executive-function disorders, and no individual student scores are saved.": "ఈ ఐదు అభ్యాసాలు చదువు మరియు ఏకాగ్రతపై చర్చను పెంచడానికి మాత్రమే — ఇవి ADHD లేదా అభ్యాస లోపాలను నిర్ధారించే క్లినికల్ పరీక్షలు కావు, మరియు ఏ విద్యార్థి వ్యక్తిగత స్కోరు ఇక్కడ సేవ్ చేయబడదు.", "Station 1": "స్టేషన్ 1", "Station 2": "స్టేషన్ 2", "Station 3": "స్టేషన్ 3", "Station 4": "స్టేషన్ 4", "Station 5": "స్టేషన్ 5", "Selective Attention": "ఎంపిక ఏకాగ్రత", "Stroop Colour-Word Challenge": "స్ట్రూప్ రంగు-పదం సవాలు", "Inhibitory Control": "ఆవేగ నియంత్రణ", "Go / No-Go Impulse Pause": "గో / నో-గో ఆవేగ నియంత్రణ", "Working Memory": "వర్కింగ్ మెమరీ", "Digit & Grid Sequence Span": "అంకెలు & గ్రిడ్ క్రమ స్మరణ", "Sustained Attention": "నిరంతర ఏకాగ్రత", "Visual Symbol Cancellation": "దృశ్య చిహ్న పరిశీలన", "Cognitive Flexibility": "ఆలోచనా సౌలభ్యం", "Rule-Switching Card Sorter": "నియమ మార్పిడి కార్డ్ సార్టర్", "Station 1: Stroop Colour-Word Challenge": "స్టేషన్ 1: స్ట్రూప్ రంగు-పదం సవాలు", "Tap the INK COLOUR of the word — ignore what the letters spell! (Keys 1–4 also work)": "పదం అర్థాన్ని కాకుండా ఆ అక్షరాలు ఉన్న ఇంక్ రంగును మాత్రమే నొక్కండి! (కీలు 1–4 కూడా పనిచేస్తాయి)", "Start 12-Trial Round": "12-ప్రశ్నల రౌండ్ ప్రారంభించండి", "Play Another Round": "మరో రౌండ్ ఆడండి", "Standard (Mixed Match & Mismatch)": "సాధారణం (కలిపినవి)", "Warm-Up (Matching Only)": "వార్మ్-అప్ (సరిపోలేవి మాత్రమే)", "Challenge (All Mismatched)": "సవాలు (అన్నీ విరుద్ధ రంగులు)", "Trial 0 / 12": "ప్రయత్నం 0 / 12", "READY": "సిద్ధం", "COMPLETE": "పూర్తయింది", "DONE": "పూర్తయింది", "Tap \"Start 12-Trial Round\" and invite a student to the smartboard.": "\"12-ప్రశ్నల రౌండ్ ప్రారంభించండి\" నొక్కి ఒక విద్యార్థిని స్మార్ట్‌బోర్డ్ వద్దకు పిలవండి.", "Tap the INK colour — ignore the written word!": "రాసిన పదాన్ని వదిలి ఇంక్ రంగును నొక్కండి!", "1. RED": "1. ఎరుపు (RED)", "2. BLUE": "2. నీలం (BLUE)", "3. GREEN": "3. ఆకుపచ్చ (GREEN)", "4. AMBER": "4. పసుపు-గోధుమ (AMBER)", "Round Accuracy": "రౌండ్ ఖచ్చితత్వం", "Matching Avg Speed": "సరిపోలే సగటు వేగం", "Mismatch Avg Speed": "విరుద్ధ సగటు వేగం", "Facilitator Debrief & Classroom Transfer": "కౌన్సెలర్ చర్చ & తరగతి అన్వయం", "Psychological Concept": "మనోవిజ్ఞాన భావన", "Selective Attention & Automatic Interference (Stroop Effect):": "ఎంపిక ఏకాగ్రత & ఆటోమేటిక్ జోక్యం (స్ట్రూప్ ప్రభావం):", "Reading words is a heavily practised automatic habit, while naming ink colour requires deliberate mental filtering.": "పదాలు చదవడం మనకు అలవాటైన ఆటోమేటిక్ చర్య, కానీ ఇంక్ రంగును గుర్తించడానికి మెదడు ప్రత్యేకంగా దృష్టిని వడపోయాలి.", "3 Discussion Questions for the Class": "తరగతి కోసం 3 చర్చా ప్రశ్నలు", "Why did your brain slow down or almost slip on mismatched words?": "విరుద్ధ రంగు పదాల వద్ద మీ మెదడు ఎందుకు నెమ్మదించింది లేదా పొరబడింది?", "In hostel evening prep or class, what acts like the \"automatic word\" pulling your eyes away from your textbook?": "హాస్టల్ సాయంత్రం చదువు లేదా తరగతిలో పుస్తకం నుండి మీ దృష్టిని లాగే \"ఆటోమేటిక్ పదం\" ఏమిటి?", "What happens when we slow down by just half a second before answering?": "సమాధానం చెప్పే ముందు అర సెకను ఆగితే ఏం జరుగుతుంది?", "Study Habit Takeaway": "చదువు అలవాటు పాఠం", "Selective attention is limited—removing distractions from sight (phone in bag, quiet desk) works far better than fighting them with willpower alone.": "మన ఏకాగ్రత పరిమితమైనది — ఫోన్ బ్యాగ్‌లో ఉంచడం, ప్రశాంత బల్ల ఎంచుకోవడం వంటివి కేవలం పట్టుదలతో పోరాడటం కంటే మెరుగ్గా పనిచేస్తాయి.", "Station 2: Go / No-Go Impulse Pause": "స్టేషన్ 2: గో / నో-గో ఆవేగ నియంత్రణ", "Tap FAST (or press Spacebar) on Teal GO circles — FREEZE your hand on Crimson HOLD squares!": "ఆకుపచ్చ GO వృత్తం వచ్చినప్పుడు వేగంగా నొక్కండి (లేదా Spacebar) — ఎరుపు HOLD చతురస్రం వచ్చినప్పుడు చేతిని ఆపండి!", "Start 16-Signal Round": "16-సిగ్నల్స్ రౌండ్ ప్రారంభించండి", "Run Another Round": "మరో రౌండ్ నడపండి", "Calm Pace (1.35s)": "నిదాన వేగం (1.35 సె.)", "Standard (1.05s)": "సాధారణ వేగం (1.05 సె.)", "Fast Reflex (0.82s)": "వేగవంతం (0.82 సె.)", "Signal 0 / 16": "సిగ్నల్ 0 / 16", "Press \"Start 16-Signal Round\" to begin.": "ప్రారంభించడానికి \"16-సిగ్నల్స్ రౌండ్ ప్రారంభించండి\" నొక్కండి.", "Watch closely — tap on GO, freeze on HOLD!": "జాగ్రత్తగా గమనించండి — GOపై నొక్కండి, HOLDపై ఆపండి!", "TAP HERE (or press SPACEBAR) on GO": "GO వచ్చినప్పుడు ఇక్కడ నొక్కండి (లేదా SPACEBAR)", "GO Signals Caught": "పట్టిన GO సిగ్నల్స్", "NO-GO Impulses Held": "ఆపిన NO-GO ఆవేగాలు", "Avg GO Reaction": "సగటు GO ప్రతిస్పందన", "Response Inhibition:": "ప్రతిస్పందన నియంత్రణ:", "Once a fast rhythm builds up (\"tap, tap, tap\"), stopping a prepared action requires active prefrontal braking.": "వరుసగా వేగంగా నొక్కుతూ ఉన్నప్పుడు ఒక్కసారిగా చేతిని ఆపడానికి మెదడు ముందు భాగం (బ్రేక్) చురుకుగా పనిచేయాలి.", "Why is it hardest to stop right after 3 or 4 GO circles in a row?": "వరుసగా 3 లేదా 4 GO వృత్తాల తర్వాత ఆగడం ఎందుకు కష్టంగా అనిపించింది?", "Where in school life do we accidentally \"tap on a NO-GO\" (e.g., snapping back in anger, blurting answers, checking a phone buzz)?": "పాఠశాల జీవితంలో మనం పొరపాటున ఎక్కడ \"NO-GOపై నొక్కేస్తాము\" (కోపంతో అరవడం, తొందరపడి జవాబు చెప్పడం)?", "How can a 2-second physical cue (hands flat on desk, one slow exhale) act as our brake pedal?": "2 సెకన్ల చిన్న అలవాటు (చేతులు బల్లపై ఉంచడం, ఒక నిట్టూర్పు) మనకు బ్రేక్‌లా ఎలా పనిచేస్తుంది?", "Study & Exam Transfer": "చదువు & పరీక్షా అన్వయం", "Great brake! Held still on NO-GO.": "అద్భుత నియంత్రణ! NO-GOపై చేతిని ఆపారు.", "Missed a GO circle — stay alert!": "ఒక GO వృత్తం తప్పిపోయింది — అప్రమత్తంగా ఉండండి!", "Impulse slip on HOLD! Notice how momentum makes stopping harder.": "HOLDపై పొరపాటున నొక్కారు! వేగం వల్ల ఆగడం ఎలా కష్టమవుతుందో గమనించండి.", "Round complete! Discuss why stopping after repeated GO signals takes extra effort.": "రౌండ్ పూర్తయింది! వరుస GOల తర్వాత ఆగడానికి అదనపు శ్రద్ధ ఎందుకు అవసరమో చర్చించండి.", "Station 3: Working Memory Sequence Lab": "స్టేషన్ 3: వర్కింగ్ మెమరీ క్రమ ల్యాబ్", "Watch the sequence flash one item at a time, then recall it from memory!": "ఒక్కొక్కటిగా కనిపించే అంకెలు లేదా గడులను గమనించి జ్ఞాపకశక్తితో తిరిగి నమోదు చేయండి!", "Show New Sequence": "కొత్త క్రమం చూపించు", "Digits (Forward)": "అంకెలు (వరుసగా)", "Digits (Reverse)": "అంకెలు (తిరగవేసి)", "3×3 Visual Grid": "3×3 విజువల్ గ్రిడ్", "Length:": "పొడవు:", "3 Items (Easy)": "3 అంశాలు (సులభం)", "4 Items (Standard)": "4 అంశాలు (సాధారణం)", "5 Items (Moderate)": "5 అంశాలు (మధ్యస్థం)", "6 Items (Challenge)": "6 అంశాలు (సవాలు)", "7 Items (Expert)": "7 అంశాలు (నిపుణులు)", "Choose a mode and tap \"Show New Sequence\".": "ఒక విధానాన్ని ఎంచుకుని \"కొత్త క్రమం చూపించు\" నొక్కండి.", "Clear": "తొలగించు", "Check Sequence": "క్రమం తనిఖీ చేయి", "Rounds Practised": "సాధన చేసిన రౌండ్లు", "Exact Recalls": "సరైన జ్ఞప్తులు", "Longest Recalled": "అత్యధిక గుర్తుంచుకున్న పొడవు", "Working Memory Scratchpad:": "వర్కింగ్ మెమరీ నోట్‌ప్యాడ్:", "Working memory holds only a small handful of items actively at once (~4 chunks) and fades quickly when distracted—especially when manipulating items in reverse.": "వర్కింగ్ మెమరీ ఒకేసారి ~4 చిన్న విభాగాలను మాత్రమే చురుకుగా పట్టుకోగలదు — దృష్టి మళ్లితే లేదా తిరగవేసి చెప్పాల్సి వస్తే త్వరగా మసకబారుతుంది.", "What mental trick helped you hold 5 or 6 digits (e.g., grouping 4-8-2-9 as \"48 – 29\")?": "5 లేదా 6 అంకెలను గుర్తుంచుకోవడానికి ఏ ఉపాయం సహాయపడింది (ఉదా: 4-8-2-9 ను \"48 – 29\" గా విడగొట్టడం)?", "Why was Reverse Recall much tougher than Forward Recall?": "వరుసగా చెప్పడం కంటే తిరగవేసి చెప్పడం ఎందుకు చాలా కష్టంగా ఉంది?", "When a teacher gives 4 homework instructions aloud, what happens if we don't write them down right away?": "టీచర్ 4 హోంవర్క్ సూచనలు నోటితో చెప్పినప్పుడు వెంటనే రాసుకోకపోతే ఏం జరుగుతుంది?", "Watch closely — no writing during flash!": "జాగ్రత్తగా చూడండి — చూపించేటప్పుడు రాయవద్దు!", "Watch the amber tiles carefully…": "పసుపు రంగులో వెలిగే గడులను జాగ్రత్తగా గమనించండి…", "ENTER BACKWARDS": "తిరగవేసి నమోదు చేయండి", "ENTER NOW": "ఇప్పుడు నమోదు చేయండి", "Station 4: Visual Symbol Cancellation": "స్టేషన్ 4: దృశ్య చిహ్న పరిశీలన", "Find and tap every matching target symbol systematically row by row.": "ప్రతి వరుసను క్రమంగా పరిశీలిస్తూ సరిపోయే లక్ష్య చిహ్నాన్ని నొక్కండి.", "Generate New Grid": "కొత్త గ్రిడ్ సృష్టించు", "Shapes (Find ▲)": "ఆకారాలు (▲ వెతకండి)", "Look-Alike Letters (Find b)": "ఒకేలా ఉండే అక్షరాలు (b వెతకండి)", "Digits (Find 6)": "అంకెలు (6 వెతకండి)", "Time: 0s": "సమయం: 0 సె.", "Target Symbol:": "లక్ష్య చిహ్నం:", "Tap \"Generate New Grid\" to start a timed visual scan.": "సమయబద్ధమైన దృశ్య పరిశీలనకు \"కొత్త గ్రిడ్ సృష్టించు\" నొక్కండి.", "Targets Found": "గుర్తించిన లక్ష్యాలు", "False Taps": "తప్పు నొక్కులు", "Scan Duration": "పరిశీలన సమయం", "Scanning…": "పరిశీలిస్తున్నారు…", "Sustained Visual Scanning & Accuracy-Speed Trade-off:": "నిరంతర దృశ్య పరిశీలన & వేగం-ఖచ్చితత్వ సమతుల్యత:", "Rushing randomly across a crowded page causes missed targets and false taps, while steady row-by-row scanning keeps accuracy high.": "అస్తవ్యస్తంగా త్వరపడటం వల్ల లక్ష్యాలు తప్పిపోతాయి & పొరపాట్లు జరుగుతాయి; వరుసగా ప్రశాంతంగా చూస్తే ఖచ్చితత్వం పెరుగుతుంది.", "Did random jumping around the grid or scanning left-to-right row-by-row work faster?": "గ్రిడ్‌లో అటూ ఇటూ వెతకడం కంటే ఎడమ నుండి కుడికి వరుసగా చూడటం వేగంగా పనిచేసిందా?", "How does this exact skill apply when checking OMR bubble sheets or proofreading a maths solution?": "OMR షీట్ తనిఖీ చేసేటప్పుడు లేదా గణిత సమాధానాలు సరిచూసుకునేటప్పుడు ఈ నైపుణ్యం ఎలా ఉపయోగపడుతుంది?", "Exam-Hall Transfer": "పరీక్షా హాలులో ఉపయోగం", "Station 5: Rule-Switching Card Sorter": "స్టేషన్ 5: నియమ మార్పిడి కార్డ్ సార్టర్", "Watch the yellow Active Rule banner closely — the sorting rule switches mid-round!": "పసుపు రంగు ప్రస్తుత నియమాన్ని జాగ్రత్తగా గమనించండి — రౌండ్ మధ్యలో నియమం మారుతుంది!", "Start 12-Card Round": "12-కార్డుల రౌండ్ ప్రారంభించండి", "Rule shifts cleanly every 4 cards (Shape ↔ Colour ↔ Count)": "ప్రతి 4 కార్డులకు నియమం మారుతుంది (ఆకారం ↔ రంగు ↔ సంఖ్య)", "Card 0 / 12": "కార్డ్ 0 / 12", "Active Rule: Tap Start to Reveal": "ప్రస్తుత నియమం: ప్రారంభం నొక్కండి", "Stimulus card appears here": "కార్డు ఇక్కడ కనిపిస్తుంది", "Follow the current rule, then adapt quickly when the banner switches.": "ప్రస్తుత నియమాన్ని అనుసరించండి, బ్యానర్ మారినప్పుడు త్వరగా మారండి.", "Follow the active sorting rule in the amber banner.": "పసుపు బ్యానర్‌లోని ప్రస్తుత నియమాన్ని అనుసరించండి.", "Round Complete!": "రౌండ్ పూర్తయింది!", "Compare Same-Rule vs. Rule-Switch accuracy — notice how switching rules takes extra mental effort!": "ఒకే నియమం vs నియమ మార్పిడి ఖచ్చితత్వాన్ని పోల్చండి — నియమం మారినప్పుడు మెదడుకు అదనపు శ్రమ ఎలా పడుతుందో గమనించండి!", "Overall Accuracy": "మొత్తం ఖచ్చితత్వం", "Same-Rule Trials": "ఒకే నియమ ప్రయత్నాలు", "Rule-Switch Trials": "నియమ మార్పిడి ప్రయత్నాలు", "Cognitive Flexibility & Set-Shifting:": "ఆలోచనా సౌలభ్యం & నియమ మార్పిడి:", "Holding onto an old rule after the task changes creates a momentary \"switch cost\" (perseveration). Flexibility means noticing the new cue and updating your strategy cleanly.": "పని మారిన తర్వాత కూడా పాత నియమాన్నే పట్టుకోవడం వల్ల తాత్కాలిక పొరపాటు జరుగుతుంది. కొత్త సంకేతాన్ని గమనించి వ్యూహాన్ని మార్చుకోవడమే ఆలోచనా సౌలభ్యం.", "Which trial tripped you up most — the middle of a rule or the very first card right after a switch?": "మీరు ఎక్కడ ఎక్కువ తడబడ్డారు — నియమం మధ్యలోనా లేదా నియమం మారిన వెంటనే వచ్చిన మొదటి కార్డు దగ్గరా?", "In real school life, where do we have to switch \"rules\" quickly (e.g., playground energy → quiet study hour, or Science → Language exam)?": "పాఠశాల జీవితంలో మనం ఎక్కడ త్వరగా \"నియమాలు\" మార్చుకోవాలి (ఆట మైదానం → నిశ్శబ్ద స్టడీ అవర్)?", "What helps when a study method stops working for a difficult chapter?": "కష్టమైన పాఠానికి పాత చదువు పద్ధతి పనిచేయనప్పుడు ఏం సహాయపడుతుంది?", "Classroom Takeaway": "తరగతి పాఠం", "When switching activities (like walking from lunch into class), a 15-second transition cue—closing the previous notebook, taking one breath, and naming the new subject—cuts mental switch cost dramatically.": "ఒక పని నుండి మరొక పనికి మారేటప్పుడు (భోజనం తర్వాత తరగతికి) 15 సెకన్ల మార్పిడి అలవాటు — పాత పుస్తకం మూసి, ఒక శ్వాస తీసుకుని కొత్త విషయాన్ని తలచుకోవడం — ఏకాగ్రతను వేగంగా తెస్తుంది.", "MindBridge Focus & Cognitive Development Lab": "మైండ్‌బ్రిడ్జ్ ఫోకస్ & కాగ్నిటివ్ వికాస ల్యాబ్", "Non-Diagnostic Tier-1 Classroom Skill Lab • Zero Student PII Stored": "క్లినికల్ పరీక్ష కాదు • టైర్-1 నైపుణ్య ల్యాబ్ • జీరో-PII", "Circle": "వృత్తం (Circle)", "Square": "చతురస్రం (Square)", "Triangle": "త్రిభుజం (Triangle)", "Teal": "ఆకుపచ్చ-నీలం (Teal)", "Amber": "పసుపు-గోధుమ (Amber)", "Plum": "ఊదా (Plum)", "Smooth mental switch! Updated rule cleanly.": "అద్భుత మార్పిడి! కొత్త నియమాన్ని వెంటనే అందుకున్నారు.", "Correct match!": "సరైన సమాధానం!", "Mixed": "మిశ్రమ బ్యాచ్", "Module": "మాడ్యూల్", "Shift": "మార్పు", "Cancel": "రద్దు చేయి", "Prompt": "త్వరితం", "Status": "స్థితి"};
+      const HI_DICT = {"Skip to Focus Lab stations": "फ़ोकस लैब स्टेशनों पर जाएँ", "MindBridge Counselling Lab": "माइंडब्रिज काउंसलिंग लैब", "Focus Lab": "फ़ोकस लैब", "Safeguarding": "सुरक्षा गाइड", "Printable Forms": "प्रिंट फ़ॉर्म", "Guide": "गाइड", "Counsellor": "काउंसलर", "Counsellor Workspace": "काउंसलर वर्कस्पेस", "Smartboard Controls": "स्मार्टबोर्ड नियंत्रण", "Fullscreen": "फुल स्क्रीन", "← All Wellbeing Labs": "← सभी वेलबीइंग लैब्स", "Evidence Register": "वैज्ञानिक आधार रजिस्टर", "Close": "बंद करें", "• v5.0 (Complete Release)": "• v5.2 (पूर्ण संस्करण)", "Helplines:": "हेल्पलाइन:", "Childline 1098 • Tele-MANAS 14416 • Emergency 112 • cybercrime.gov.in": "चाइल्डलाइन 1098 • टेली-मानस 14416 • आपातकालीन 112 • cybercrime.gov.in", "Focus Lab Stations": "फ़ोकस लैब स्टेशन", "Classes 6–12": "कक्षा 6–12", "Focus & Cognitive Development Lab": "फ़ोकस व संज्ञानात्मक विकास लैब", "MindBridge Focus & Cognitive Lab": "माइंडब्रिज फ़ोकस व संज्ञानात्मक लैब", "Interactive Classroom Attention & Self-Control Stations": "इंटरैक्टिव कक्षा एकाग्रता व आत्म-नियंत्रण स्टेशन", "Print Debrief Guide": "चर्चा गाइड प्रिंट करें", "Offline Smartboard Skill Lab • Classes 6–12 • Zero PII Stored": "ऑफ़लाइन स्मार्टबोर्ड कौशल लैब • कक्षा 6–12 • ज़ीरो-PII", "Five interactive executive-function skill stations built to help students experience how attention, impulse control, working memory, visual scanning, and mental flexibility work in real study life.": "पाँच इंटरैक्टिव कौशल स्टेशन जो छात्रों को प्रत्यक्ष अनुभव कराते हैं कि ध्यान, आवेग नियंत्रण, वर्किंग मेमोरी, दृश्य खोज और मानसिक लचीलापन पढ़ाई में कैसे काम करते हैं।", "Non-Diagnostic Classroom Skill Lab Notice:": "गैर-नैदानिक कक्षा कौशल लैब सूचना:", "These five activities are interactive psychoeducational demonstrations designed to spark discussion about study habits and attention. Classroom performance here is NOT a clinical test or screening for ADHD, learning disabilities, or executive-function disorders, and no individual student scores are saved.": "ये पाँचों गतिविधियाँ पढ़ाई की आदतों और ध्यान पर चर्चा जगाने के लिए इंटरैक्टिव प्रदर्शन हैं। यहाँ का प्रदर्शन ADHD या सीखने की कठिनाइयों की चिकित्सीय जाँच नहीं है, और किसी छात्र का व्यक्तिगत स्कोर सेव नहीं होता।", "Station 1": "स्टेशन 1", "Station 2": "स्टेशन 2", "Station 3": "स्टेशन 3", "Station 4": "स्टेशन 4", "Station 5": "स्टेशन 5", "Selective Attention": "चयनित ध्यान", "Stroop Colour-Word Challenge": "स्ट्रूप रंग-शब्द चुनौती", "Inhibitory Control": "आवेग नियंत्रण", "Go / No-Go Impulse Pause": "गो / नो-गो आवेग विराम", "Working Memory": "वर्किंग मेमोरी", "Digit & Grid Sequence Span": "अंक व ग्रिड क्रम स्मरण", "Sustained Attention": "निरंतर ध्यान", "Visual Symbol Cancellation": "दृश्य चिह्न खोज अभ्यास", "Cognitive Flexibility": "मानसिक लचीलापन", "Rule-Switching Card Sorter": "नियम-परिवर्तन कार्ड अभ्यास", "Station 1: Stroop Colour-Word Challenge": "स्टेशन 1: स्ट्रूप रंग-शब्द चुनौती", "Tap the INK COLOUR of the word — ignore what the letters spell! (Keys 1–4 also work)": "शब्द क्या लिखा है उसे अनदेखा करें—केवल स्याही का रंग चुनें! (कुंजी 1–4 भी काम करती हैं)", "Start 12-Trial Round": "12-प्रश्न राउंड शुरू करें", "Play Another Round": "अगला राउंड खेलें", "Standard (Mixed Match & Mismatch)": "सामान्य (मिश्रित)", "Warm-Up (Matching Only)": "वार्म-अप (केवल मेल खाते)", "Challenge (All Mismatched)": "चुनौती (सभी अलग रंग)", "Trial 0 / 12": "प्रयास 0 / 12", "READY": "तैयार", "COMPLETE": "पूर्ण", "DONE": "पूर्ण", "Tap \"Start 12-Trial Round\" and invite a student to the smartboard.": "\"12-प्रश्न राउंड शुरू करें\" दबाएँ और किसी छात्र को स्मार्टबोर्ड पर बुलाएँ।", "Tap the INK colour — ignore the written word!": "लिखे शब्द को छोड़ें—केवल स्याही का रंग चुनें!", "1. RED": "1. लाल (RED)", "2. BLUE": "2. नीला (BLUE)", "3. GREEN": "3. हरा (GREEN)", "4. AMBER": "4. अंबर (AMBER)", "Round Accuracy": "राउंड सटीकता", "Matching Avg Speed": "मेल खाने की औसत गति", "Mismatch Avg Speed": "अलग रंग की औसत गति", "Facilitator Debrief & Classroom Transfer": "मार्गदर्शक चर्चा व कक्षा उपयोग", "Psychological Concept": "मनोवैज्ञानिक सिद्धांत", "Selective Attention & Automatic Interference (Stroop Effect):": "चयनित ध्यान व स्वचालित हस्तक्षेप (स्ट्रूप प्रभाव):", "Reading words is a heavily practised automatic habit, while naming ink colour requires deliberate mental filtering.": "शब्द पढ़ना एक गहरी स्वचालित आदत है, जबकि स्याही का रंग बताना जानबूझकर ध्यान केंद्रित करने की माँग करता है।", "3 Discussion Questions for the Class": "कक्षा के लिए 3 चर्चा प्रश्न", "Why did your brain slow down or almost slip on mismatched words?": "अलग रंग वाले शब्दों पर आपका दिमाग क्यों धीमा पड़ा या फिसला?", "In hostel evening prep or class, what acts like the \"automatic word\" pulling your eyes away from your textbook?": "हॉस्टल की शाम की पढ़ाई या कक्षा में कौन सी चीज़ किताब से आपकी नज़र खींच लेती है?", "What happens when we slow down by just half a second before answering?": "जवाब देने से पहले बस आधा सेकंड रुकने से क्या फ़र्क पड़ता है?", "Study Habit Takeaway": "पढ़ाई की आदत का संदेश", "Selective attention is limited—removing distractions from sight (phone in bag, quiet desk) works far better than fighting them with willpower alone.": "चयनित ध्यान सीमित होता है—ध्यान भटकाने वाली चीज़ों को नज़र से दूर रखना (फ़ोन बैग में, शांत डेस्क) केवल इच्छाशक्ति से लड़ने से कहीं बेहतर है।", "Station 2: Go / No-Go Impulse Pause": "स्टेशन 2: गो / नो-गो आवेग विराम", "Tap FAST (or press Spacebar) on Teal GO circles — FREEZE your hand on Crimson HOLD squares!": "हरे-नीले GO गोले पर तेज़ी से टैप करें (या Spacebar दबाएँ) — लाल HOLD चौकोर पर हाथ रोक लें!", "Start 16-Signal Round": "16-संकेत राउंड शुरू करें", "Run Another Round": "अगला राउंड चलाएँ", "Calm Pace (1.35s)": "धीमी गति (1.35s)", "Standard (1.05s)": "सामान्य गति (1.05s)", "Fast Reflex (0.82s)": "तेज़ गति (0.82s)", "Signal 0 / 16": "संकेत 0 / 16", "Press \"Start 16-Signal Round\" to begin.": "शुरू करने के लिए \"16-संकेत राउंड शुरू करें\" दबाएँ।", "Watch closely — tap on GO, freeze on HOLD!": "ध्यान से देखें — GO पर टैप करें, HOLD पर रुक जाएँ!", "TAP HERE (or press SPACEBAR) on GO": "GO आने पर यहाँ टैप करें (या SPACEBAR दबाएँ)", "GO Signals Caught": "पकड़े गए GO संकेत", "NO-GO Impulses Held": "रोके गए NO-GO आवेग", "Avg GO Reaction": "औसत GO प्रतिक्रिया समय", "Response Inhibition:": "प्रतिक्रिया अवरोधन (आवेग नियंत्रण):", "Once a fast rhythm builds up (\"tap, tap, tap\"), stopping a prepared action requires active prefrontal braking.": "जब तेज़ लय बन जाती है (\"टैप, टैप, टैप\"), तब अचानक हाथ रोकने के लिए मस्तिष्क के नियंत्रण-ब्रेक की आवश्यकता होती है।", "Why is it hardest to stop right after 3 or 4 GO circles in a row?": "लगातार 3 या 4 GO गोलों के तुरंत बाद रुकना सबसे कठिन क्यों होता है?", "Where in school life do we accidentally \"tap on a NO-GO\" (e.g., snapping back in anger, blurting answers, checking a phone buzz)?": "स्कूल जीवन में हम अनजाने में कब \"NO-GO पर टैप\" कर देते हैं (गुस्से में जवाब देना, बिना सोचे बोलना, फ़ोन देखना)?", "How can a 2-second physical cue (hands flat on desk, one slow exhale) act as our brake pedal?": "2 सेकंड का शारीरिक संकेत (हाथ डेस्क पर रखना, एक धीमी साँस छोड़ना) हमारे ब्रेक पेडल का काम कैसे कर सकता है?", "Study & Exam Transfer": "पढ़ाई व परीक्षा में उपयोग", "Great brake! Held still on NO-GO.": "शानदार नियंत्रण! NO-GO पर हाथ रोका।", "Missed a GO circle — stay alert!": "एक GO गोला छूट गया — सजग रहें!", "Impulse slip on HOLD! Notice how momentum makes stopping harder.": "HOLD पर आवेग फिसल गया! देखें कि तेज़ लय में रुकना क्यों कठिन होता है।", "Round complete! Discuss why stopping after repeated GO signals takes extra effort.": "राउंड पूरा हुआ! चर्चा करें कि लगातार GO के बाद रुकने में अतिरिक्त प्रयास क्यों लगता है।", "Station 3: Working Memory Sequence Lab": "स्टेशन 3: वर्किंग मेमोरी क्रम लैब", "Watch the sequence flash one item at a time, then recall it from memory!": "एक-एक करके चमकने वाले क्रम को ध्यान से देखें, फिर याद करके दोहराएँ!", "Show New Sequence": "नया क्रम दिखाएँ", "Digits (Forward)": "अंक (सीधा क्रम)", "Digits (Reverse)": "अंक (उल्टा क्रम)", "3×3 Visual Grid": "3×3 दृश्य ग्रिड", "Length:": "लंबाई:", "3 Items (Easy)": "3 अंक/बॉक्स (आसान)", "4 Items (Standard)": "4 अंक/बॉक्स (सामान्य)", "5 Items (Moderate)": "5 अंक/बॉक्स (मध्यम)", "6 Items (Challenge)": "6 अंक/बॉक्स (चुनौती)", "7 Items (Expert)": "7 अंक/बॉक्स (कठिन)", "Choose a mode and tap \"Show New Sequence\".": "कोई मोड चुनें और \"नया क्रम दिखाएँ\" दबाएँ।", "Clear": "साफ़ करें", "Check Sequence": "क्रम जाँचें", "Rounds Practised": "अभ्यास किए गए राउंड", "Exact Recalls": "सटीक स्मरण", "Longest Recalled": "सबसे लंबा सही क्रम", "Working Memory Scratchpad:": "वर्किंग मेमोरी स्क्रैचपैड:", "Working memory holds only a small handful of items actively at once (~4 chunks) and fades quickly when distracted—especially when manipulating items in reverse.": "वर्किंग मेमोरी एक समय में केवल लगभग 4 छोटे समूह सक्रिय रख पाती है और ध्यान भटकने या उल्टा दोहराने पर जल्दी फीकी पड़ जाती है।", "What mental trick helped you hold 5 or 6 digits (e.g., grouping 4-8-2-9 as \"48 – 29\")?": "5 या 6 अंक याद रखने में किस तरीके ने मदद की (जैसे 4-8-2-9 को \"48 – 29\" के समूह में बाँटना)?", "Why was Reverse Recall much tougher than Forward Recall?": "सीधे क्रम की तुलना में उल्टा क्रम याद रखना इतना कठिन क्यों था?", "When a teacher gives 4 homework instructions aloud, what happens if we don't write them down right away?": "जब शिक्षक 4 होमवर्क निर्देश बोलकर देते हैं और हम उन्हें तुरंत नहीं लिखते, तो क्या होता है?", "Watch closely — no writing during flash!": "ध्यान से देखें — दिखाते समय लिखें नहीं!", "Watch the amber tiles carefully…": "पीले रंग में चमकने वाले बॉक्स ध्यान से देखें…", "ENTER BACKWARDS": "उल्टे क्रम में भरें", "ENTER NOW": "अब दर्ज करें", "Station 4: Visual Symbol Cancellation": "स्टेशन 4: दृश्य चिह्न खोज अभ्यास", "Find and tap every matching target symbol systematically row by row.": "पंक्ति-दर-पंक्ति ध्यान से स्कैन करें और हर मिलते हुए लक्ष्य चिह्न पर टैप करें।", "Generate New Grid": "नया ग्रिड बनाएँ", "Shapes (Find ▲)": "आकृतियाँ (▲ खोजें)", "Look-Alike Letters (Find b)": "मिलते-जुलते अक्षर (b खोजें)", "Digits (Find 6)": "अंक (6 खोजें)", "Time: 0s": "समय: 0s", "Target Symbol:": "लक्ष्य चिह्न:", "Tap \"Generate New Grid\" to start a timed visual scan.": "समयबद्ध दृश्य खोज शुरू करने के लिए \"नया ग्रिड बनाएँ\" दबाएँ।", "Targets Found": "मिले हुए लक्ष्य", "False Taps": "गलत टैप", "Scan Duration": "खोज अवधि", "Scanning…": "स्कैन जारी…", "Sustained Visual Scanning & Accuracy-Speed Trade-off:": "निरंतर दृश्य खोज व गति-सटीकता संतुलन:", "Rushing randomly across a crowded page causes missed targets and false taps, while steady row-by-row scanning keeps accuracy high.": "भीड़ भरे पेज पर बेतरतीब जल्दबाज़ी से लक्ष्य छूटते हैं व गलतियाँ होती हैं, जबकि शांत पंक्ति-दर-पंक्ति जाँच से सटीकता उच्च रहती है।", "Did random jumping around the grid or scanning left-to-right row-by-row work faster?": "ग्रिड में इधर-उधर कूदने के बजाय बाएँ-से-दाएँ पंक्ति-दर-पंक्ति देखना अधिक तेज़ रहा?", "How does this exact skill apply when checking OMR bubble sheets or proofreading a maths solution?": "OMR शीट जाँचने या गणित का हल दोबारा पढ़ने में यह कौशल कैसे काम आता है?", "Exam-Hall Transfer": "परीक्षा-हॉल में उपयोग", "Station 5: Rule-Switching Card Sorter": "स्टेशन 5: नियम-परिवर्तन कार्ड अभ्यास", "Watch the yellow Active Rule banner closely — the sorting rule switches mid-round!": "पीले सक्रिय नियम बैनर पर ध्यान दें — राउंड के बीच में नियम बदल जाता है!", "Start 12-Card Round": "12-कार्ड राउंड शुरू करें", "Rule shifts cleanly every 4 cards (Shape ↔ Colour ↔ Count)": "हर 4 कार्ड के बाद नियम बदलता है (आकृति ↔ रंग ↔ संख्या)", "Card 0 / 12": "कार्ड 0 / 12", "Active Rule: Tap Start to Reveal": "सक्रिय नियम: शुरू करने पर दिखेगा", "Stimulus card appears here": "कार्ड यहाँ दिखाई देगा", "Follow the current rule, then adapt quickly when the banner switches.": "वर्तमान नियम का पालन करें और बैनर बदलते ही तुरंत तरीका बदलें।", "Follow the active sorting rule in the amber banner.": "पीले बैनर में दिखाए गए सक्रिय नियम का पालन करें।", "Round Complete!": "राउंड पूरा हुआ!", "Compare Same-Rule vs. Rule-Switch accuracy — notice how switching rules takes extra mental effort!": "समान-नियम बनाम नियम-परिवर्तन की सटीकता की तुलना करें — देखें कि नियम बदलने पर अतिरिक्त मानसिक प्रयास कैसे लगता है!", "Overall Accuracy": "कुल सटीकता", "Same-Rule Trials": "समान-नियम प्रयास", "Rule-Switch Trials": "नियम-परिवर्तन प्रयास", "Cognitive Flexibility & Set-Shifting:": "संज्ञानात्मक लचीलापन व नियम परिवर्तन:", "Holding onto an old rule after the task changes creates a momentary \"switch cost\" (perseveration). Flexibility means noticing the new cue and updating your strategy cleanly.": "काम बदलने के बाद भी पुराने नियम पर अड़े रहने से क्षणिक गलती होती है। लचीलेपन का अर्थ है नया संकेत पहचानकर अपनी रणनीति बदलना।", "Which trial tripped you up most — the middle of a rule or the very first card right after a switch?": "आप सबसे ज़्यादा कहाँ अटके — नियम के बीच में या नियम बदलने के ठीक बाद वाले पहले कार्ड पर?", "In real school life, where do we have to switch \"rules\" quickly (e.g., playground energy → quiet study hour, or Science → Language exam)?": "स्कूल जीवन में हमें कब तेज़ी से \"नियम\" बदलने पड़ते हैं (खेल के मैदान की ऊर्जा → शांत स्टडी ऑवर, या विज्ञान → भाषा परीक्षा)?", "What helps when a study method stops working for a difficult chapter?": "जब किसी कठिन अध्याय के लिए पुरानी पढ़ाई विधि काम न करे, तो क्या मदद करता है?", "Classroom Takeaway": "कक्षा का मुख्य संदेश", "When switching activities (like walking from lunch into class), a 15-second transition cue—closing the previous notebook, taking one breath, and naming the new subject—cuts mental switch cost dramatically.": "एक गतिविधि से दूसरी में जाते समय (जैसे लंच से कक्षा में), 15 सेकंड का संकेत—पुरानी कॉपी बंद करना, एक साँस लेना और नए विषय का नाम बोलना—मानसिक भटकाव को तुरंत कम करता है।", "MindBridge Focus & Cognitive Development Lab": "माइंडब्रिज फ़ोकस व संज्ञानात्मक विकास लैब", "Non-Diagnostic Tier-1 Classroom Skill Lab • Zero Student PII Stored": "गैर-नैदानिक टियर-1 कौशल लैब • कोई छात्र PII सेव नहीं", "Circle": "वृत्त (Circle)", "Square": "वर्ग (Square)", "Triangle": "त्रिभुज (Triangle)", "Teal": "हरा-नीला (Teal)", "Amber": "अंबर (Amber)", "Plum": "बैंगनी (Plum)", "Smooth mental switch! Updated rule cleanly.": "बेहतरीन मानसिक बदलाव! नया नियम तुरंत अपनाया।", "Correct match!": "सही मिलान!", "Mixed": "मिश्रित", "Module": "मॉड्यूल", "Shift": "बदलाव", "Cancel": "रद्द करें", "Prompt": "शीघ्र", "Status": "स्थिति"};
+
+      // Merge into global MINDBRIDGE_HI so mindbridge-engine.js v4.1 stays 100% compatible
+      window.MINDBRIDGE_HI = Object.assign(window.MINDBRIDGE_HI || {}, HI_DICT);
+
+      function normKey(s) {
+        return String(s || "")
+          .replace(/\u00a0/g, " ")
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201c\u201d]/g, '"')
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      const NORM_TE = {};
+      const NORM_HI = {};
+      Object.keys(TE_DICT).forEach(function (k) { NORM_TE[normKey(k)] = TE_DICT[k]; });
+      Object.keys(HI_DICT).forEach(function (k) { NORM_HI[normKey(k)] = HI_DICT[k]; });
+
+      function translateDynamic(orig, lang) {
+        const n = normKey(orig);
+        if (!n) return null;
+        const map = lang === "te" ? NORM_TE : NORM_HI;
+        if (map[n]) return map[n];
+
+        let m;
+        if ((m = n.match(/^Showing (\d+) of 9 active modules(.*)$/))) {
+          return lang === "te"
+            ? "మొత్తం 9లో " + m[1] + " యాక్టివ్ మాడ్యూల్స్ చూపబడుతున్నాయి"
+            : "कुल 9 में से " + m[1] + " सक्रिय मॉड्यूल दिख रहे हैं";
+        }
+        if ((m = n.match(/^Trial (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "ప్రయత్నం " : "प्रयास ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Signal (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "సిగ్నల్ " : "संकेत ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Card (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "కార్డ్ " : "कार्ड ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Time: (\d+)s$/))) {
+          return lang === "te" ? "సమయం: " + m[1] + " సె." : "समय: " + m[1] + "s";
+        }
+        if ((m = n.match(/^(\d+) \/ (\d+) completed$/))) {
+          return lang === "te" ? m[1] + " / " + m[2] + " పూర్తయ్యాయి" : m[1] + " / " + m[2] + " पूर्ण";
+        }
+        if ((m = n.match(/^Step (\d+):$/))) {
+          return (lang === "te" ? "దశ " : "चरण ") + m[1] + ":";
+        }
+        if ((m = n.match(/^Overdue \((\d+)d\)$/))) {
+          return lang === "te" ? "బాకీ (" + m[1] + " రోజులు)" : "बकाया (" + m[1] + " दिन)";
+        }
+        if ((m = n.match(/^In (\d+)d \((.+)\)$/))) {
+          return lang === "te" ? m[1] + " రోజుల్లో (" + m[2] + ")" : m[1] + " दिन में (" + m[2] + ")";
+        }
+        if ((m = n.match(/^(\d+) specialist escalations?$/))) {
+          return lang === "te" ? m[1] + " బాహ్య నిపుణుల రిఫరల్స్" : m[1] + " विशेषज्ञ रेफ़रल";
+        }
+        if ((m = n.match(/^Active Rule: Sort by (SHAPE|COLOUR|COUNT)$/))) {
+          const rMap = { SHAPE: ["ఆకారం", "आकृति"], COLOUR: ["రంగు", "रंग"], COUNT: ["సంఖ్య", "संख्या"] };
+          return (lang === "te" ? "ప్రస్తుత నియమం: " : "सक्रिय नियम: ") + rMap[m[1]][lang === "te" ? 0 : 1];
+        }
+        if ((m = n.match(/^RULE SWITCH! Sort by (SHAPE|COLOUR|COUNT)$/))) {
+          const rMap = { SHAPE: ["ఆకారం", "आकृति"], COLOUR: ["రంగు", "रंग"], COUNT: ["సంఖ్య", "संख्या"] };
+          return (lang === "te" ? "నియమం మారింది! " : "नियम बदला! ") + rMap[m[1]][lang === "te" ? 0 : 1] + (lang === "te" ? " ప్రకారం ఎంచుకోండి" : " के अनुसार चुनें");
+        }
+        if ((m = n.match(/^Matched \((\d+)\)$/))) {
+          return lang === "te" ? "కోడ్-మ్యాచ్ (" + m[1] + ")" : "कोड-मैच (" + m[1] + ")";
+        }
+        return null;
+      }
+
+      const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, SVG: 1, CODE: 1, NOSCRIPT: 1 };
+      let currentV5Lang = "en";
+      let isApplying = false;
+
+      function isSkippedNode(node) {
+        let p = node.parentElement;
+        while (p) {
+          if (SKIP_TAGS[p.tagName]) return true;
+          if (p.id === "langBtn" || p.classList.contains("mb-lang-seg") || p.classList.contains("mb-display-seg") || p.id === "mbOfflinePill" || p.id === "mbCloudBtn") return true;
+          p = p.parentElement;
+        }
+        return false;
+      }
+
+      function applyV5Language(lang) {
+        if (lang !== "en" && lang !== "te" && lang !== "hi") lang = "en";
+        currentV5Lang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+
+        if (isApplying) return;
+        isApplying = true;
+        try {
+          const lb = document.getElementById("langBtn");
+          if (lb) {
+            lb.textContent = lang === "en" ? "EN | తెలుగు | हिन्दी" : (lang === "te" ? "తెలుగు (మార్చండి)" : "हिन्दी (बदलें)");
+          }
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (isSkippedNode(node)) continue;
+            const raw = node.nodeValue;
+            if (!raw || !raw.trim()) continue;
+
+            if (node._mbOrigEn === undefined) {
+              const pe = node.parentElement;
+              const hasSingleTextChild = pe && pe.childNodes.length === 1 && pe.hasAttribute("data-en");
+              if (hasSingleTextChild) {
+                node._mbOrigEn = pe.getAttribute("data-en");
+                node._mbLead = "";
+                node._mbTrail = "";
+              } else {
+                const lead = raw.match(/^\s*/)[0];
+                const trail = raw.match(/\s*$/)[0];
+                node._mbOrigEn = raw.trim();
+                node._mbLead = lead;
+                node._mbTrail = trail;
+              }
+            }
+
+            if (lang === "en") {
+              const desired = (node._mbLead || "") + node._mbOrigEn + (node._mbTrail || "");
+              if (node.nodeValue !== desired) node.nodeValue = desired;
+            } else {
+              let translated = translateDynamic(node._mbOrigEn, lang);
+              if (!translated && lang === "te" && node.parentElement && node.parentElement.childNodes.length === 1 && node.parentElement.hasAttribute("data-te")) {
+                translated = node.parentElement.getAttribute("data-te");
+              }
+              if (translated) {
+                const desired = (node._mbLead || "") + translated + (node._mbTrail || "");
+                if (node.nodeValue !== desired) node.nodeValue = desired;
+              } else {
+                const fallbackEn = (node._mbLead || "") + node._mbOrigEn + (node._mbTrail || "");
+                if (node.nodeValue !== fallbackEn) node.nodeValue = fallbackEn;
+              }
+            }
+          }
+
+          document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (inp) {
+            if (!inp.dataset.mbOrigPh) inp.dataset.mbOrigPh = inp.getAttribute("placeholder") || "";
+            if (lang === "en") {
+              inp.setAttribute("placeholder", inp.dataset.mbOrigPh);
+            } else {
+              const tr = translateDynamic(inp.dataset.mbOrigPh, lang);
+              inp.setAttribute("placeholder", tr || inp.dataset.mbOrigPh);
+            }
+          });
+        } finally {
+          isApplying = false;
+        }
+      }
+
+      window.toggleLanguage = function () {
+        const next = currentV5Lang === "en" ? "te" : (currentV5Lang === "te" ? "hi" : "en");
+        applyV5Language(next);
+      };
+
+      document.addEventListener("click", function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest(".mb-lang-opt") : null;
+        if (!btn) return;
+        const txt = (btn.textContent || "").trim();
+        let target = btn.getAttribute("data-lang");
+        if (!target) {
+          if (txt.indexOf("తెలుగు") !== -1) target = "te";
+          else if (txt.indexOf("हिन्दी") !== -1 || txt.indexOf("हिंदी") !== -1) target = "hi";
+          else target = "en";
+        }
+        setTimeout(function () { applyV5Language(target); }, 45);
+        setTimeout(function () { applyV5Language(target); }, 180);
+      }, true);
+
+      let mutTimer = null;
+      const mainEl = document.getElementById("mainContent") || document.body;
+      if (typeof MutationObserver !== "undefined" && mainEl) {
+        const obs = new MutationObserver(function () {
+          if (isApplying || currentV5Lang === "en") return;
+          clearTimeout(mutTimer);
+          mutTimer = setTimeout(function () { applyV5Language(currentV5Lang); }, 35);
+        });
+        obs.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      function bootSavedLang() {
+        let saved = "en";
+        try { saved = localStorage.getItem(LANG_STORAGE_KEY) || "en"; } catch (e) {}
+        if (saved === "te" || saved === "hi") applyV5Language(saved);
+      }
+      setTimeout(bootSavedLang, 80);
+      setTimeout(bootSavedLang, 450);
+      setTimeout(bootSavedLang, 1100);
+
+      window.MindBridgeV5I18n = { apply: applyV5Language, getLang: function () { return currentV5Lang; } };
     })();
   </script>
 </body>

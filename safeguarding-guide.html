@@ -11,7 +11,1364 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="mindbridge-theme-v5.css" />
+  <style id="mbThemeV5">
+/* ============================================================================
+   MindBridge Counselling Lab — v5.0 Visual Design System
+   Calm, trustworthy, WCAG 2.2 AA accessible school wellbeing architecture.
+   Brand Palette:
+     Deep Teal   #174B50 | Teal Green  #2F766F | Warm Ivory  #F5F4ED
+     Pale Mint   #E9F2EF | Muted Coral #E58C70 | Warm Amber  #E8BD65
+     Charcoal    #203333 | Muted Ink   #445959 | Border      #D3E0DC
+   ============================================================================ */
+
+:root {
+  --mb-teal-deep: #174B50;
+  --mb-teal-mid: #2F766F;
+  --mb-teal-soft: #E9F2EF;
+  --mb-ivory: #F5F4ED;
+  --mb-surface: #FFFFFF;
+  --mb-coral: #E58C70;
+  --mb-coral-soft: #FCEEE9;
+  --mb-amber: #E8BD65;
+  --mb-amber-soft: #FBF4E2;
+  --mb-indigo-soft: #ECEFF8;
+  --mb-indigo-ink: #2C3E6B;
+  --mb-ink: #203333;
+  --mb-ink-muted: #445959;
+  --mb-border: #D3E0DC;
+  --mb-border-strong: #B4C9C3;
+  --mb-crisis: #A61B1B;
+  --mb-crisis-hover: #881414;
+
+  --mb-font-sans: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mb-radius-sm: 10px;
+  --mb-radius-md: 16px;
+  --mb-radius-lg: 22px;
+  --mb-shadow-sm: 0 2px 8px rgba(23, 75, 80, 0.06);
+  --mb-shadow-md: 0 8px 24px rgba(23, 75, 80, 0.09);
+  --mb-max-w: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mb-font-sans);
+  background: var(--mb-ivory);
+  color: var(--mb-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--mb-teal-deep);
+}
+
+/* Visible keyboard accessibility focus ring (WCAG 2.2) */
+:focus-visible {
+  outline: 3px solid var(--mb-amber);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  z-index: 9999;
+  text-decoration: none;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--mb-max-w);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================================================
+   TWO-TIER COLLISION-FREE HEADER
+   Tier 1: Brand Identity + Calm Navigation
+   Tier 2: Facilitator & Smartboard Utility Bar (hosts mindbridge-engine.js hooks)
+   ============================================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--mb-border);
+}
+
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 8px 0;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--mb-ink);
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+
+.brand-text span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--mb-ink-muted);
+  font-weight: 500;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--mb-ink);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  min-height: 40px;
+  font-family: inherit;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.nav-link:hover {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+
+.nav-link.workspace-pill {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+.nav-link.workspace-pill:hover {
+  background: var(--mb-teal-mid);
+  color: #FFFFFF;
+}
+
+.vault-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--mb-amber);
+  color: var(--mb-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Tier 2: Smartboard & Accessibility Bar (Engine Auto-Injection Zone) */
+.utility-strip {
+  background: var(--mb-teal-soft);
+  border-top: 1px solid var(--mb-border);
+  padding: 6px 0;
+}
+
+.utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.utility-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mb-teal-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.util-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--mb-border-strong);
+  background: #FFFFFF;
+  color: var(--mb-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 34px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.util-btn:hover {
+  background: var(--mb-ivory);
+  border-color: var(--mb-teal-mid);
+}
+
+/* Harmonize auto-injected v4.1 engine controls to calm v5.0 palette */
+.site-header .mb-lang-seg,
+.site-header .mb-display-seg {
+  background: #FFFFFF !important;
+  border: 1px solid var(--mb-border-strong) !important;
+  border-radius: 8px !important;
+  padding: 2px !important;
+}
+
+.site-header .mb-lang-opt,
+.site-header .mb-disp-btn {
+  color: var(--mb-ink) !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+.site-header .mb-lang-opt.active,
+.site-header .mb-disp-btn.active {
+  background: var(--mb-teal-deep) !important;
+  color: #FFFFFF !important;
+}
+
+.site-header .mb-offline-pill {
+  background: #FFFFFF !important;
+  color: var(--mb-teal-deep) !important;
+  border: 1px solid var(--mb-border-strong) !important;
+  font-weight: 600 !important;
+}
+
+.site-header .mb-crisis-pill {
+  background: var(--mb-crisis) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--mb-crisis) !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  padding: 6px 12px !important;
+}
+.site-header .mb-crisis-pill:hover {
+  background: var(--mb-crisis-hover) !important;
+}
+
+.site-header .mb-cloud-btn {
+  background: #FFFFFF !important;
+  color: var(--mb-teal-deep) !important;
+  border: 1px solid var(--mb-teal-mid) !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.site-header .mb-cloud-btn.signed-in {
+  background: var(--mb-teal-mid) !important;
+  color: #FFFFFF !important;
+  border-color: var(--mb-teal-mid) !important;
+}
+
+/* ============================================================================
+   ZONE 1: CALM HERO & ROLE-BASED ENTRY
+   ============================================================================ */
+.hero-section {
+  padding: 40px 0 32px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-lg);
+  padding: 34px 36px;
+  box-shadow: var(--mb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scope-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  width: fit-content;
+  margin-bottom: 16px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 14px;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--mb-teal-deep);
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  color: var(--mb-ink-muted);
+  max-width: 56ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background: var(--mb-teal-mid);
+}
+
+.btn-secondary {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  border-color: var(--mb-border-strong);
+}
+.btn-secondary:hover {
+  background: #DCEAE5;
+  border-color: var(--mb-teal-mid);
+}
+
+.btn-outline {
+  background: #FFFFFF;
+  color: var(--mb-teal-deep);
+  border-color: var(--mb-border-strong);
+}
+.btn-outline:hover {
+  background: var(--mb-teal-soft);
+  border-color: var(--mb-teal-mid);
+}
+
+.btn-coral {
+  background: var(--mb-coral);
+  color: var(--mb-ink);
+}
+.btn-coral:hover {
+  background: #DC7B5D;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mb-border);
+}
+
+.metric-chip {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.metric-chip strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+.metric-chip span {
+  font-size: 0.76rem;
+  color: var(--mb-ink-muted);
+  font-weight: 500;
+}
+
+/* Right Hero Panel: Classroom Topic Matcher (Explicit Navigation Aid) */
+.hero-finder {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  border-radius: var(--mb-radius-lg);
+  padding: 28px;
+  box-shadow: var(--mb-shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.finder-head-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 600;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.hero-finder h2 {
+  margin: 0 0 6px;
+  font-size: 1.28rem;
+  line-height: 1.3;
+  color: #FFFFFF;
+}
+
+.finder-desc {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: #DCECE9;
+}
+
+.finder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.finder-choice {
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 48px;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.finder-choice:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+.finder-choice.selected {
+  background: var(--mb-amber);
+  color: var(--mb-ink);
+  border-color: var(--mb-amber);
+}
+
+.finder-result {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.finder-result p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #F2FAF8;
+}
+.finder-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.finder-launch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--mb-coral);
+  color: var(--mb-ink);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+.finder-launch:hover {
+  background: #DC7B5D;
+}
+
+.finder-disclaimer {
+  margin: 12px 0 0;
+  font-size: 0.74rem;
+  color: #CDE2DE;
+  line-height: 1.45;
+}
+
+/* ============================================================================
+   ZONE 2: FOUR WELLBEING LABS & 9 GROUP MODULES
+   ============================================================================ */
+.section-block {
+  padding: 28px 0 36px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mb-teal-mid);
+  margin-bottom: 4px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  color: var(--mb-teal-deep);
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  color: var(--mb-ink-muted);
+  max-width: 64ch;
+}
+
+/* Four Wellbeing Lab Category Cards */
+.lab-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.lab-pill-card {
+  text-align: left;
+  background: var(--mb-surface);
+  border: 1.5px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 16px 18px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.lab-pill-card:hover {
+  border-color: var(--mb-teal-mid);
+  box-shadow: var(--mb-shadow-sm);
+}
+
+.lab-pill-card.active {
+  background: var(--mb-teal-soft);
+  border-color: var(--mb-teal-deep);
+  box-shadow: var(--mb-shadow-sm);
+}
+
+.lab-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+.lab-pill-card.active .lab-icon-badge {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+
+.lab-pill-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  color: var(--mb-ink);
+}
+
+.lab-pill-card p {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.45;
+}
+
+.lab-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+}
+
+/* Filter Toolbar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 22px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mb-ink-muted);
+  margin-right: 2px;
+}
+
+.filter-btn {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--mb-border-strong);
+  background: var(--mb-ivory);
+  color: var(--mb-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  font-family: inherit;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--mb-teal-mid);
+  background: var(--mb-teal-soft);
+}
+
+.filter-btn.active {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  border-color: var(--mb-teal-deep);
+}
+
+.filter-count-readout {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--mb-ink-muted);
+}
+
+/* Module Cards Grid — Clean White Cards, Consistent Icons, Restrained Accents */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mod-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-top: 4px solid var(--mb-teal-mid);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+  box-shadow: var(--mb-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.mod-card:hover {
+  border-color: var(--mb-teal-deep);
+  box-shadow: var(--mb-shadow-md);
+  transform: translateY(-2px);
+}
+
+.mod-card.lab-emotional { border-top-color: var(--mb-teal-mid); }
+.mod-card.lab-focus     { border-top-color: var(--mb-amber); }
+.mod-card.lab-safety    { border-top-color: var(--mb-teal-deep); }
+.mod-card.lab-career    { border-top-color: var(--mb-coral); }
+
+.mod-card.highlighted {
+  box-shadow: 0 0 0 3px var(--mb-amber), var(--mb-shadow-md);
+}
+
+.mod-card.hidden-card {
+  display: none;
+}
+
+.mod-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.mod-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+}
+
+.mod-svg-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mod-lab-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  color: var(--mb-ink);
+}
+
+.mod-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.32;
+  color: var(--mb-ink);
+}
+
+.mod-card p {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.52;
+}
+
+.mod-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+
+.mod-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.mod-launch-btn:hover {
+  background: var(--mb-teal-mid);
+}
+
+/* Upcoming Phase 3 Preview Card (Non-404 Roadmap Card) */
+.mod-card.upcoming-card {
+  background: var(--mb-ivory);
+  border-style: dashed;
+  border-color: var(--mb-border-strong);
+  border-top: 4px solid var(--mb-amber);
+}
+.upcoming-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: var(--mb-amber-soft);
+  border: 1px solid var(--mb-amber);
+  color: var(--mb-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   CLASSROOM ARRIVAL RESET (Breath + Non-Breath Grounding Option)
+   ============================================================================ */
+.reset-panel {
+  margin-top: 26px;
+  background: var(--mb-teal-soft);
+  border: 1px solid var(--mb-border-strong);
+  border-radius: var(--mb-radius-lg);
+  padding: 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.reset-panel h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--mb-teal-deep);
+}
+
+.reset-panel p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--mb-ink-muted);
+}
+
+.reset-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.breath-visual {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--mb-teal-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  transition: transform 4s ease-in-out, background 0.6s ease;
+}
+.breath-visual.inhale {
+  transform: scale(1.12);
+  background: #DDF0EA;
+}
+.breath-visual.hold {
+  transform: scale(1.12);
+  background: var(--mb-amber-soft);
+}
+.breath-visual.exhale {
+  transform: scale(0.95);
+  background: #FFFFFF;
+}
+.breath-visual strong {
+  font-size: 0.88rem;
+  color: var(--mb-teal-deep);
+  line-height: 1.2;
+}
+.breath-visual span {
+  font-size: 0.74rem;
+  color: var(--mb-ink-muted);
+}
+
+/* ============================================================================
+   ZONE 3: COUNSELLOR WORKSPACE & INSTITUTIONAL ARCHITECTURE
+   ============================================================================ */
+.workspace-band {
+  background: var(--mb-surface);
+  border-top: 1px solid var(--mb-border);
+  border-bottom: 1px solid var(--mb-border);
+  padding: 36px 0;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ws-card {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ws-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.ws-status.live {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+.ws-status.planned {
+  background: var(--mb-amber-soft);
+  color: var(--mb-ink);
+}
+
+.ws-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  color: var(--mb-ink);
+}
+
+.ws-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mb-ink-muted);
+}
+
+.ws-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font-family: inherit;
+  width: fit-content;
+}
+.ws-link:hover {
+  text-decoration: underline;
+}
+
+/* School-Context Flexible Schedule */
+.context-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.term-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.term-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 18px;
+}
+
+.term-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.term-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  color: var(--mb-ink);
+}
+.term-timing {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--mb-teal-mid);
+  margin-bottom: 8px;
+}
+.term-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--mb-ink-muted);
+}
+
+/* Governance & Privacy Charter */
+.charter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.charter-card {
+  background: var(--mb-surface);
+  border: 1px solid var(--mb-border);
+  border-radius: var(--mb-radius-md);
+  padding: 20px;
+}
+
+.charter-card h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--mb-teal-deep);
+}
+
+.charter-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--mb-ink-muted);
+  line-height: 1.56;
+}
+
+/* ============================================================================
+   MODALS (Quick-Start, Evidence Register, Counsellor Profile)
+   ============================================================================ */
+.v5-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 45, 48, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 500;
+}
+.v5-modal-backdrop.open {
+  display: flex;
+}
+
+.v5-modal {
+  background: #FFFFFF;
+  color: var(--mb-ink);
+  width: 100%;
+  max-width: 760px;
+  max-height: 86vh;
+  border-radius: var(--mb-radius-lg);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.v5-modal-head {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.v5-modal-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.v5-modal-close {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.v5-modal-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.v5-modal-body {
+  padding: 22px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.ev-item {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-left: 4px solid var(--mb-teal-mid);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.ev-item strong {
+  display: block;
+  color: var(--mb-teal-deep);
+  margin-bottom: 3px;
+}
+
+.stage-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.stage-box {
+  background: var(--mb-teal-soft);
+  border: 1px solid var(--mb-border);
+  border-radius: 10px;
+  padding: 12px;
+}
+.stage-box strong {
+  display: block;
+  color: var(--mb-teal-deep);
+  font-size: 0.88rem;
+  margin-bottom: 3px;
+}
+.stage-box span {
+  font-size: 0.82rem;
+  color: var(--mb-ink-muted);
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.site-footer {
+  background: var(--mb-teal-deep);
+  color: #E8F2F0;
+  padding: 30px 0 26px;
+  margin-top: 24px;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.footer-brand strong {
+  display: block;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+.footer-brand p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #CFE3DF;
+  max-width: 52ch;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.footer-links a,
+.footer-links button {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+.footer-links a:hover,
+.footer-links button:hover {
+  text-decoration: underline;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  font-size: 0.78rem;
+  color: #CFE3DF;
+}
+
+/* ============================================================================
+   PROJECTOR-SAFE HIGH-CONTRAST MODE & REDUCED MOTION (WCAG 2.2)
+   ============================================================================ */
+html.mb-high-contrast body,
+html.mb-high-contrast .site-header,
+html.mb-high-contrast .utility-strip,
+html.mb-high-contrast .hero-copy,
+html.mb-high-contrast .mod-card,
+html.mb-high-contrast .lab-pill-card,
+html.mb-high-contrast .workspace-band,
+html.mb-high-contrast .ws-card,
+html.mb-high-contrast .term-card,
+html.mb-high-contrast .charter-card,
+html.mb-high-contrast .reset-panel,
+html.mb-high-contrast .filter-bar {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+  box-shadow: none !important;
+}
+html.mb-high-contrast .hero-finder,
+html.mb-high-contrast .site-footer {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+}
+html.mb-high-contrast p,
+html.mb-high-contrast span,
+html.mb-high-contrast h1,
+html.mb-high-contrast h2,
+html.mb-high-contrast h3 {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE LAYOUT (Smartboard, Tablet & Mobile)
+   ============================================================================ */
+@media (max-width: 1020px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .lab-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modules-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .charter-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .header-main { flex-direction: column; align-items: flex-start; }
+  .hero-copy { padding: 24px 20px; }
+  .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .finder-grid { grid-template-columns: 1fr; }
+  .lab-overview-grid { grid-template-columns: 1fr; }
+  .modules-grid { grid-template-columns: 1fr; }
+  .workspace-grid { grid-template-columns: 1fr; }
+  .term-grid { grid-template-columns: 1fr; }
+  .reset-panel { grid-template-columns: 1fr; text-align: left; }
+  .stage-list { grid-template-columns: 1fr; }
+}
+
+@media print {
+  .site-header, .utility-strip, .hero-finder, .reset-panel, .filter-bar, .v5-modal-backdrop {
+    display: none !important;
+  }
+  body { background: #FFFFFF; color: #000000; }
+}
+  </style>
   <style>
     /* ========================================================================
        SAFEGUARDING & CRISIS ACTION GUIDE — OPERATIONAL STYLES (v5.0)
@@ -681,7 +2038,7 @@
   <footer class="site-footer no-print" role="contentinfo">
     <div class="container">
       <div class="footer-meta" style="padding-top:0;">
-        <span><strong>MindBridge Safeguarding &amp; Crisis Guide</strong> • v5.0 (Phase 4)</span>
+        <span><strong>MindBridge Safeguarding &amp; Crisis Guide</strong> • v5.0 (Complete Release)</span>
         <span>Decision-support reference only — have institution-specific wording reviewed by your local POCSO / Child Protection Officer</span>
         <span><strong>Zero PII Stored</strong> in browser storage</span>
       </div>
@@ -993,6 +2350,210 @@
       });
 
       renderPathway("pocso");
+    })();
+  </script>
+
+  <!-- MindBridge v5.2 Self-Contained Universal Trilingual Engine (EN | తెలుగు | हिन्दी) -->
+  <script id="mbV5I18nScript">
+    (function () {
+      "use strict";
+      const LANG_STORAGE_KEY = "mindbridge_lang_v3";
+      const TE_DICT = {"Skip to safeguarding protocols": "భద్రతా ప్రోటోకాల్స్‌కు వెళ్లండి", "MindBridge Counselling Lab": "మైండ్‌బ్రిడ్జ్ కౌన్సెలింగ్ ల్యాబ్", "Safeguarding": "భద్రతా గైడ్", "Printable Forms": "ప్రింట్ ఫారాలు", "Guide": "సెషన్ గైడ్", "Counsellor": "కౌన్సెలర్", "Counsellor Workspace": "కౌన్సెలర్ వర్క్‌స్పేస్", "Facilitator & Safeguarding Controls": "ఫెసిలిటేటర్ & భద్రతా నియంత్రణలు", "Fullscreen": "ఫుల్ స్క్రీన్", "← All Wellbeing Labs": "← అన్ని వెల్‌బీయింగ్ ల్యాబ్స్", "Evidence Register": "ఆధారాల రిజిస్టర్", "• v5.0 (Complete Release)": "• v5.2 (పూర్తి విడుదల)", "Cyber Safety": "సైబర్ భద్రత", "CBSE Acad.-17/2015": "CBSE Acad.-17/2015", "Teal": "ఆకుపచ్చ-నీలం (Teal)", "Amber": "పసుపు-గోధుమ (Amber)", "Module": "మాడ్యూల్", "Teacher": "ఉపాధ్యాయుడు", "Hostel Warden": "హాస్టల్ వార్డెన్", "Parent / Guardian": "తల్లిదండ్రులు / సంరక్షకులు", "External Referral": "బాహ్య నిపుణుల రిఫరల్", "Follow-Up": "ఫాలో-అప్", "MindBridge Safeguarding & Crisis Guide": "మైండ్‌బ్రిడ్జ్ భద్రత & అత్యవసర గైడ్", "Statutory Response Pathways & Escalation Protocols (India)": "చట్టబద్ధమైన రక్షణ విధానాలు & అత్యవసర చర్యలు (భారత్)", "Print Active Protocol": "ప్రోటోకాల్ ప్రింట్", "Operational Decision-Support Reference • Zero Disclosure Data Stored": "నిర్ణయ సహాయక మార్గదర్శి • వ్యక్తిగత వివరాలు ఇక్కడ సేవ్ చేయబడవు", "School Safeguarding & Crisis Response Guide": "పాఠశాల భద్రత & అత్యవసర స్పందన మార్గదర్శి", "Step-by-step action checklists aligned with Indian statutory frameworks (POCSO Act 2012, CBSE Acad.-17/2015, RTE Section 17, and verified national helplines) for school counsellors, principals, teachers, and hostel wardens.": "కౌన్సెలర్లు, ప్రిన్సిపాల్స్, ఉపాధ్యాయులు & హాస్టల్ వార్డెన్ల కోసం POCSO చట్టం 2012, CBSE Acad.-17/2015, RTE సెక్షన్ 17 & జాతీయ హెల్ప్‌లైన్లకు అనుగుణంగా స్పష్టమైన చర్యల మార్గదర్శి.", "Emergency / Police": "అత్యవసరం / పోలీసు", "Childline India": "చైల్డ్‌లైన్ ఇండియా", "Tele-MANAS 24×7": "టెలీ-మానస్ 24×7", "Ambulance / Medical": "అంబులెన్స్ / వైద్యం", "Professional Judgement & Privacy Guardrail:": "వృత్తిపరమైన విచక్షణ & గోప్యతా నియమం:", "Statutory Mandatory": "చట్టబద్ధమైన తప్పనిసరి", "Abuse / Exploitation (POCSO)": "దుర్వినియోగం / దోపిడీ (POCSO)", "Section 19 SJPU / Police & CWC": "సెక్షన్ 19 SJPU / పోలీసు & CWC", "Immediate Safety": "తక్షణ భద్రత", "Self-Harm or Suicide Risk": "స్వీయ-హాని లేదా ఆత్మహత్య ప్రమాదం", "Continuous supervision & 14416": "నిరంతర పర్యవేక్షణ & 14416", "Acute Danger / Medical": "తీవ్ర ప్రమాదం / వైద్య అత్యవసరం", "112 / 108 & campus containment": "112 / 108 & క్యాంపస్ భద్రత", "Safety-Critical": "భద్రతా అత్యవసరం", "Violence or Serious Threats": "హింస లేదా తీవ్ర బెదిరింపులు", "De-escalation, safety & handover": "శాంతింపజేయడం, భద్రత & హ్యాండోవర్", "School Statutory": "పాఠశాల నిబంధన", "Severe Bullying / Ragging": "తీవ్ర బుల్లియింగ్ / ర్యాగింగ్", "CBSE Acad.-17/2015 & Hostel": "CBSE Acad.-17/2015 & హాస్టల్", "Digital Safety": "డిజిటల్ భద్రత", "Cyber Harassment & Fraud": "సైబర్ వేధింపులు & మోసం", "cybercrime.gov.in vs. 1930": "cybercrime.gov.in vs 1930", "Tier-3 Escalation": "టైర్-3 నిపుణుల సూచన", "Severe Distress / Specialist": "తీవ్ర మనోవేదన / నిపుణుల సహాయం", "External mental-health handover": "బాహ్య మానసిక ఆరోగ్య సూచన", "Reset Ticks": "టిక్స్ రీసెట్ చేయి", "Step-by-Step Operational Action Checklist (Ephemeral — Not Saved)": "దశలవారీ కార్యాచరణ చెక్‌లిస్ట్ (తాత్కాలికం — సేవ్ చేయబడదు)", "Recommended Calm First-Response Wording": "విద్యార్థితో ప్రశాంతంగా మాట్లాడే సూచించిన మాటలు", "Critical Do-Not Guardrails": "తప్పక నివారించాల్సిన పొరపాట్లు", "Who Must Be Informed & Statutory Route": "ఎవరికి తెలియజేయాలి & చట్టబద్ధ మార్గం", "Applicable Legal / Institutional Framework": "వర్తించే చట్టం / సంస్థాగత మార్గదర్శకాలు", "Documentation & Confidentiality Rule": "నమోదు & గోప్యతా నియమం", "Follow-Up & Safety Responsibility": "ఫాలో-అప్ & భద్రతా బాధ్యత", "Local Campus Safeguarding Contacts (Fill After Printing)": "స్థానిక క్యాంపస్ భద్రతా ఫోన్ నంబర్లు (ప్రింట్ తర్వాత రాయండి)", "Principal / Head of School": "ప్రిన్సిపాల్ / పాఠశాల ప్రధానోపాధ్యాయులు", "School Safeguarding / POCSO Lead": "పాఠశాల భద్రతా / POCSO అధికారి", "Nearest SJPU / Police Station": "సమీప SJPU / పోలీస్ స్టేషన్", "District CWC / DCPU & Medical": "జిల్లా CWC / DCPU & వైద్య అధికారి", "Verified National Helplines & Statutory Reporting Directory (India)": "ధృవీకరించబడిన జాతీయ హెల్ప్‌లైన్లు & రిపోర్టింగ్ డైరెక్టరీ (భారత్)", "Service / Authority": "సేవ / అధికారి", "Number / Portal": "నంబర్ / పోర్టల్", "Exact Scope & When to Use": "ఖచ్చితమైన పరిధి & ఎప్పుడు ఉపయోగించాలి", "Key Clarification": "ముఖ్య స్పష్టత", "National Emergency Response (Police / Fire / Emergency)": "జాతీయ అత్యవసర స్పందన (పోలీసు / అగ్నిమాపక / అత్యవసరం)", "Childline India (24×7 Child Protection)": "చైల్డ్‌లైన్ ఇండియా (24×7 బాలల రక్షణ)", "Emergency Medical Ambulance": "అత్యవసర వైద్య అంబులెన్స్", "Tele-MANAS (MoHFW National Mental Health)": "టెలీ-మానస్ (జాతీయ మానసిక ఆరోగ్య హెల్ప్‌లైన్)", "National Cyber Crime Reporting Portal": "జాతీయ సైబర్ క్రైమ్ రిపోర్టింగ్ పోర్టల్", "National Financial Cyber Fraud Helpline": "జాతీయ ఆర్థిక సైబర్ మోసాల హెల్ప్‌లైన్", "NCERT Manodarpan": "NCERT మనోదర్పణ్", "Nasha Mukt Bharat Abhiyaan (NMBA)": "నషా ముక్త్ భారత్ అభియాన్ (NMBA)", "Sexual Abuse or Exploitation Disclosure (POCSO Act, 2012)": "లైంగిక దుర్వినియోగం లేదా దోపిడీ వెల్లడి (POCSO చట్టం, 2012)", "Self-Harm or Suicide-Related Concern": "స్వీయ-హాని లేదా ఆత్మహత్య సంబంధిత ఆందోళన", "Immediate Physical Safety or Medical Emergency": "తక్షణ శారీరక భద్రత లేదా వైద్య అత్యవసరం", "Violence, Weapons or Serious Threats": "హింస, ఆయుధాలు లేదా తీవ్ర బెదిరింపులు", "Severe Bullying, Ragging or Peer Victimisation": "తీవ్ర బుల్లియింగ్, ర్యాగింగ్ లేదా సహచరుల వేధింపు", "Cyberbullying, Online Grooming or Financial Cyber Fraud": "సైబర్ బుల్లియింగ్, ఆన్‌లైన్ గ్రూమింగ్ లేదా ఆర్థిక సైబర్ మోసం", "Severe Emotional Distress or External Specialist Referral": "తీవ్ర భావోద్వేగ వేదన లేదా బాహ్య నిపుణుల రిఫరల్", "Immediate physical danger, violence, weapon threat, or urgent police assistance.": "తక్షణ శారీరక ప్రమాదం, హింస, ఆయుధ బెదిరింపు లేదా అత్యవసర పోలీసు సహాయం.", "Use immediately whenever a child or staff member faces active physical danger.": "విద్యార్థి లేదా సిబ్బందికి తక్షణ శారీరక ప్రమాదం ఉన్నప్పుడు వెంటనే కాల్ చేయండి.", "Child abuse, neglect, child labour, missing child, hostel emergency, or Child Welfare Committee (CWC) coordination.": "బాలల దుర్వినియోగం, నిర్లక్ష్యం, బాల కార్మికులు, తప్పిపోయిన పిల్లలు, హాస్టల్ అత్యవసరం లేదా CWC సమన్వయం.", "Medical emergency, self-harm injury, poisoning, fainting, or acute physical trauma.": "వైద్య అత్యవసరం, స్వీయ-హాని గాయం, విషప్రయోగం, స్పృహ తప్పడం లేదా తీవ్ర గాయం.", "Call immediately alongside campus nurse/medical officer without delaying care.": "ఆలస్యం చేయకుండా క్యాంపస్ నర్సు/వైద్య అధికారితో పాటు వెంటనే కాల్ చేయండి.", "24×7 free multilingual mental-health crisis support, suicidal distress consultation, and district clinical referral linkage.": "24×7 ఉచిత బహుభాషా మానసిక ఆరోగ్య సహాయం, ఆత్మహత్య నివారణ సంప్రదింపు & జిల్లా ఆసుపత్రి రిఫరల్.", "Available in Telugu, Hindi, English, and major regional Indian languages.": "తెలుగు, హిందీ, ఇంగ్లీష్ మరియు ప్రధాన భారతీయ భాషల్లో అందుబాటులో ఉంది.", "Cyberbullying, online harassment, morphed images, online grooming, or Child Sexual Abuse Material (CSAM).": "సైబర్ బుల్లియింగ్, ఆన్‌లైన్ వేధింపు, మార్ఫింగ్ ఫోటోలు, ఆన్‌లైన్ గ్రూమింగ్ లేదా CSAM.", "Preserve screenshots without deleting; escalate child sexual exploitation immediately to SJPU / Police.": "డిలీట్ చేయకుండా స్క్రీన్‌షాట్‌లు భద్రపరచండి; బాలల లైంగిక దోపిడీని వెంటనే SJPU / పోలీసులకు నివేదించండి.", "Specifically for financial cyber fraud": "ప్రత్యేకంగా ఆర్థిక సైబర్ మోసాలకు మాత్రమే", "(UPI scams, OTP fraud, online money extortion/theft).": "(UPI మోసాలు, OTP మోసం, ఆన్‌లైన్ డబ్బు దోపిడీ/దొంగతనం).", "Student, parent, and teacher psychosocial support for exam stress, academic worry, and school adjustment.": "పరీక్షా ఒత్తిడి, చదువు ఆందోళన & పాఠశాల సర్దుబాటుపై విద్యార్థులు, తల్లిదండ్రులు & ఉపాధ్యాయులకు సహాయం.", "National educational counselling helpline (8:00 AM – 8:00 PM).": "జాతీయ విద్యా కౌన్సెలింగ్ హెల్ప్‌లైన్ (ఉదయం 8:00 – రాత్రి 8:00).", "Confidential youth and family guidance for tobacco, alcohol, or substance-use dependence.": "పొగాకు, మద్యం లేదా మత్తుపదార్థాల వ్యసనం నుండి బయటపడటానికి గోప్యమైన మార్గదర్శనం.", "Pair with non-punitive medical/counselling referral rather than public shaming.": "అందరి ముందు అవమానించకుండా వైద్య & కౌన్సెలింగ్ సహాయంతో జత చేయండి.", "Keep this directory pinned beside the school smartboard, hostel warden desk, and notice board. Always confirm local District Child Protection Unit (DCPU) and nearest SJPU phone numbers at the start of each academic year.": "ఈ డైరెక్టరీని పాఠశాల స్మార్ట్‌బోర్డ్, హాస్టల్ వార్డెన్ బల్ల & నోటీసు బోర్డు వద్ద ఉంచండి. ప్రతి విద్యా సంవత్సరం ప్రారంభంలో స్థానిక DCPU & SJPU నంబర్లను ధృవీకరించండి.", "Statutory Mandatory Protocol • POCSO Act 2012": "చట్టబద్ధమైన తప్పనిసరి ప్రోటోకాల్ • POCSO చట్టం 2012", "Immediate Safety Critical • Continuous Supervision": "తక్షణ భద్రతా అత్యవసరం • నిరంతర పర్యవేక్షణ", "Immediate Safety Critical • Act Within Seconds": "తక్షణ భద్రతా అత్యవసరం • వెంటనే స్పందించండి", "Safety-Critical • De-Escalate & Protect": "భద్రతా అత్యవసరం • శాంతింపజేయండి & రక్షించండి", "School Statutory Protocol • CBSE Acad.-17/2015": "పాఠశాల నిబంధన • CBSE Acad.-17/2015", "Digital Safeguarding • Correct Route Distinction": "డిజిటల్ భద్రత • సరైన మార్గం ఎంపిక", "Tier-3 Clinical Escalation • Scope Boundary": "టైర్-3 నిపుణుల సూచన • పరిధి స్పష్టత"};
+      const HI_DICT = {"Skip to safeguarding protocols": "सुरक्षा प्रोटोकॉल पर जाएँ", "MindBridge Counselling Lab": "माइंडब्रिज काउंसलिंग लैब", "Safeguarding": "सुरक्षा गाइड", "Printable Forms": "प्रिंट फ़ॉर्म", "Guide": "गाइड", "Counsellor": "काउंसलर", "Counsellor Workspace": "काउंसलर वर्कस्पेस", "Facilitator & Safeguarding Controls": "मार्गदर्शक व सुरक्षा नियंत्रण", "Fullscreen": "फुल स्क्रीन", "← All Wellbeing Labs": "← सभी वेलबीइंग लैब्स", "Evidence Register": "वैज्ञानिक आधार रजिस्टर", "• v5.0 (Complete Release)": "• v5.2 (पूर्ण संस्करण)", "Cyber Safety": "साइबर सुरक्षा", "CBSE Acad.-17/2015": "CBSE Acad.-17/2015", "Teal": "हरा-नीला (Teal)", "Amber": "अंबर (Amber)", "Module": "मॉड्यूल", "Teacher": "शिक्षक", "Hostel Warden": "हॉस्टल वार्डन", "Parent / Guardian": "अभिभावक / माता-पिता", "External Referral": "बाहरी विशेषज्ञ रेफ़रल", "Follow-Up": "फ़ॉलो-अप", "MindBridge Safeguarding & Crisis Guide": "माइंडब्रिज सुरक्षा व आपातकालीन गाइड", "Statutory Response Pathways & Escalation Protocols (India)": "वैधानिक सुरक्षा मार्ग एवं आपातकालीन प्रोटोकॉल (भारत)", "Print Active Protocol": "सक्रिय प्रोटोकॉल प्रिंट करें", "Operational Decision-Support Reference • Zero Disclosure Data Stored": "निर्णय-सहायता मार्गदर्शिका • कोई निजी विवरण सेव नहीं होता", "School Safeguarding & Crisis Response Guide": "विद्यालय बाल सुरक्षा एवं आपातकालीन प्रतिक्रिया गाइड", "Step-by-step action checklists aligned with Indian statutory frameworks (POCSO Act 2012, CBSE Acad.-17/2015, RTE Section 17, and verified national helplines) for school counsellors, principals, teachers, and hostel wardens.": "स्कूल काउंसलर, प्राचार्य, शिक्षकों व हॉस्टल वार्डन के लिए POCSO अधिनियम 2012, CBSE Acad.-17/2015, RTE धारा 17 और सत्यापित राष्ट्रीय हेल्पलाइन के अनुरूप चरण-दर-चरण चेकलिस्ट।", "Emergency / Police": "आपातकालीन / पुलिस", "Childline India": "चाइल्डलाइन इंडिया", "Tele-MANAS 24×7": "टेली-मानस 24×7", "Ambulance / Medical": "एम्बुलेंस / चिकित्सा", "Professional Judgement & Privacy Guardrail:": "व्यावसायिक विवेक व गोपनीयता नियम:", "Statutory Mandatory": "वैधानिक अनिवार्य", "Abuse / Exploitation (POCSO)": "दुर्व्यवहार / शोषण (POCSO)", "Section 19 SJPU / Police & CWC": "धारा 19 SJPU / पुलिस व CWC", "Immediate Safety": "तत्काल सुरक्षा", "Self-Harm or Suicide Risk": "आत्म-हानि या आत्महत्या जोखिम", "Continuous supervision & 14416": "निरंतर निगरानी व 14416", "Acute Danger / Medical": "गंभीर खतरा / चिकित्सा आपातकाल", "112 / 108 & campus containment": "112 / 108 व परिसर सुरक्षा", "Safety-Critical": "अत्यंत संवेदनशील", "Violence or Serious Threats": "हिंसा या गंभीर धमकी", "De-escalation, safety & handover": "तनाव कम करना, सुरक्षा व रिपोर्ट", "School Statutory": "विद्यालय वैधानिक", "Severe Bullying / Ragging": "गंभीर बुलिंग / रैगिंग", "CBSE Acad.-17/2015 & Hostel": "CBSE Acad.-17/2015 व हॉस्टल", "Digital Safety": "डिजिटल सुरक्षा", "Cyber Harassment & Fraud": "साइबर उत्पीड़न व ठगी", "cybercrime.gov.in vs. 1930": "cybercrime.gov.in बनाम 1930", "Tier-3 Escalation": "टियर-3 विशेषज्ञ रेफ़रल", "Severe Distress / Specialist": "गंभीर तनाव / विशेषज्ञ सहायता", "External mental-health handover": "बाहरी मानसिक स्वास्थ्य रेफ़रल", "Reset Ticks": "टिक रीसेट करें", "Step-by-Step Operational Action Checklist (Ephemeral — Not Saved)": "चरण-दर-चरण कार्रवाई चेकलिस्ट (अस्थायी — सेव नहीं होती)", "Recommended Calm First-Response Wording": "छात्र से शांत प्रथम संवाद के सुझाव", "Critical Do-Not Guardrails": "महत्वपूर्ण 'क्या न करें' नियम", "Who Must Be Informed & Statutory Route": "किसे सूचित करें व वैधानिक मार्ग", "Applicable Legal / Institutional Framework": "लागू कानून / संस्थागत नियम", "Documentation & Confidentiality Rule": "दस्तावेज़ीकरण व गोपनीयता नियम", "Follow-Up & Safety Responsibility": "फ़ॉलो-अप व सुरक्षा उत्तरदायित्व", "Local Campus Safeguarding Contacts (Fill After Printing)": "स्थानीय परिसर सुरक्षा संपर्क (प्रिंट के बाद भरें)", "Principal / Head of School": "प्राचार्य / विद्यालय प्रमुख", "School Safeguarding / POCSO Lead": "विद्यालय सुरक्षा / POCSO प्रभारी", "Nearest SJPU / Police Station": "निकटतम SJPU / पुलिस थाना", "District CWC / DCPU & Medical": "जिला CWC / DCPU व चिकित्सा अधिकारी", "Verified National Helplines & Statutory Reporting Directory (India)": "सत्यापित राष्ट्रीय हेल्पलाइन एवं रिपोर्टिंग निर्देशिका (भारत)", "Service / Authority": "सेवा / प्राधिकरण", "Number / Portal": "नंबर / पोर्टल", "Exact Scope & When to Use": "सटीक उपयोग व कब संपर्क करें", "Key Clarification": "मुख्य स्पष्टीकरण", "National Emergency Response (Police / Fire / Emergency)": "राष्ट्रीय आपातकालीन सेवा (पुलिस / अग्निशमन / आपातकाल)", "Childline India (24×7 Child Protection)": "चाइल्डलाइन इंडिया (24×7 बाल संरक्षण)", "Emergency Medical Ambulance": "आपातकालीन चिकित्सा एम्बुलेंस", "Tele-MANAS (MoHFW National Mental Health)": "टेली-मानस (राष्ट्रीय मानसिक स्वास्थ्य सेवा)", "National Cyber Crime Reporting Portal": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल", "National Financial Cyber Fraud Helpline": "राष्ट्रीय वित्तीय साइबर धोखाधड़ी हेल्पलाइन", "NCERT Manodarpan": "NCERT मनोदर्पण", "Nasha Mukt Bharat Abhiyaan (NMBA)": "नशा मुक्त भारत अभियान (NMBA)", "Sexual Abuse or Exploitation Disclosure (POCSO Act, 2012)": "यौन शोषण या दुर्व्यवहार की सूचना (POCSO अधिनियम, 2012)", "Self-Harm or Suicide-Related Concern": "आत्म-हानि या आत्महत्या से संबंधित चिंता", "Immediate Physical Safety or Medical Emergency": "तत्काल शारीरिक सुरक्षा या चिकित्सा आपातकाल", "Violence, Weapons or Serious Threats": "हिंसा, हथियार या गंभीर धमकी", "Severe Bullying, Ragging or Peer Victimisation": "गंभीर बुलिंग, रैगिंग या सहपाठी उत्पीड़न", "Cyberbullying, Online Grooming or Financial Cyber Fraud": "साइबर बुलिंग, ऑनलाइन ग्रूमिंग या वित्तीय साइबर ठगी", "Severe Emotional Distress or External Specialist Referral": "गंभीर भावनात्मक संकट या बाहरी विशेषज्ञ रेफ़रल", "Immediate physical danger, violence, weapon threat, or urgent police assistance.": "तत्काल शारीरिक खतरा, हिंसा, हथियार की धमकी या आपातकालीन पुलिस सहायता।", "Use immediately whenever a child or staff member faces active physical danger.": "जब भी किसी बच्चे या स्टाफ़ को तत्काल शारीरिक खतरा हो, तुरंत उपयोग करें।", "Child abuse, neglect, child labour, missing child, hostel emergency, or Child Welfare Committee (CWC) coordination.": "बाल शोषण, उपेक्षा, बाल श्रम, लापता बच्चा, हॉस्टल आपातकाल या बाल कल्याण समिति (CWC) समन्वय।", "Medical emergency, self-harm injury, poisoning, fainting, or acute physical trauma.": "चिकित्सा आपातकाल, आत्म-हानि की चोट, विषाक्तता, बेहोशी या गंभीर शारीरिक चोट।", "Call immediately alongside campus nurse/medical officer without delaying care.": "बिना देरी किए परिसर नर्स/चिकित्सा अधिकारी के साथ तुरंत कॉल करें।", "24×7 free multilingual mental-health crisis support, suicidal distress consultation, and district clinical referral linkage.": "24×7 नि:शुल्क बहुभाषी मानसिक स्वास्थ्य संकट सहायता, परामर्श व जिला क्लिनिकल रेफ़रल।", "Available in Telugu, Hindi, English, and major regional Indian languages.": "हिंदी, तेलुगु, अंग्रेज़ी और प्रमुख भारतीय भाषाओं में उपलब्ध।", "Cyberbullying, online harassment, morphed images, online grooming, or Child Sexual Abuse Material (CSAM).": "साइबर बुलिंग, ऑनलाइन उत्पीड़न, मॉर्फ़ की गई तस्वीरें, ऑनलाइन ग्रूमिंग या CSAM।", "Preserve screenshots without deleting; escalate child sexual exploitation immediately to SJPU / Police.": "डिलीट किए बिना स्क्रीनशॉट सुरक्षित रखें; बाल यौन शोषण की सूचना तुरंत SJPU / पुलिस को दें।", "Specifically for financial cyber fraud": "विशेष रूप से वित्तीय साइबर धोखाधड़ी के लिए", "(UPI scams, OTP fraud, online money extortion/theft).": "(UPI ठगी, OTP धोखाधड़ी, ऑनलाइन धन उगाही/चोरी)।", "Student, parent, and teacher psychosocial support for exam stress, academic worry, and school adjustment.": "परीक्षा तनाव, पढ़ाई की चिंता व स्कूल तालमेल के लिए छात्र, अभिभावक व शिक्षक सहायता।", "National educational counselling helpline (8:00 AM – 8:00 PM).": "राष्ट्रीय शैक्षणिक काउंसलिंग हेल्पलाइन (सुबह 8:00 – रात 8:00)।", "Confidential youth and family guidance for tobacco, alcohol, or substance-use dependence.": "तंबाकू, शराब या नशे की लत से बचाव हेतु गोपनीय युवा एवं परिवार मार्गदर्शन।", "Pair with non-punitive medical/counselling referral rather than public shaming.": "सार्वजनिक शर्मिंदगी के बजाय सहयोगी चिकित्सा व काउंसलिंग सहायता से जोड़ें।", "Keep this directory pinned beside the school smartboard, hostel warden desk, and notice board. Always confirm local District Child Protection Unit (DCPU) and nearest SJPU phone numbers at the start of each academic year.": "इस निर्देशिका को स्कूल स्मार्टबोर्ड, हॉस्टल वार्डन डेस्क और नोटिस बोर्ड के पास लगाएँ। हर सत्र की शुरुआत में स्थानीय DCPU और निकटतम SJPU नंबर सत्यापित करें।", "Statutory Mandatory Protocol • POCSO Act 2012": "वैधानिक अनिवार्य प्रोटोकॉल • POCSO अधिनियम 2012", "Immediate Safety Critical • Continuous Supervision": "तत्काल सुरक्षा गंभीर • निरंतर निगरानी", "Immediate Safety Critical • Act Within Seconds": "तत्काल सुरक्षा गंभीर • तुरंत कार्रवाई करें", "Safety-Critical • De-Escalate & Protect": "सुरक्षा-संवेदनशील • तनाव कम करें व सुरक्षा दें", "School Statutory Protocol • CBSE Acad.-17/2015": "विद्यालय वैधानिक प्रोटोकॉल • CBSE Acad.-17/2015", "Digital Safeguarding • Correct Route Distinction": "डिजिटल सुरक्षा • सही रिपोर्टिंग मार्ग", "Tier-3 Clinical Escalation • Scope Boundary": "टियर-3 विशेषज्ञ रेफ़रल • परिधि सीमा"};
+
+      // Merge into global MINDBRIDGE_HI so mindbridge-engine.js v4.1 stays 100% compatible
+      window.MINDBRIDGE_HI = Object.assign(window.MINDBRIDGE_HI || {}, HI_DICT);
+
+      function normKey(s) {
+        return String(s || "")
+          .replace(/\u00a0/g, " ")
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201c\u201d]/g, '"')
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      const NORM_TE = {};
+      const NORM_HI = {};
+      Object.keys(TE_DICT).forEach(function (k) { NORM_TE[normKey(k)] = TE_DICT[k]; });
+      Object.keys(HI_DICT).forEach(function (k) { NORM_HI[normKey(k)] = HI_DICT[k]; });
+
+      function translateDynamic(orig, lang) {
+        const n = normKey(orig);
+        if (!n) return null;
+        const map = lang === "te" ? NORM_TE : NORM_HI;
+        if (map[n]) return map[n];
+
+        let m;
+        if ((m = n.match(/^Showing (\d+) of 9 active modules(.*)$/))) {
+          return lang === "te"
+            ? "మొత్తం 9లో " + m[1] + " యాక్టివ్ మాడ్యూల్స్ చూపబడుతున్నాయి"
+            : "कुल 9 में से " + m[1] + " सक्रिय मॉड्यूल दिख रहे हैं";
+        }
+        if ((m = n.match(/^Trial (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "ప్రయత్నం " : "प्रयास ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Signal (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "సిగ్నల్ " : "संकेत ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Card (\d+) \/ (\d+)$/))) {
+          return (lang === "te" ? "కార్డ్ " : "कार्ड ") + m[1] + " / " + m[2];
+        }
+        if ((m = n.match(/^Time: (\d+)s$/))) {
+          return lang === "te" ? "సమయం: " + m[1] + " సె." : "समय: " + m[1] + "s";
+        }
+        if ((m = n.match(/^(\d+) \/ (\d+) completed$/))) {
+          return lang === "te" ? m[1] + " / " + m[2] + " పూర్తయ్యాయి" : m[1] + " / " + m[2] + " पूर्ण";
+        }
+        if ((m = n.match(/^Step (\d+):$/))) {
+          return (lang === "te" ? "దశ " : "चरण ") + m[1] + ":";
+        }
+        if ((m = n.match(/^Overdue \((\d+)d\)$/))) {
+          return lang === "te" ? "బాకీ (" + m[1] + " రోజులు)" : "बकाया (" + m[1] + " दिन)";
+        }
+        if ((m = n.match(/^In (\d+)d \((.+)\)$/))) {
+          return lang === "te" ? m[1] + " రోజుల్లో (" + m[2] + ")" : m[1] + " दिन में (" + m[2] + ")";
+        }
+        if ((m = n.match(/^(\d+) specialist escalations?$/))) {
+          return lang === "te" ? m[1] + " బాహ్య నిపుణుల రిఫరల్స్" : m[1] + " विशेषज्ञ रेफ़रल";
+        }
+        if ((m = n.match(/^Active Rule: Sort by (SHAPE|COLOUR|COUNT)$/))) {
+          const rMap = { SHAPE: ["ఆకారం", "आकृति"], COLOUR: ["రంగు", "रंग"], COUNT: ["సంఖ్య", "संख्या"] };
+          return (lang === "te" ? "ప్రస్తుత నియమం: " : "सक्रिय नियम: ") + rMap[m[1]][lang === "te" ? 0 : 1];
+        }
+        if ((m = n.match(/^RULE SWITCH! Sort by (SHAPE|COLOUR|COUNT)$/))) {
+          const rMap = { SHAPE: ["ఆకారం", "आकृति"], COLOUR: ["రంగు", "रंग"], COUNT: ["సంఖ్య", "संख्या"] };
+          return (lang === "te" ? "నియమం మారింది! " : "नियम बदला! ") + rMap[m[1]][lang === "te" ? 0 : 1] + (lang === "te" ? " ప్రకారం ఎంచుకోండి" : " के अनुसार चुनें");
+        }
+        if ((m = n.match(/^Matched \((\d+)\)$/))) {
+          return lang === "te" ? "కోడ్-మ్యాచ్ (" + m[1] + ")" : "कोड-मैच (" + m[1] + ")";
+        }
+        return null;
+      }
+
+      const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, SVG: 1, CODE: 1, NOSCRIPT: 1 };
+      let currentV5Lang = "en";
+      let isApplying = false;
+
+      function isSkippedNode(node) {
+        let p = node.parentElement;
+        while (p) {
+          if (SKIP_TAGS[p.tagName]) return true;
+          if (p.id === "langBtn" || p.classList.contains("mb-lang-seg") || p.classList.contains("mb-display-seg") || p.id === "mbOfflinePill" || p.id === "mbCloudBtn") return true;
+          p = p.parentElement;
+        }
+        return false;
+      }
+
+      function applyV5Language(lang) {
+        if (lang !== "en" && lang !== "te" && lang !== "hi") lang = "en";
+        currentV5Lang = lang;
+        document.documentElement.lang = lang;
+        try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+
+        if (isApplying) return;
+        isApplying = true;
+        try {
+          const lb = document.getElementById("langBtn");
+          if (lb) {
+            lb.textContent = lang === "en" ? "EN | తెలుగు | हिन्दी" : (lang === "te" ? "తెలుగు (మార్చండి)" : "हिन्दी (बदलें)");
+          }
+
+          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+          let node;
+          while ((node = walker.nextNode())) {
+            if (isSkippedNode(node)) continue;
+            const raw = node.nodeValue;
+            if (!raw || !raw.trim()) continue;
+
+            if (node._mbOrigEn === undefined) {
+              const pe = node.parentElement;
+              const hasSingleTextChild = pe && pe.childNodes.length === 1 && pe.hasAttribute("data-en");
+              if (hasSingleTextChild) {
+                node._mbOrigEn = pe.getAttribute("data-en");
+                node._mbLead = "";
+                node._mbTrail = "";
+              } else {
+                const lead = raw.match(/^\s*/)[0];
+                const trail = raw.match(/\s*$/)[0];
+                node._mbOrigEn = raw.trim();
+                node._mbLead = lead;
+                node._mbTrail = trail;
+              }
+            }
+
+            if (lang === "en") {
+              const desired = (node._mbLead || "") + node._mbOrigEn + (node._mbTrail || "");
+              if (node.nodeValue !== desired) node.nodeValue = desired;
+            } else {
+              let translated = translateDynamic(node._mbOrigEn, lang);
+              if (!translated && lang === "te" && node.parentElement && node.parentElement.childNodes.length === 1 && node.parentElement.hasAttribute("data-te")) {
+                translated = node.parentElement.getAttribute("data-te");
+              }
+              if (translated) {
+                const desired = (node._mbLead || "") + translated + (node._mbTrail || "");
+                if (node.nodeValue !== desired) node.nodeValue = desired;
+              } else {
+                const fallbackEn = (node._mbLead || "") + node._mbOrigEn + (node._mbTrail || "");
+                if (node.nodeValue !== fallbackEn) node.nodeValue = fallbackEn;
+              }
+            }
+          }
+
+          document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (inp) {
+            if (!inp.dataset.mbOrigPh) inp.dataset.mbOrigPh = inp.getAttribute("placeholder") || "";
+            if (lang === "en") {
+              inp.setAttribute("placeholder", inp.dataset.mbOrigPh);
+            } else {
+              const tr = translateDynamic(inp.dataset.mbOrigPh, lang);
+              inp.setAttribute("placeholder", tr || inp.dataset.mbOrigPh);
+            }
+          });
+        } finally {
+          isApplying = false;
+        }
+      }
+
+      window.toggleLanguage = function () {
+        const next = currentV5Lang === "en" ? "te" : (currentV5Lang === "te" ? "hi" : "en");
+        applyV5Language(next);
+      };
+
+      document.addEventListener("click", function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest(".mb-lang-opt") : null;
+        if (!btn) return;
+        const txt = (btn.textContent || "").trim();
+        let target = btn.getAttribute("data-lang");
+        if (!target) {
+          if (txt.indexOf("తెలుగు") !== -1) target = "te";
+          else if (txt.indexOf("हिन्दी") !== -1 || txt.indexOf("हिंदी") !== -1) target = "hi";
+          else target = "en";
+        }
+        setTimeout(function () { applyV5Language(target); }, 45);
+        setTimeout(function () { applyV5Language(target); }, 180);
+      }, true);
+
+      let mutTimer = null;
+      const mainEl = document.getElementById("mainContent") || document.body;
+      if (typeof MutationObserver !== "undefined" && mainEl) {
+        const obs = new MutationObserver(function () {
+          if (isApplying || currentV5Lang === "en") return;
+          clearTimeout(mutTimer);
+          mutTimer = setTimeout(function () { applyV5Language(currentV5Lang); }, 35);
+        });
+        obs.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      function bootSavedLang() {
+        let saved = "en";
+        try { saved = localStorage.getItem(LANG_STORAGE_KEY) || "en"; } catch (e) {}
+        if (saved === "te" || saved === "hi") applyV5Language(saved);
+      }
+      setTimeout(bootSavedLang, 80);
+      setTimeout(bootSavedLang, 450);
+      setTimeout(bootSavedLang, 1100);
+
+      window.MindBridgeV5I18n = { apply: applyV5Language, getLang: function () { return currentV5Lang; } };
     })();
   </script>
 </body>
