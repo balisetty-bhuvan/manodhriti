@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "MindBridge Counselling Lab: Offline-Capable Interactive Smartboard Platform for School Wellbeing, Psychoeducation & Guidance"
+message: "If you use MindBridge Counselling Lab in your school, workshop, or academic work, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Bhuvan
+    family-names: Balisetty
+    affiliation: "Eklavya Model Residential School (EMRS), Gangaraju Madugula, Andhra Pradesh; DCGC (NCERT)"
+repository-code: "https://github.com/balisetty-bhuvan/mindbridge-counselling-lab"
+url: "https://balisetty-bhuvan.github.io/mindbridge-counselling-lab/"
+abstract: "MindBridge Counselling Lab is an offline-capable, trilingual (English, Telugu, Hindi) interactive smartboard platform for Tier-1 universal school counselling, psychoeducation, executive-function skill stations (FocusLab Pro), safeguarding decision-support, and Zero-PII session analytics across Classes 6-12 in Indian residential and day schools (EMRS, APREIS, KVS, and State Government schools)."
+keywords:
+  - school counselling
+  - psychoeducation
+  - student wellbeing
+  - India
+  - EMRS
+  - NCERT Manodarpan
+  - POCSO awareness
+  - smartboard
+  - offline web application
+  - trilingual education
+license: CC-BY-NC-SA-4.0
+version: "5.4.0"
+date-released: 2026-12-17
