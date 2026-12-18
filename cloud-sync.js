@@ -1,5 +1,5 @@
 /**
- * ManoDhriti — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.7)
+ * ManoDhriti — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.8)
  * Author: B. Bhuvan (School Counsellor, M.Sc. Psychology, DCGC — NCERT)
  *
  * ARCHITECTURE (Option B — Smart Hybrid Gate):
@@ -1450,7 +1450,7 @@
 
   // Public API hooked automatically by mindbridge-engine.js
   global.MindBridgeCloud = {
-    version: "5.7",
+    version: "5.8",
     isConfigured,
     isAdmin,
     openModal: openCloudModal,

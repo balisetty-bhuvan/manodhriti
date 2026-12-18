@@ -20,7 +20,7 @@
 (function (global) {
   "use strict";
 
-  const ENGINE_VERSION = "4.1";
+  const ENGINE_VERSION = "5.8";
   const VAULT_KEY = "mindbridge_session_vault_v2"; // Preserves existing saved sessions seamlessly
   const LANG_KEY = "mindbridge_lang_v3";
   const STAT_MODE_KEY = "mindbridge_stat_mode_v4";
@@ -1005,6 +1005,7 @@
   }
 
   function applyHindiTranslation() {
+    if (global.MindBridgeV5I18n) return;
     const dict = getNormDict();
     if (!dict) return;
     if (hiObserver) hiObserver.disconnect();
@@ -2056,7 +2057,7 @@
     ov.innerHTML = `
       <div class="mb-curtain-card">
         <div class="mb-curtain-orb">M</div>
-        <h2>MindBridge Counselling Lab</h2>
+        <h2>ManoDhriti</h2>
         <p>Screen paused to protect classroom and batch privacy. Take one slow, steady breath together.</p>
         <span class="mb-curtain-hint">Tap anywhere or press Esc / B to resume</span>
       </div>
@@ -2092,14 +2093,45 @@
     try { return sessionStorage.getItem("mb_pin_unlocked_v4") === "1"; } catch (e) { return false; }
   }
 
-  function openPinModal(mode) {
+  const PIN_ATTEMPTS_KEY = "mb_pin_fail_count_v58";
+  const PIN_LOCK_UNTIL_KEY = "mb_pin_lock_until_v58";
+
+  function getPinLockRemainingSec() {
+    try {
+      const until = Number(sessionStorage.getItem(PIN_LOCK_UNTIL_KEY) || "0");
+      const rem = Math.ceil((until - Date.now()) / 1000);
+      return rem > 0 ? rem : 0;
+    } catch (e) { return 0; }
+  }
+
+  function recordPinFailure() {
+    try {
+      const count = Number(sessionStorage.getItem(PIN_ATTEMPTS_KEY) || "0") + 1;
+      if (count >= 5) {
+        sessionStorage.setItem(PIN_ATTEMPTS_KEY, "0");
+        sessionStorage.setItem(PIN_LOCK_UNTIL_KEY, String(Date.now() + 30000));
+        return { locked: true, left: 0 };
+      }
+      sessionStorage.setItem(PIN_ATTEMPTS_KEY, String(count));
+      return { locked: false, left: 5 - count };
+    } catch (e) { return { locked: false, left: 4 }; }
+  }
+
+  function clearPinFailures() {
+    try {
+      sessionStorage.removeItem(PIN_ATTEMPTS_KEY);
+      sessionStorage.removeItem(PIN_LOCK_UNTIL_KEY);
+    } catch (e) {}
+  }
+
+  function openPinModal(mode, verifiedCurrentPin) {
     let ov = document.getElementById("mbPinModal");
     if (!ov) {
       ov = document.createElement("div");
       ov.id = "mbPinModal";
       ov.className = "mb-modal-overlay mb-no-print";
       ov.innerHTML = `
-        <div class="mb-modal-box" style="max-width:420px;" role="dialog" aria-modal="true" aria-label="Counsellor Smartboard PIN">
+        <div class="mb-modal-box" style="max-width:440px;" role="dialog" aria-modal="true" aria-label="Counsellor Smartboard PIN">
           <div class="mb-modal-head">
             <h3 id="mbPinTitle">🔒 Counsellor Smartboard PIN</h3>
             <button type="button" class="mb-modal-close" id="mbPinClose">✕</button>
@@ -2113,94 +2145,183 @@
     const title = document.getElementById("mbPinTitle");
     const closeBtn = document.getElementById("mbPinClose");
     const body = document.getElementById("mbPinBody");
-    const lockedGate = mode === "unlock";
-    closeBtn.style.display = lockedGate ? "none" : "inline-block";
+    const enabled = hasSmartboardPin();
+
+    // SECURITY FIX (v5.8): Never allow jumping straight into Update/Remove PIN settings
+    // when a PIN already exists — ALWAYS verify the current 4-digit PIN first!
+    let effectiveMode = mode || "settings";
+    if (effectiveMode === "settings" && enabled && !verifiedCurrentPin) {
+      effectiveMode = "verify_for_settings";
+    }
+
+    const isMandatoryGate = effectiveMode === "unlock";
+    closeBtn.style.display = isMandatoryGate ? "none" : "inline-block";
     closeBtn.onclick = () => ov.classList.remove("open");
 
-    if (lockedGate) {
-      title.textContent = "🔒 Enter 4-Digit Counsellor PIN";
+    if (effectiveMode === "unlock" || effectiveMode === "verify_for_settings") {
+      const isVerify = effectiveMode === "verify_for_settings";
+      title.textContent = isVerify ? "🔒 Verify Current 4-Digit PIN" : "🔒 Enter 4-Digit Counsellor PIN";
       body.innerHTML = `
-        <p style="font-size:0.86rem; margin-bottom:10px;">Session Records are protected by a shared-smartboard PIN so students or unauthorised users cannot open saved batch data.</p>
+        <p style="font-size:0.86rem; margin-bottom:10px;">
+          ${isVerify
+            ? "Enter your <b>current 4-digit PIN</b> first before changing or disabling PIN protection."
+            : "Session Records are protected by your 4-digit Counsellor PIN so students or unauthorised users cannot open saved batch data."}
+        </p>
         <div class="mb-cloud-status" id="mbPinErr"></div>
         <form id="mbPinUnlockForm" style="display:flex; gap:8px;">
-          <input type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" id="mbPinInput" placeholder="4-digit PIN" required style="flex:1; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1.1rem; letter-spacing:4px; text-align:center;" />
-          <button type="submit" class="mb-cloud-primary">Unlock</button>
+          <input type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" id="mbPinInput" placeholder="••••" autocomplete="off" required style="flex:1; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1.2rem; letter-spacing:6px; text-align:center;" />
+          <button type="submit" class="mb-cloud-primary">${isVerify ? "Verify" : "Unlock"}</button>
         </form>
-        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center;">
-          <a href="${getAssetPrefix()}index.html" style="font-size:0.82rem; color:#0284c7; font-weight:700;">← Back to Modules</a>
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          ${isMandatoryGate
+            ? `<a href="${getAssetPrefix()}index.html" style="font-size:0.82rem; color:#174B50; font-weight:700;">← Back to Home</a>`
+            : `<button type="button" class="mb-cloud-link" id="mbPinCancelVerify">Cancel</button>`}
           <button type="button" class="mb-cloud-link" id="mbPinResetWipe">Forgot PIN? Wipe Local Vault</button>
         </div>
       `;
+
+      const inp = document.getElementById("mbPinInput");
+      const err = document.getElementById("mbPinErr");
+      setTimeout(() => { if (inp) inp.focus(); }, 40);
+
+      const cancelBtn = document.getElementById("mbPinCancelVerify");
+      if (cancelBtn) cancelBtn.addEventListener("click", () => ov.classList.remove("open"));
+
       document.getElementById("mbPinUnlockForm").addEventListener("submit", e => {
         e.preventDefault();
-        const val = (document.getElementById("mbPinInput").value || "").trim();
-        if (hashPinSync(val) === localStorage.getItem(PIN_HASH_KEY)) {
-          try { sessionStorage.setItem("mb_pin_unlocked_v4", "1"); } catch (err) {}
-          ov.classList.remove("open");
-        } else {
-          const err = document.getElementById("mbPinErr");
+        const lockRem = getPinLockRemainingSec();
+        if (lockRem > 0) {
           err.className = "mb-cloud-status show error";
-          err.textContent = "Incorrect 4-digit PIN.";
+          err.textContent = `Too many incorrect attempts. Please wait ${lockRem} seconds before trying again.`;
+          return;
+        }
+        const val = (inp.value || "").trim();
+        if (!/^\d{4}$/.test(val)) {
+          err.className = "mb-cloud-status show error";
+          err.textContent = "Please enter exactly 4 numeric digits (0–9).";
+          inp.value = "";
+          inp.focus();
+          return;
+        }
+        if (hashPinSync(val) === localStorage.getItem(PIN_HASH_KEY)) {
+          clearPinFailures();
+          try { sessionStorage.setItem("mb_pin_unlocked_v4", "1"); } catch (ex) {}
+          if (isVerify) {
+            openPinModal("settings", true);
+          } else {
+            ov.classList.remove("open");
+          }
+        } else {
+          const fail = recordPinFailure();
+          err.className = "mb-cloud-status show error";
+          err.textContent = fail.locked
+            ? "Incorrect PIN. 5 wrong attempts reached — locked for 30 seconds."
+            : `Incorrect 4-digit PIN — please try again (${fail.left} attempt${fail.left === 1 ? "" : "s"} left).`;
+          inp.value = "";
+          inp.focus();
         }
       });
+
       document.getElementById("mbPinResetWipe").addEventListener("click", () => {
-        if (confirm("Resetting a forgotten PIN wipes local browser sessions on this device (your cloud-synced sessions stay safe in Firebase). Continue?")) {
+        if (confirm("Resetting a forgotten PIN wipes ALL local browser sessions on this device (your cloud-synced sessions stay safe in Firebase). Continue?")) {
           localStorage.removeItem(PIN_HASH_KEY);
+          clearPinFailures();
+          try { sessionStorage.removeItem("mb_pin_unlocked_v4"); } catch (ex) {}
           clearVault();
           location.reload();
         }
       });
     } else {
-      const enabled = hasSmartboardPin();
       const idleMin = Number(localStorage.getItem(IDLE_CURTAIN_KEY) || "10");
-      title.textContent = "🔒 Smartboard PIN & Auto-Lock Settings";
+      title.textContent = enabled ? "🔓 Smartboard PIN Verified — Manage Lock" : "🔒 Set Up 4-Digit Counsellor PIN";
       body.innerHTML = `
-        <p style="font-size:0.86rem; margin-bottom:10px;">Protect <b>Session Records (dashboard.html)</b> on shared school computers with a 4-digit Counsellor PIN and automatic idle Privacy Curtain.</p>
+        <p style="font-size:0.85rem; margin-bottom:10px;">
+          ${enabled
+            ? "Current PIN verified. You can change your PIN, lock the workspace right now, or remove the PIN lock."
+            : "Protect <b>Counsellor Workspace (dashboard.html)</b> on shared school smartboards with a 4-digit PIN and auto-idle Privacy Curtain."}
+        </p>
         <div class="mb-cloud-status" id="mbPinMsg"></div>
         <form id="mbPinSetForm" style="display:flex; flex-direction:column; gap:10px;">
-          <div style="display:flex; gap:8px;">
-            <input type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" id="mbPinNew" placeholder="${enabled ? 'New 4-digit PIN' : 'Set 4-digit PIN'}" style="flex:1; padding:9px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1rem; letter-spacing:3px; text-align:center;" />
-            <button type="submit" class="mb-cloud-primary">${enabled ? "Update PIN" : "Enable PIN Lock"}</button>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" id="mbPinNew" placeholder="${enabled ? 'New 4-digit PIN' : 'Enter 4-digit PIN'}" autocomplete="off" style="padding:9px 10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1rem; letter-spacing:4px; text-align:center;" />
+            <input type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" id="mbPinConfirm" placeholder="Confirm PIN" autocomplete="off" style="padding:9px 10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:1rem; letter-spacing:4px; text-align:center;" />
           </div>
           <label style="font-size:0.84rem; font-weight:700; display:flex; align-items:center; justify-content:space-between; background:#f8fafc; padding:9px 12px; border-radius:10px; border:1px solid #cbd5e1;">
-            <span>Auto-Idle Privacy Curtain (Records/Reports)</span>
+            <span>Auto-Idle Privacy Curtain (Records)</span>
             <select id="mbIdleSelect" style="padding:4px 8px; border-radius:8px; border:1px solid #cbd5e1; font-weight:700;">
               <option value="5" ${idleMin === 5 ? "selected" : ""}>5 mins</option>
               <option value="10" ${idleMin === 10 ? "selected" : ""}>10 mins</option>
               <option value="0" ${idleMin === 0 ? "selected" : ""}>Off</option>
             </select>
           </label>
+          <button type="submit" class="mb-cloud-primary">${enabled ? "Save New PIN / Preferences" : "Enable 4-Digit PIN Lock"}</button>
         </form>
-        ${enabled ? `<button type="button" class="mb-cloud-danger" id="mbPinDisable" style="margin-top:12px;">🔓 Remove PIN Lock</button>` : ""}
+        ${enabled ? `
+          <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+            <button type="button" class="mb-cloud-soft" id="mbPinLockNow">🔒 Lock Workspace Now</button>
+            <button type="button" class="mb-cloud-danger" id="mbPinDisable">🔓 Remove PIN Lock</button>
+          </div>
+        ` : ""}
       `;
+
       document.getElementById("mbPinSetForm").addEventListener("submit", e => {
         e.preventDefault();
         const pin = (document.getElementById("mbPinNew").value || "").trim();
+        const conf = (document.getElementById("mbPinConfirm").value || "").trim();
         const idle = document.getElementById("mbIdleSelect").value;
+        const msg = document.getElementById("mbPinMsg");
         try { localStorage.setItem(IDLE_CURTAIN_KEY, idle); } catch (err) {}
-        if (/^\d{4}$/.test(pin)) {
-          try {
-            localStorage.setItem(PIN_HASH_KEY, hashPinSync(pin));
-            sessionStorage.setItem("mb_pin_unlocked_v4", "1");
-          } catch (err) {}
-          const msg = document.getElementById("mbPinMsg");
-          msg.className = "mb-cloud-status show ok";
-          msg.textContent = "4-digit Counsellor PIN saved. Session Records will require this PIN whenever a new browser session opens.";
-        } else if (!pin) {
-          const msg = document.getElementById("mbPinMsg");
+
+        if (!pin && !conf && enabled) {
           msg.className = "mb-cloud-status show ok";
           msg.textContent = "Auto-idle Privacy Curtain preference saved.";
-        } else {
-          const msg = document.getElementById("mbPinMsg");
-          msg.className = "mb-cloud-status show error";
-          msg.textContent = "Enter exactly 4 numeric digits (0–9).";
+          return;
         }
+        if (!/^\d{4}$/.test(pin)) {
+          msg.className = "mb-cloud-status show error";
+          msg.textContent = "Enter exactly 4 numeric digits (0–9) for your PIN.";
+          return;
+        }
+        if (pin !== conf) {
+          msg.className = "mb-cloud-status show error";
+          msg.textContent = "PIN and Confirm PIN do not match. Please re-enter both.";
+          document.getElementById("mbPinConfirm").value = "";
+          document.getElementById("mbPinConfirm").focus();
+          return;
+        }
+        try {
+          localStorage.setItem(PIN_HASH_KEY, hashPinSync(pin));
+          sessionStorage.setItem("mb_pin_unlocked_v4", "1");
+          clearPinFailures();
+        } catch (err) {}
+        msg.className = "mb-cloud-status show ok";
+        msg.textContent = "✓ 4-digit Counsellor PIN saved! Changing or unlocking it now requires entering this exact PIN.";
+        document.getElementById("mbPinNew").value = "";
+        document.getElementById("mbPinConfirm").value = "";
       });
+
+      const lockNowBtn = document.getElementById("mbPinLockNow");
+      if (lockNowBtn) {
+        lockNowBtn.addEventListener("click", () => {
+          try { sessionStorage.removeItem("mb_pin_unlocked_v4"); } catch (ex) {}
+          if (detectModuleId() === "dashboard") {
+            openPinModal("unlock");
+          } else {
+            ov.classList.remove("open");
+            alert("Workspace locked! Opening Counsellor Workspace will now require your 4-digit PIN.");
+          }
+        });
+      }
+
       const dis = document.getElementById("mbPinDisable");
-      if (dis) dis.addEventListener("click", () => {
-        localStorage.removeItem(PIN_HASH_KEY);
-        ov.classList.remove("open");
-      });
+      if (dis) {
+        dis.addEventListener("click", () => {
+          if (!confirm("Remove the 4-digit Smartboard PIN lock on this browser?")) return;
+          localStorage.removeItem(PIN_HASH_KEY);
+          clearPinFailures();
+          ov.classList.remove("open");
+        });
+      }
     }
     ov.classList.add("open");
   }
@@ -2411,7 +2532,7 @@
       const fav = document.createElement("link");
       fav.rel = "icon";
       fav.type = "image/svg+xml";
-      fav.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#091830"/><circle cx="32" cy="32" r="22" fill="url(#g)"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="900" fill="#082f49">M</text></svg>');
+      fav.href = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#174B50"/><rect x="13" y="13" width="10" height="38" rx="5" fill="#66B8AD"/><circle cx="32" cy="32" r="5.4" fill="#E8BD65"/><rect x="41" y="13" width="10" height="38" rx="5" fill="#F5F4ED"/></svg>');
       head.appendChild(fav);
     }
 

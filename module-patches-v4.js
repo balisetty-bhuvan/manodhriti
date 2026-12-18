@@ -1,5 +1,5 @@
 /**
- * MindBridge Counselling Lab — Step 2 Module & Dashboard Scientific/Safeguarding Patch Layer (v4.1)
+ * ManoDhriti — Step 2 Module & Dashboard Scientific/Safeguarding Patch Layer (v4.1)
  * Auto-loaded by mindbridge-engine.js across dashboard.html and Modules 01–09.
  *
  * Applies every Step 2 audit correction cleanly across all 9 modules & dashboard:
@@ -19,7 +19,7 @@
 (function (global) {
   "use strict";
 
-  const PATCH_VERSION = "4.1";
+  const PATCH_VERSION = "5.8";
 
   function detectMod() {
     const p = (window.location && window.location.pathname) ? window.location.pathname.toLowerCase() : "";

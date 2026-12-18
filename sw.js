@@ -1,11 +1,11 @@
 /**
- * ManoDhriti — Offline-First Service Worker (v5.0)
- * Caches all 22 core platform assets (5 root apps, v5.0 design system, v4.1 engine,
- * cloud-sync, module patches, Hindi pack, manifest & all 9 smartboard modules)
- * so classrooms and smartboards work reliably offline after initial load.
+ * ManoDhriti — Offline-First Service Worker (v5.8)
+ * Caches all 29 core platform assets (5 root apps, modular JS/CSS engines,
+ * slide-out drawer nav, trilingual i18n, PIN-verified engine, cloud-sync,
+ * Hindi pack, manifest & all 9 smartboard worksheets) for offline use.
  */
-const SW_VERSION = "5.7";
-const CACHE_NAME = "manodhriti-lab-v5.7";
+const SW_VERSION = "5.8";
+const CACHE_NAME = "manodhriti-lab-v5.8";
 
 const CORE_ASSETS = [
   "./",
@@ -20,6 +20,13 @@ const CORE_ASSETS = [
   "./hindi-pack.js",
   "./cloud-sync.js",
   "./module-patches-v4.js",
+  "./manodhriti-nav.js",
+  "./manodhriti-i18n-v5.js",
+  "./index-app.js",
+  "./dashboard-app.js",
+  "./focus-lab-app.js",
+  "./safeguarding-app.js",
+  "./observation-app.js",
   "./manifest.json",
   "./worksheets/01_stress_lab.html",
   "./worksheets/02_pocso_shield.html",
@@ -60,8 +67,6 @@ self.addEventListener("fetch", event => {
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
 
-  // Network-first when online (always fetches latest release from GitHub Pages),
-  // falling back immediately to offline cache when disconnected.
   event.respondWith(
     fetch(event.request)
       .then(networkRes => {

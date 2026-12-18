@@ -1,4 +1,4 @@
-# ManoDhriti (v5.7)
+# ManoDhriti (v5.8)
 
 [![DOI](https://zenodo.org/badge/github/1470107586.svg)](https://doi.org/10.5281/zenodo.25337002)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-174B50.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -28,7 +28,7 @@ In classical Indian psychology (*Charaka Samhita*, Sharirasthana 1.98–102; *Bh
 ## How to Cite
 
 ### APA 7th Edition
-> Balisetty, B. (2026). ManoDhriti: Offline-Capable Interactive Smartboard Platform for School Wellbeing, Psychoeducation & Guidance (Version 5.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25337002
+> Balisetty, B. (2026). ManoDhriti: Offline-Capable Interactive Smartboard Platform for School Wellbeing, Psychoeducation & Guidance (Version 5.8.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25337002
 
 ### BibTeX
 ```bibtex
@@ -38,7 +38,7 @@ In classical Indian psychology (*Charaka Samhita*, Sharirasthana 1.98–102; *Bh
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v5.7.0},
+  version      = {v5.8.0},
   doi          = {10.5281/zenodo.25337002},
   url          = {https://doi.org/10.5281/zenodo.25337002}
 }
@@ -51,7 +51,7 @@ ManoDhriti is a **Tier-1 universal classroom psychoeducation, skill-building, an
 
 ---
 
-## Platform Suite (v5.7)
+## Platform Suite (v5.8)
 1. **Four Wellbeing Labs & 9 Trilingual Group Modules (`index.html`, `worksheets/01`–`09`):** Stress Lab, POCSO Shield, Hostel Adjustment, Focus & Friendship Boundaries, Peer Pressure Refusal, Digital Wellbeing, Exam Readiness, Strengths & Career Exploration, and Anti-Bullying & Upstander Action.
 2. **FocusLab Pro (`focus-lab.html`):** Six 100% offline dark-arena smartboard cognitive games (*Stroop Color Challenge*, *Shape & Color Flash*, *Target Spotter Go/No-Go & 1-Back*, *Memory Matrix Grid*, *Schulte Table*, *Rule-Switch Card Sorter*) with fullscreen mode, countdown timers, Web Audio cues, Privacy Curtain (`B`), and trilingual debriefs.
 3. **Counsellor Workspace (`dashboard.html`):** Dual-mode statistical reporting (descriptive summaries for unmatched pulses; paired *t*-test + Wilcoxon strictly for verified matched codes *n* ≥ 10; Welch's *t*-test for Boys vs. Girls), **Zero-PII Referral & Follow-Up Tracker**, and **Principal Wellbeing Summary**.
@@ -60,6 +60,7 @@ ManoDhriti is a **Tier-1 universal classroom psychoeducation, skill-building, an
 6. **Smart Hybrid Access & Zero-PII Cloud Sync (`cloud-sync.js`):** Open public homepage, free facilitator login for tools, offline classroom pass, device-only facilitator notes, and private Author Usage Dashboard.
 
 ## Version History
+- **v5.8 (Dec 2026):** Fixed 4-digit Counsellor PIN security flow (enforces current-PIN verification, confirm-PIN check, Lock Now button & 5-attempt 30s cooldown); added uncluttered **`☰` Slide-Out Side Navigation Drawer** across all pages; refactored duplicated inline CSS & JS into clean modular external JS/CSS files (`manodhriti-nav.js`, `manodhriti-i18n-v5.js`, `index-app.js`, `dashboard-app.js`, `focus-lab-app.js`, `safeguarding-app.js`, `observation-app.js`, `mindbridge-theme-v5.css`); added `sitemap.xml` for Google indexing.
 - **v5.7 (Dec 2026):** Implemented handcrafted pure-SVG **Mindful Pause** official logo & browser favicons across all pages, PWA app icon, and printable monochrome A4 forms; fixed Hindi language switching flicker/buffering on breathing exercises and activity headings.
 - **v5.6 (Dec 2026):** Official rebrand to **ManoDhriti** (*Charaka Samhita* *Dhi–Dhriti–Smriti* foundation), new steadiness mandala emblem, updated `CITATION.cff` / Zenodo metadata, and automatic runtime rebranding for legacy worksheets `01`–`09`.
 - **v5.5 (Dec 2026):** Embedded permanent Zenodo Concept & Version DOIs (`10.5281/zenodo.25337002` / `25337003`) and 1-click Copy APA / BibTeX box.

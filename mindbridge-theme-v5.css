@@ -1,5 +1,5 @@
 /* ============================================================================
-   MindBridge Counselling Lab — v5.0 Visual Design System
+   ManoDhriti — v5.8 Visual Design System
    Calm, trustworthy, WCAG 2.2 AA accessible school wellbeing architecture.
    Brand Palette:
      Deep Teal   #174B50 | Teal Green  #2F766F | Warm Ivory  #F5F4ED
@@ -1353,4 +1353,323 @@ html.mb-high-contrast h3 {
     display: none !important;
   }
   body { background: #FFFFFF; color: #000000; }
+}
+
+/* ============================================================================
+   ZENODO ACADEMIC CITATION CARD & OFFLINE-SAFE DOI BADGE
+   ============================================================================ */
+.citation-card {
+  margin-top: 20px;
+  background: var(--mb-surface);
+  border: 1.5px solid var(--mb-border-strong);
+  border-left: 5px solid var(--mb-teal-deep);
+  border-radius: var(--mb-radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--mb-shadow-sm);
+}
+.citation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.citation-head h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--mb-teal-deep);
+}
+.doi-badge-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.doi-badge-link img {
+  height: 24px;
+  border-radius: 4px;
+  display: block;
+}
+.doi-fallback-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.citation-box {
+  background: var(--mb-ivory);
+  border: 1px solid var(--mb-border);
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 0.88rem;
+  color: var(--mb-ink);
+  line-height: 1.55;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+.citation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.citation-meta-row {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--mb-ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ============================================================================
+   HAMBURGER MENU (☰) & SLIDE-OUT SIDE NAVIGATION DRAWER (v5.8)
+   ============================================================================ */
+.header-brand-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.md-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  border: 1.5px solid var(--mb-border-strong);
+  background: var(--mb-surface);
+  color: var(--mb-teal-deep);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+.md-menu-btn:hover {
+  background: var(--mb-teal-soft);
+  border-color: var(--mb-teal-deep);
+}
+.md-menu-btn:active {
+  transform: scale(0.96);
+}
+
+.md-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(15, 34, 37, 0.56);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.md-drawer-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.md-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 960;
+  width: min(332px, 88vw);
+  background: #FFFFFF;
+  color: var(--mb-ink);
+  border-right: 1px solid var(--mb-border);
+  box-shadow: 12px 0 36px rgba(15, 34, 37, 0.24);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-104%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.md-drawer.open {
+  transform: translateX(0);
+}
+
+.md-drawer-head {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.md-drawer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.md-drawer-brand strong {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+.md-drawer-brand span {
+  display: block;
+  font-size: 0.72rem;
+  color: #CDE2DE;
+}
+.md-drawer-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.md-drawer-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.md-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.md-drawer-sec-title {
+  font-size: 0.71rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--mb-teal-mid);
+  padding: 0 8px 4px;
+}
+
+.md-drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.md-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mb-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.md-drawer-link:hover {
+  background: var(--mb-teal-soft);
+  color: var(--mb-teal-deep);
+}
+.md-drawer-link.active {
+  background: var(--mb-teal-deep);
+  color: #FFFFFF;
+}
+.md-drawer-link .md-dl-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.md-drawer-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--mb-amber-soft);
+  color: var(--mb-ink);
+}
+.md-drawer-link.active .md-drawer-badge {
+  background: var(--mb-amber);
+  color: var(--mb-ink);
+}
+
+.md-drawer-mods-details {
+  border: 1px solid var(--mb-border);
+  border-radius: 11px;
+  background: var(--mb-ivory);
+  padding: 4px 6px;
+}
+.md-drawer-mods-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mb-teal-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.md-drawer-mods-details summary::-webkit-details-marker {
+  display: none;
+}
+.md-drawer-mod-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 2px 6px;
+  border-top: 1px solid var(--mb-border);
+}
+.md-drawer-mod-sub a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: var(--mb-ink);
+  text-decoration: none;
+}
+.md-drawer-mod-sub a:hover {
+  background: #FFFFFF;
+  color: var(--mb-teal-deep);
+}
+
+.md-drawer-foot {
+  padding: 12px 16px;
+  border-top: 1px solid var(--mb-border);
+  background: var(--mb-ivory);
+  font-size: 0.74rem;
+  color: var(--mb-ink-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.md-drawer-foot a {
+  color: var(--mb-teal-deep);
+  font-weight: 700;
+  text-decoration: none;
+}
+.md-drawer-foot a:hover {
+  text-decoration: underline;
+}
+
+@media print {
+  .md-menu-btn, .md-drawer-backdrop, .md-drawer {
+    display: none !important;
+  }
 }
