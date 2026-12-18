@@ -7,7 +7,7 @@
 
 An offline-capable (after initial load), trilingual (**English | తెలుగు | हिन्दी**), facilitator-led **School Wellbeing, Psychoeducation & Focus Lab** designed for Indian residential and day schools (**EMRS, APREIS / Gurukulam, KVS, CBSE, and State Government / ZPHS** campuses, Classes 6–12).
 
-- **Live Platform:** https://balisetty-bhuvan.github.io/mindbridge-counselling-lab/
+- **Live Platform:** https://balisetty-bhuvan.github.io/manodhriti/
 - **Official Zenodo Concept DOI (All Versions):** [10.5281/zenodo.25337002](https://doi.org/10.5281/zenodo.25337002)
 - **Author & Designer:** B. Bhuvan (Balisetty Bhuvan), School Counsellor — M.Sc. Psychology, DCGC (NCERT)
 - **Licence:** CC BY-NC-SA 4.0 (Free for non-commercial educational and school use with attribution)

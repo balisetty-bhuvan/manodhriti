@@ -14,8 +14,8 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25337003"
     description: "Zenodo Version DOI for v5.4.0"
-repository-code: "https://github.com/balisetty-bhuvan/mindbridge-counselling-lab"
-url: "https://balisetty-bhuvan.github.io/mindbridge-counselling-lab/"
+repository-code: "https://github.com/balisetty-bhuvan/manodhriti"
+url: "https://balisetty-bhuvan.github.io/manodhriti/"
 abstract: "ManoDhriti (formerly MindBridge Counselling Lab) is an offline-capable, trilingual (English, Telugu, Hindi) interactive smartboard platform rooted in Charaka Samhita's Dhi-Dhriti-Smriti framework for Tier-1 universal school counselling, psychoeducation, executive-function skill stations (FocusLab Pro), safeguarding decision-support, and Zero-PII session analytics across Classes 6-12 in Indian residential and day schools (EMRS, APREIS, KVS, and State Government schools)."
 keywords:
   - ManoDhriti
