@@ -4,8 +4,8 @@
  * cloud-sync, module patches, Hindi pack, manifest & all 9 smartboard modules)
  * so classrooms and smartboards work reliably offline after initial load.
  */
-const SW_VERSION = "5.6";
-const CACHE_NAME = "manodhriti-lab-v5.6";
+const SW_VERSION = "5.7";
+const CACHE_NAME = "manodhriti-lab-v5.7";
 
 const CORE_ASSETS = [
   "./",

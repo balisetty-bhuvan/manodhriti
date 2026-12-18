@@ -1,5 +1,5 @@
 /**
- * ManoDhriti — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.6)
+ * ManoDhriti — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.7)
  * Author: B. Bhuvan (School Counsellor, M.Sc. Psychology, DCGC — NCERT)
  *
  * ARCHITECTURE (Option B — Smart Hybrid Gate):
@@ -1349,8 +1349,68 @@
     } catch (e) {}
   }
 
+
+  // Anti-buffering stabilizer for legacy worksheets/01-09 when Hindi is active:
+  // Prevents 1-second breathing exercises & timers from spamming full-DOM Hindi re-walks.
+  function stabilizeWorksheetHindi() {
+    if (!((global.location && global.location.pathname) || "").toLowerCase().includes("/worksheets/")) return;
+
+    const EXTRA_WS_HI = {
+      "Breathe In": "साँस अंदर लें",
+      "Hold": "धीरे से रोकें",
+      "Hold Gently": "धीरे से रोकें",
+      "Breathe Out": "साँस बाहर छोड़ें",
+      "Ready": "तैयार",
+      "Breathe in slowly through your nose (1... 2... 3... 4...)": "नाक से धीरे-धीरे साँस अंदर लें (1... 2... 3... 4...)",
+      "Hold softly and relax your shoulders (1... 2... 3... 4...)": "धीरे से रोकें और अपने कंधे ढीले छोड़ें (1... 2... 3... 4...)",
+      "Breathe out slowly like blowing a candle (1... 2... 3... 4... 5... 6...)": "मोमबत्ती बुझाने की तरह धीरे-धीरे साँस बाहर छोड़ें (1... 2... 3... 4... 5... 6...)",
+      "60-Second Guided 4–4–6 Calm Breathing Reset": "60-सेकंड शांत 4–4–6 श्वास अभ्यास",
+      "Tap Start to guide the entire class through 3 slow breathing cycles together.": "पूरी कक्षा के साथ 3 धीमे श्वास चक्र शुरू करने के लिए स्टार्ट दबाएँ।"
+    };
+
+    function patchEngine() {
+      const eng = global.MindBridgeEngine;
+      if (!eng) return;
+      if (global.MINDBRIDGE_HI) {
+        Object.keys(EXTRA_WS_HI).forEach(k => {
+          if (!global.MINDBRIDGE_HI[k]) global.MINDBRIDGE_HI[k] = EXTRA_WS_HI[k];
+        });
+      }
+      if (typeof eng.applyHindiTranslation === "function" && !eng._mdStabilized) {
+        const origApply = eng.applyHindiTranslation.bind(eng);
+        let locked = false;
+        let lastRun = 0;
+        let pendingTimer = null;
+        eng._mdStabilized = true;
+        eng.applyHindiTranslation = function () {
+          if (locked) return;
+          const now = Date.now();
+          const gap = now - lastRun;
+          if (gap < 240) {
+            if (!pendingTimer) {
+              pendingTimer = setTimeout(() => {
+                pendingTimer = null;
+                eng.applyHindiTranslation();
+              }, 260);
+            }
+            return;
+          }
+          locked = true;
+          lastRun = now;
+          try { origApply(); } catch (e) {} finally {
+            setTimeout(() => { locked = false; }, 120);
+          }
+        };
+      }
+    }
+    patchEngine();
+    setTimeout(patchEngine, 350);
+    setTimeout(patchEngine, 1200);
+  }
+
   function initCloudSync() {
     rebrandLegacyWorksheets();
+    stabilizeWorksheetHindi();
     injectTopbarButtons();
     attachHomepageGateInterceptor();
 
@@ -1390,7 +1450,7 @@
 
   // Public API hooked automatically by mindbridge-engine.js
   global.MindBridgeCloud = {
-    version: "5.6",
+    version: "5.7",
     isConfigured,
     isAdmin,
     openModal: openCloudModal,

@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observation &amp; Referral Forms Library — ManoDhriti (v5.6)</title>
+  <title>Observation &amp; Referral Forms Library — ManoDhriti (v5.7)</title>
   <meta name="description" content="Printable, photocopy-ready non-diagnostic school observation, referral, hostel adjustment, parent consultation, and student reflection forms for Indian schools — zero browser PII storage." />
   <meta name="author" content="B. Bhuvan, School Counsellor, M.Sc. Psychology, DCGC (NCERT)" />
   <meta name="theme-color" content="#174B50" />
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23174B50'/%3E%3Crect x='13' y='13' width='10' height='38' rx='5' fill='%2366B8AD'/%3E%3Ccircle cx='32' cy='32' r='5.4' fill='%23E8BD65'/%3E%3Crect x='41' y='13' width='10' height='38' rx='5' fill='%23F5F4ED'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -1371,7 +1372,7 @@ html.mb-high-contrast h3 {
   </style>
   <style>
     /* ========================================================================
-       OBSERVATION & PRINTABLE FORMS LIBRARY (v5.6)
+       OBSERVATION & PRINTABLE FORMS LIBRARY (v5.7)
        On-screen calm v5.0 interface + crisp ink-saving B&W A4 print output.
        ======================================================================== */
     .obs-hero {
@@ -1546,6 +1547,15 @@ html.mb-high-contrast h3 {
       border-bottom: 2.5px solid #174B50;
       margin-bottom: 16px;
     }
+    
+    .sheet-title-lockup { display: flex; align-items: center; gap: 11px; }
+    .print-brand-svg { flex-shrink: 0; }
+    @media print {
+      .print-brand-svg .pb-bg { fill: #FFFFFF; stroke: #000000; stroke-width: 3; }
+      .print-brand-svg .pb-left { fill: none; stroke: #000000; stroke-width: 3; }
+      .print-brand-svg .pb-dot, .print-brand-svg .pb-right { fill: #000000; }
+    }
+
     .sheet-letterhead h2 {
       margin: 0 0 3px;
       font-size: 1.25rem;
@@ -1791,13 +1801,8 @@ html.mb-high-contrast h3 {
   <header class="site-header" role="banner">
     <div class="container header-main">
       <a href="index.html" class="brand-lockup" aria-label="Return to ManoDhriti Homepage">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-          </svg>
+        <span class="brand-mark" aria-hidden="true" style="background:transparent;">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="11" fill="#174B50"/><rect x="8.75" y="8.25" width="5.75" height="23.5" rx="2.875" fill="#66B8AD"/><circle cx="20" cy="20" r="3.1" fill="#E8BD65"/><rect x="25.5" y="8.25" width="5.75" height="23.5" rx="2.875" fill="#F5F4ED"/></svg>
         </span>
         <span class="brand-text">
           <strong data-en="ManoDhriti Observation &amp; Forms Library" data-te="మనోధృతి పరిశీలన &amp; రిఫరల్ ఫారాలు">ManoDhriti Observation &amp; Forms Library</strong>
@@ -1930,8 +1935,9 @@ html.mb-high-contrast h3 {
       <article id="form-referral" class="sheet-panel active">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>CONFIDENTIAL STUDENT REFERRAL FORM</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Assigned Case Code</strong>
@@ -1986,7 +1992,7 @@ html.mb-high-contrast h3 {
         </div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 01 (Sync code only to Counsellor Workspace)</span>
+          <span>ManoDhriti v5.7 • Form 01 (Sync code only to Counsellor Workspace)</span>
           <span>Confidential — Store in Locked Physical School Register</span>
         </div>
       </article>
@@ -1997,8 +2003,9 @@ html.mb-high-contrast h3 {
       <article id="form-classroom" class="sheet-panel">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>CLASSROOM ATTENTION &amp; LEARNING ENVIRONMENT OBSERVATION</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Non-Diagnostic Guide</strong>
@@ -2059,7 +2066,7 @@ html.mb-high-contrast h3 {
         </div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 02 (Non-Diagnostic Observation)</span>
+          <span>ManoDhriti v5.7 • Form 02 (Non-Diagnostic Observation)</span>
           <span>Confidential — File in School Support Folder</span>
         </div>
       </article>
@@ -2070,8 +2077,9 @@ html.mb-high-contrast h3 {
       <article id="form-hostel" class="sheet-panel">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Warden / Matron Tool</strong>
@@ -2131,7 +2139,7 @@ html.mb-high-contrast h3 {
         </div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 03 (Residential Adjustment Support)</span>
+          <span>ManoDhriti v5.7 • Form 03 (Residential Adjustment Support)</span>
           <span>Confidential — Hand Directly to School Counsellor</span>
         </div>
       </article>
@@ -2142,8 +2150,9 @@ html.mb-high-contrast h3 {
       <article id="form-student" class="sheet-panel">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>MY STRENGTHS, HABITS &amp; SUPPORT CHECK-IN (CLASSES 6–12)</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Student Reflection</strong>
@@ -2193,7 +2202,7 @@ html.mb-high-contrast h3 {
         </div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 04 (Student Self-Reflection)</span>
+          <span>ManoDhriti v5.7 • Form 04 (Student Self-Reflection)</span>
           <span>Indian Helplines: Childline 1098 &bull; Tele-MANAS 14416 &bull; NCERT Manodarpan 8448440632</span>
         </div>
       </article>
@@ -2204,8 +2213,9 @@ html.mb-high-contrast h3 {
       <article id="form-parent" class="sheet-panel">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>PARENT / GUARDIAN CONSULTATION &amp; SUPPORT PLAN</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; <span class="dyn-counsellor">School Counselling &amp; Guidance Cell</span> &bull; AY <span class="dyn-year">2026–27</span></p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Consultation Record</strong>
@@ -2250,7 +2260,7 @@ html.mb-high-contrast h3 {
         </div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 05 (Parent Consultation Summary)</span>
+          <span>ManoDhriti v5.7 • Form 05 (Parent Consultation Summary)</span>
           <span>Confidential — Store in Locked School Counselling File</span>
         </div>
       </article>
@@ -2261,8 +2271,9 @@ html.mb-high-contrast h3 {
       <article id="form-slips" class="sheet-panel">
         <div class="sheet-letterhead">
           <div>
+            <div class="sheet-title-lockup"><svg class="print-brand-svg" width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="14" fill="#174B50" class="pb-bg"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#66B8AD" class="pb-left"/><circle cx="32" cy="32" r="5" fill="#E8BD65" class="pb-dot"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#F5F4ED" class="pb-right"/></svg><div>
             <h2>PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)</h2>
-            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; Use for sensitive modules (Stress, POCSO, Hostel, Bullying) or matched-code Pre/Post analysis</p>
+            <p><span class="dyn-school">Eklavya Model Residential School (EMRS)</span> &bull; Use for sensitive modules (Stress, POCSO, Hostel, Bullying) or matched-code Pre/Post analysis</p></div></div>
           </div>
           <div class="sheet-code-box">
             <strong>Zero-PII Classroom Slip</strong>
@@ -2277,7 +2288,7 @@ html.mb-high-contrast h3 {
         <div class="slip-grid" id="paperSlipsGrid"></div>
 
         <div class="sheet-footer-note">
-          <span>ManoDhriti v5.6 • Form 06 (Private Matched-Code Classroom Slips)</span>
+          <span>ManoDhriti v5.7 • Form 06 (Private Matched-Code Classroom Slips)</span>
           <span>Non-diagnostic classroom check-in — Destroy slips after entering aggregate scores</span>
         </div>
       </article>
@@ -2288,7 +2299,7 @@ html.mb-high-contrast h3 {
   <footer class="site-footer no-print" role="contentinfo">
     <div class="container">
       <div class="footer-meta" style="padding-top:0;">
-        <span><strong>ManoDhriti Observation &amp; Forms Library</strong> • v5.6 (ManoDhriti Release)</span>
+        <span><strong>ManoDhriti Observation &amp; Forms Library</strong> • v5.7 (ManoDhriti Official Logo)</span>
         <span>Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser</span>
         <span><strong>Helplines:</strong> Childline 1098 &bull; Tele-MANAS 14416 &bull; Emergency 112 &bull; cybercrime.gov.in</span>
       </div>
@@ -2384,11 +2395,21 @@ html.mb-high-contrast h3 {
     (function () {
       "use strict";
       const LANG_STORAGE_KEY = "mindbridge_lang_v3";
-      const TE_DICT = {"Skip to printable forms": "ప్రింట్ ఫారాలకు వెళ్లండి", "ManoDhriti": "మనోధృతి", "Safeguarding": "భద్రతా గైడ్", "Guide": "సెషన్ గైడ్", "Counsellor": "కౌన్సెలర్", "Counsellor Workspace": "కౌన్సెలర్ వర్క్‌స్పేస్", "Print & Facilitator Controls": "ప్రింట్ & ఫెసిలిటేటర్ నియంత్రణలు", "Fullscreen": "ఫుల్ స్క్రీన్", "← All Wellbeing Labs": "← అన్ని వెల్‌బీయింగ్ ల్యాబ్స్", "Safeguarding Guide": "భద్రతా గైడ్", "Evidence Register": "ఆధారాల రిజిస్టర్", "Close": "మూసివేయి", "• v5.6 (ManoDhriti Release)": "• v5.2 (పూర్తి విడుదల)", "Helplines:": "హెల్ప్‌లైన్లు:", "Emotional Wellbeing": "భావోద్వేగ ఆరోగ్యం", "Classes 6–12": "6–12 తరగతులు", "45 min": "45 నిమి.", "Module 03": "మాడ్యూల్ 03", "Ready": "సిద్ధం", "Circle": "వృత్తం (Circle)", "Teal": "ఆకుపచ్చ-నీలం (Teal)", "Amber": "పసుపు-గోధుమ (Amber)", "Class 10": "10వ తరగతి", "Date": "తేదీ", "Module": "మాడ్యూల్", "Shift": "మార్పు", "Referral Source": "రిఫరల్ మూలం", "Teacher": "ఉపాధ్యాయుడు", "Hostel Warden": "హాస్టల్ వార్డెన్", "Parent / Guardian": "తల్లిదండ్రులు / సంరక్షకులు", "Academic & Study": "చదువు & అకడమిక్", "Peer & Social": "స్నేహితులు & సామాజికం", "Hostel Adjustment": "హాస్టల్ సర్దుబాటు", "Routine": "సాధారణం", "Received": "అందింది", "Scheduled": "షెడ్యూల్ అయింది", "Ongoing": "కొనసాగుతోంది", "Closed": "ముగిసింది", "Next Follow-Up Date": "తదుపరి ఫాలో-అప్ తేదీ", "Urgent": "అత్యవసరం", "Prompt": "త్వరితం", "Case Code": "కేస్ కోడ్", "Priority": "ప్రాధాన్యత", "Status": "స్థితి", "Follow-Up": "ఫాలో-అప్", "NCERT Manodarpan": "NCERT మనోదర్పణ్", "ManoDhriti Observation & Forms Library": "మనోధృతి పరిశీలన & ఫారాల గ్రంథాలయం", "Photocopy-Ready Non-Diagnostic School Tools (A4 Print)": "ఫోటోకాపీకి సిద్ధంగా ఉన్న పాఠశాల ఫారాలు (A4 ప్రింట్)", "Print Active Form (A4)": "ఈ ఫారం ప్రింట్ చేయి (A4)", "Paper-First Privacy • Ink-Saving B&W A4 Print • Zero Browser PII": "కాగితపు రిజిస్టర్ భద్రత • తక్కువ ఇంక్ B&W A4 ప్రింట్ • జీరో-PII", "Non-Diagnostic Observation & Referral Forms Library": "క్లినికల్-యేతర పరిశీలన & రిఫరల్ ఫారాల గ్రంథాలయం", "Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online.": "ఉపాధ్యాయులు, హాస్టల్ వార్డెన్లు, తల్లిదండ్రులు & విద్యార్థుల కోసం ఆరు ఫోటోకాపీ-రెడీ భౌతిక ఫారాలు. ఖాళీ ప్రతులను ప్రింట్ చేసి లాక్ చేసిన పాఠశాల రిజిస్టర్‌లో మాత్రమే భద్రపరచండి.", "1. Classroom & Hostel Observation (Included Here)": "1. తరగతి & హాస్టల్ పరిశీలన (ఇక్కడ అందుబాటులో)", "Structured behavioural cues to notice attendance, focus habits, peer belonging, and strengths in everyday school environments.": "రోజువారీ పాఠశాల వాతావరణంలో హాజరు, ఏకాగ్రత అలవాట్లు, స్నేహం & బలాలను గమనించే పరిశీలన ఫారాలు.", "2. Informal Needs & Support Forms (Included Here)": "2. అనధికారిక అవసరాలు & సహాయ ఫారాలు (ఇక్కడ అందుబాటులో)", "Practical referral, parent consultation, and student reflection templates to plan Tier-1/Tier-2 school guidance and follow-up.": "టైర్-1/టైర్-2 మార్గదర్శనం & ఫాలో-అప్ ప్రణాళిక కోసం రిఫరల్, తల్లిదండ్రుల భేటీ & విద్యార్థి స్వీయ-పరిశీలన ఫారాలు.", "3. Standardised Clinical / Psychometric Tests (Excluded)": "3. ప్రామాణిక క్లినికల్ / సైకోమెట్రిక్ పరీక్షలు (ఇక్కడ లేవు)", "Formal diagnostic scales require qualified clinical training, publisher licensing, and validated norms—never reproduced or implied here.": "అధికారిక క్లినికల్ పరీక్షలకు ప్రత్యేక శిక్షణ, లైసెన్స్ & ప్రామాణిక నిబంధనలు అవసరం — వాటిని ఇక్కడ ఎప్పుడూ చేర్చము.", "School Name (Printed on Header)": "పాఠశాల పేరు (ప్రింట్ హెడర్‌పై)", "Academic Year": "విద్యా సంవత్సరం", "Counsellor / Guidance Cell": "కౌన్సెలర్ / మార్గదర్శక విభాగం", "Print Active Form": "ఈ ఫారం ప్రింట్ చేయి", "Form 01": "ఫారం 01", "Form 02": "ఫారం 02", "Form 03": "ఫారం 03", "Form 04": "ఫారం 04", "Form 05": "ఫారం 05", "Form 06": "ఫారం 06", "Confidential Student Referral Form": "గోప్యమైన విద్యార్థి రిఫరల్ ఫారం", "Teacher / Warden / Staff → Counsellor": "టీచర్ / వార్డెన్ / సిబ్బంది → కౌన్సెలర్", "Classroom Attention & Environment": "తరగతి ఏకాగ్రత & వాతావరణ పరిశీలన", "Non-diagnostic teacher observation": "క్లినికల్-యేతర ఉపాధ్యాయ పరిశీలన", "Hostel Adjustment Observation": "హాస్టల్ సర్దుబాటు పరిశీలన", "Warden / Matron residential check": "వార్డెన్ / మ్యాట్రన్ హాస్టల్ తనిఖీ", "Student Strengths & Support Sheet": "విద్యార్థి బలాలు & సహాయ పత్రం", "Classes 6–12 self-reflection": "6–12 తరగతుల స్వీయ-అవలోకనం", "Parent / Guardian Consultation": "తల్లిదండ్రులు / సంరక్షకుల సంప్రదింపు", "PTM & home-school support plan": "PTM & ఇల్లు-పాఠశాల సహాయ ప్రణాళిక", "Private Anonymous 0–10 Paper Slips": "అనామక 0–10 పేపర్ స్లిప్పులు", "4-per-page matched code slips for class": "పేజీకి 4 మ్యాచ్డ్-కోడ్ స్లిప్పులు", "CONFIDENTIAL STUDENT REFERRAL FORM": "గోప్యమైన విద్యార్థి రిఫరల్ ఫారం", "CLASSROOM ATTENTION & LEARNING ENVIRONMENT OBSERVATION": "తరగతి ఏకాగ్రత & అభ్యాస వాతావరణ పరిశీలన", "HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM": "హాస్టల్ / ఆవాస సర్దుబాటు పరిశీలన ఫారం", "MY STRENGTHS, HABITS & SUPPORT CHECK-IN (CLASSES 6–12)": "నా బలాలు, అలవాట్లు & సహాయ పత్రం (6–12 తరగతులు)", "PARENT / GUARDIAN CONSULTATION & SUPPORT PLAN": "తల్లిదండ్రులు / సంరక్షకుల సంప్రదింపు & సహాయ ప్రణాళిక", "PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)": "ప్రైవేట్ అనామక ముందు/తర్వాత చెక్-ఇన్ స్లిప్పులు (4 భాగాలుగా కత్తిరించండి)", "Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser": "క్లినికల్-యేతర ప్రింట్ ఫారాలు • విద్యార్థి వివరాలు బ్రౌజర్‌లో నిల్వ చేయబడవు", "Assigned Case Code": "కేటాయించిన కేస్ కోడ్", "Safeguarding & Confidentiality Notice:": "భద్రత & గోప్యతా గమనిక:", "Section A — Referral & Student Details (Kept in Locked Physical Register)": "విభాగం A — రిఫరల్ & విద్యార్థి వివరాలు (లాక్ రిజిస్టర్‌లో ఉంచండి)", "Section B — Observable Support Areas (Tick All That Apply — Non-Diagnostic)": "విభాగం B — గమనించిన సహాయ అంశాలు (వర్తించేవి టిక్ చేయండి)", "Section C — Brief Factual Observations & Student Strengths": "విభాగం C — సంక్షిప్త వాస్తవ పరిశీలనలు & విద్యార్థి బలాలు", "Section D — Counsellor Action & Coded Tracker Cross-Reference": "విభాగం D — కౌన్సెలర్ చర్య & కోడ్ రిఫరెన్స్", "Date:": "తేదీ:", "Referred By (Name & Role):": "సిఫార్సు చేసినవారు (పేరు & హోదా):", "Student Name:": "విద్యార్థి పేరు:", "Class / Section & Hostel:": "తరగతి / సెక్షన్ & హాస్టల్:", "Referral Source:": "రిఫరల్ మూలం:", "Priority:": "ప్రాధాన్యత:", "Referring Staff Signature": "సిఫార్సు చేసిన సిబ్బంది సంతకం", "School Counsellor Signature": "స్కూల్ కౌన్సెలర్ సంతకం", "Principal (Only if Escalated)": "ప్రిన్సిపాల్ (తప్పనిసరి అయితేనే)", "Non-Diagnostic Guide": "క్లినికల్-యేతర మార్గదర్శి", "Scope Note:": "పరిధి గమనిక:", "Part 1 — Classroom Participation & Task Observations": "భాగం 1 — తరగతి భాగస్వామ్యం & పని పరిశీలనలు", "Part 2 — Learning Environment Factors & Strengths": "భాగం 2 — అభ్యాస వాతావరణ అంశాలు & బలాలు", "Observable Classroom Behaviour": "గమనించదగిన తరగతి ప్రవర్తన", "Rarely": "అరుదుగా", "Sometimes": "కొన్నిసార్లు", "Often": "తరచుగా", "Helpful Context / Trigger": "సందర్భం / కారణం", "Warden / Matron Tool": "వార్డెన్ / మ్యాట్రన్ సాధనం", "Residential Care Purpose:": "ఆవాస సంరక్షణ ఉద్దేశ్యం:", "Daily Residential Routine & Wellbeing Indicators": "రోజువారీ హాస్టల్ దినచర్య & శ్రేయస్సు సూచికలు", "Residential Domain": "హాస్టల్ అంశం", "Settled": "స్థిరంగా ఉంది", "Mild Dip": "స్వల్ప తగ్గుదల", "Needs Check-In": "చెక్-ఇన్ అవసరం", "Brief Factual Note": "సంక్షిప్త గమనిక", "Protective Anchors & Recommended Support": "రక్షణ ఆధారాలు & సూచించిన సహాయం", "Student Reflection": "విద్యార్థి స్వీయ-పరిశీలన", "Not a Test / No Marks": "పరీక్ష కాదు / మార్కులు లేవు", "To the Student:": "విద్యార్థికి గమనిక:", "1. Things I Enjoy & Feel Good At (Tick Any That Fit You)": "1. నాకు ఇష్టమైనవి & బాగా చేయగల అంశాలు (టిక్ చేయండి)", "2. Areas Where I Would Like Practical Tips This Term": "2. ఈ టర్మ్‌లో నాకు సహాయం కావలసిన అంశాలు", "3. My Support Circle & One Goal This Month": "3. నా సహాయ వలయం & ఈ నెల నా ఒక లక్ష్యం", "I would like to have a quiet, private 1-on-1 chat with the School Counsellor this week.": "ఈ వారం స్కూల్ కౌన్సెలర్‌తో ప్రైవేట్‌గా మాట్లాడాలని అనుకుంటున్నాను.", "Consultation Record": "సంప్రదింపు రికార్డ్", "1. Home Routine & Wellbeing Snapshot (AASM Age-Appropriate Sleep Check)": "1. ఇంటి దినచర్య & శ్రేయస్సు (వయస్సుకు తగిన నిద్ర తనిఖీ)", "2. Parent's Perspective & Student Strengths at Home": "2. తల్లిదండ్రుల అభిప్రాయం & ఇంట్లో విద్యార్థి బలాలు", "3. Agreed Joint Support Steps (Next 2–4 Weeks)": "3. తదుపరి 2–4 వారాల ఉమ్మడి సహాయ చర్యలు", "Zero-PII Classroom Slip": "జీరో-PII తరగతి స్లిప్", "Do NOT Write Name": "పేరు రాయవద్దు", "How to Use for Valid Matched Pre/Post Data (n ≥ 10):": "సరైన కోడ్-మ్యాచ్ ముందు/తర్వాత డేటా (n ≥ 10) కోసం విధానం:"};
-      const HI_DICT = {"Skip to printable forms": "प्रिंट फ़ॉर्म पर जाएँ", "ManoDhriti": "मनोधृति", "Safeguarding": "सुरक्षा गाइड", "Guide": "गाइड", "Counsellor": "काउंसलर", "Counsellor Workspace": "काउंसलर वर्कस्पेस", "Print & Facilitator Controls": "प्रिंट व मार्गदर्शक नियंत्रण", "Fullscreen": "फुल स्क्रीन", "← All Wellbeing Labs": "← सभी वेलबीइंग लैब्स", "Safeguarding Guide": "सुरक्षा गाइड", "Evidence Register": "वैज्ञानिक आधार रजिस्टर", "Close": "बंद करें", "• v5.6 (ManoDhriti Release)": "• v5.2 (पूर्ण संस्करण)", "Helplines:": "हेल्पलाइन:", "Emotional Wellbeing": "भावनात्मक स्वास्थ्य", "Classes 6–12": "कक्षा 6–12", "45 min": "45 मिनट", "Module 03": "मॉड्यूल 03", "Ready": "तैयार", "Circle": "वृत्त (Circle)", "Teal": "हरा-नीला (Teal)", "Amber": "अंबर (Amber)", "Class 10": "कक्षा 10", "Date": "तिथि", "Module": "मॉड्यूल", "Shift": "बदलाव", "Referral Source": "रेफ़रल स्रोत", "Teacher": "शिक्षक", "Hostel Warden": "हॉस्टल वार्डन", "Parent / Guardian": "अभिभावक / माता-पिता", "Academic & Study": "पढ़ाई व शैक्षणिक", "Peer & Social": "सहपाठी व सामाजिक", "Hostel Adjustment": "हॉस्टल तालमेल", "Routine": "सामान्य", "Received": "प्राप्त", "Scheduled": "निर्धारित", "Ongoing": "जारी", "Closed": "बंद", "Next Follow-Up Date": "अगली फ़ॉलो-अप तिथि", "Urgent": "अत्यावश्यक", "Prompt": "शीघ्र", "Case Code": "केस कोड", "Priority": "प्राथमिकता", "Status": "स्थिति", "Follow-Up": "फ़ॉलो-अप", "NCERT Manodarpan": "NCERT मनोदर्पण", "ManoDhriti Observation & Forms Library": "मनोधृति अवलोकन व फ़ॉर्म लाइब्रेरी", "Photocopy-Ready Non-Diagnostic School Tools (A4 Print)": "फोटोकॉपी-रेडी गैर-नैदानिक विद्यालय फ़ॉर्म (A4 प्रिंट)", "Print Active Form (A4)": "सक्रिय फ़ॉर्म प्रिंट करें (A4)", "Paper-First Privacy • Ink-Saving B&W A4 Print • Zero Browser PII": "कागज़ी रजिस्टर गोपनीयता • कम-स्याही B&W A4 प्रिंट • ज़ीरो-PII", "Non-Diagnostic Observation & Referral Forms Library": "गैर-नैदानिक अवलोकन एवं रेफ़रल फ़ॉर्म लाइब्रेरी", "Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online.": "शिक्षकों, हॉस्टल वार्डन, अभिभावकों व छात्रों के लिए छह फोटोकॉपी-रेडी A4 फ़ॉर्म। खाली प्रतियाँ प्रिंट कर गोपनीय रिकॉर्ड लॉक किए गए विद्यालय रजिस्टर में रखें।", "1. Classroom & Hostel Observation (Included Here)": "1. कक्षा व हॉस्टल अवलोकन (यहाँ शामिल)", "Structured behavioural cues to notice attendance, focus habits, peer belonging, and strengths in everyday school environments.": "दैनिक विद्यालय वातावरण में उपस्थिति, ध्यान की आदतें, मित्रता और प्रतिभा देखने के व्यवहारिक संकेत।", "2. Informal Needs & Support Forms (Included Here)": "2. अनौपचारिक आवश्यकता व सहायता फ़ॉर्म (यहाँ शामिल)", "Practical referral, parent consultation, and student reflection templates to plan Tier-1/Tier-2 school guidance and follow-up.": "टियर-1/टियर-2 मार्गदर्शन व फ़ॉलो-अप के लिए व्यावहारिक रेफ़रल, अभिभावक परामर्श व छात्र चिंतन फ़ॉर्म।", "3. Standardised Clinical / Psychometric Tests (Excluded)": "3. मानकीकृत चिकित्सीय / साइकोमेट्रिक टेस्ट (शामिल नहीं)", "Formal diagnostic scales require qualified clinical training, publisher licensing, and validated norms—never reproduced or implied here.": "औपचारिक नैदानिक परीक्षणों के लिए विशेष प्रशिक्षण, लाइसेंस व मानकीकृत नियम आवश्यक हैं—उन्हें यहाँ कभी शामिल नहीं किया गया है।", "School Name (Printed on Header)": "विद्यालय का नाम (प्रिंट हेडर पर)", "Academic Year": "शैक्षणिक वर्ष", "Counsellor / Guidance Cell": "काउंसलर / मार्गदर्शन प्रकोष्ठ", "Print Active Form": "सक्रिय फ़ॉर्म प्रिंट करें", "Form 01": "फ़ॉर्म 01", "Form 02": "फ़ॉर्म 02", "Form 03": "फ़ॉर्म 03", "Form 04": "फ़ॉर्म 04", "Form 05": "फ़ॉर्म 05", "Form 06": "फ़ॉर्म 06", "Confidential Student Referral Form": "गोपनीय छात्र रेफ़रल फ़ॉर्म", "Teacher / Warden / Staff → Counsellor": "शिक्षक / वार्डन / स्टाफ़ → काउंसलर", "Classroom Attention & Environment": "कक्षा एकाग्रता व वातावरण अवलोकन", "Non-diagnostic teacher observation": "गैर-नैदानिक शिक्षक अवलोकन", "Hostel Adjustment Observation": "हॉस्टल तालमेल अवलोकन", "Warden / Matron residential check": "वार्डन / मैट्रन आवासीय जाँच", "Student Strengths & Support Sheet": "छात्र प्रतिभा व सहायता पत्र", "Classes 6–12 self-reflection": "कक्षा 6–12 स्व-अवलोकन", "Parent / Guardian Consultation": "अभिभावक / माता-पिता परामर्श", "PTM & home-school support plan": "PTM व घर-स्कूल सहायता योजना", "Private Anonymous 0–10 Paper Slips": "गुमनाम 0–10 पेपर स्लिप", "4-per-page matched code slips for class": "प्रति पेज 4 कोड-मैच स्लिप", "CONFIDENTIAL STUDENT REFERRAL FORM": "गोपनीय छात्र रेफ़रल फ़ॉर्म", "CLASSROOM ATTENTION & LEARNING ENVIRONMENT OBSERVATION": "कक्षा एकाग्रता एवं शिक्षण वातावरण अवलोकन", "HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM": "हॉस्टल / आवासीय तालमेल अवलोकन फ़ॉर्म", "MY STRENGTHS, HABITS & SUPPORT CHECK-IN (CLASSES 6–12)": "मेरी प्रतिभा, आदतें और सहायता चेक-इन (कक्षा 6–12)", "PARENT / GUARDIAN CONSULTATION & SUPPORT PLAN": "अभिभावक / माता-पिता परामर्श एवं सहायता योजना", "PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)": "निजी गुमनाम पूर्व/बाद चेक-इन स्लिप (4 भागों में काटें)", "Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser": "गैर-नैदानिक प्रिंट टेम्पलेट • ब्राउज़र में कोई छात्र उत्तर सेव नहीं", "Assigned Case Code": "निर्धारित केस कोड", "Safeguarding & Confidentiality Notice:": "सुरक्षा एवं गोपनीयता सूचना:", "Section A — Referral & Student Details (Kept in Locked Physical Register)": "खंड A — रेफ़रल व छात्र विवरण (लॉक रजिस्टर में रखें)", "Section B — Observable Support Areas (Tick All That Apply — Non-Diagnostic)": "खंड B — देखे गए सहायता क्षेत्र (लागू विकल्प चुनें — गैर-नैदानिक)", "Section C — Brief Factual Observations & Student Strengths": "खंड C — संक्षिप्त तथ्यात्मक अवलोकन व छात्र की ताकत", "Section D — Counsellor Action & Coded Tracker Cross-Reference": "खंड D — काउंसलर कार्रवाई व कोड संदर्भ", "Date:": "तिथि:", "Referred By (Name & Role):": "रेफ़र करने वाले (नाम व पद):", "Student Name:": "छात्र का नाम:", "Class / Section & Hostel:": "कक्षा / सेक्शन व हॉस्टल:", "Referral Source:": "रेफ़रल स्रोत:", "Priority:": "प्राथमिकता:", "Referring Staff Signature": "रेफ़र करने वाले स्टाफ़ के हस्ताक्षर", "School Counsellor Signature": "स्कूल काउंसलर के हस्ताक्षर", "Principal (Only if Escalated)": "प्राचार्य (केवल एस्केलेशन पर)", "Non-Diagnostic Guide": "गैर-नैदानिक मार्गदर्शिका", "Scope Note:": "सीमा नोट:", "Part 1 — Classroom Participation & Task Observations": "भाग 1 — कक्षा भागीदारी व कार्य अवलोकन", "Part 2 — Learning Environment Factors & Strengths": "भाग 2 — शिक्षण वातावरण कारक व ताकत", "Observable Classroom Behaviour": "दिखने वाला कक्षा व्यवहार", "Rarely": "कभी-कभार", "Sometimes": "कभी-कभी", "Often": "अक्सर", "Helpful Context / Trigger": "संदर्भ / कारण", "Warden / Matron Tool": "वार्डन / मैट्रन उपकरण", "Residential Care Purpose:": "आवासीय देखभाल उद्देश्य:", "Daily Residential Routine & Wellbeing Indicators": "दैनिक हॉस्टल दिनचर्या व कल्याण संकेतक", "Residential Domain": "आवासीय क्षेत्र", "Settled": "संतुलित", "Mild Dip": "हल्की कमी", "Needs Check-In": "चेक-इन आवश्यक", "Brief Factual Note": "संक्षिप्त नोट", "Protective Anchors & Recommended Support": "सुरक्षात्मक आधार व सुझाई गई सहायता", "Student Reflection": "छात्र स्व-चिंतन", "Not a Test / No Marks": "परीक्षा नहीं / कोई अंक नहीं", "To the Student:": "छात्र के लिए संदेश:", "1. Things I Enjoy & Feel Good At (Tick Any That Fit You)": "1. वे काम जो मुझे पसंद हैं और जिनमें मैं अच्छा हूँ (टिक करें)", "2. Areas Where I Would Like Practical Tips This Term": "2. इस सत्र में जिन विषयों पर मुझे व्यावहारिक टिप्स चाहिए", "3. My Support Circle & One Goal This Month": "3. मेरा सहायता घेरा और इस महीने का एक लक्ष्य", "I would like to have a quiet, private 1-on-1 chat with the School Counsellor this week.": "मैं इस सप्ताह स्कूल काउंसलर के साथ निजी तौर पर बात करना चाहता/चाहती हूँ।", "Consultation Record": "परामर्श रिकॉर्ड", "1. Home Routine & Wellbeing Snapshot (AASM Age-Appropriate Sleep Check)": "1. घर की दिनचर्या व स्वास्थ्य झलक (उम्र के अनुसार नींद जाँच)", "2. Parent's Perspective & Student Strengths at Home": "2. अभिभावक का दृष्टिकोण व घर पर छात्र की ताकत", "3. Agreed Joint Support Steps (Next 2–4 Weeks)": "3. अगले 2–4 सप्ताह के संयुक्त सहायता कदम", "Zero-PII Classroom Slip": "ज़ीरो-PII कक्षा स्लिप", "Do NOT Write Name": "नाम न लिखें", "How to Use for Valid Matched Pre/Post Data (n ≥ 10):": "सत्यापित कोड-मैच पूर्व/बाद डेटा (n ≥ 10) के लिए उपयोग विधि:"};
+      const TE_DICT = {"Skip to printable forms": "ప్రింట్ ఫారాలకు వెళ్లండి", "ManoDhriti": "మనోధృతి", "Safeguarding": "భద్రతా గైడ్", "Guide": "సెషన్ గైడ్", "Counsellor": "కౌన్సెలర్", "Counsellor Workspace": "కౌన్సెలర్ వర్క్‌స్పేస్", "Print & Facilitator Controls": "ప్రింట్ & ఫెసిలిటేటర్ నియంత్రణలు", "Fullscreen": "ఫుల్ స్క్రీన్", "← All Wellbeing Labs": "← అన్ని వెల్‌బీయింగ్ ల్యాబ్స్", "Safeguarding Guide": "భద్రతా గైడ్", "Evidence Register": "ఆధారాల రిజిస్టర్", "Close": "మూసివేయి", "• v5.7 (ManoDhriti Official Logo)": "• v5.2 (పూర్తి విడుదల)", "Helplines:": "హెల్ప్‌లైన్లు:", "Emotional Wellbeing": "భావోద్వేగ ఆరోగ్యం", "Classes 6–12": "6–12 తరగతులు", "45 min": "45 నిమి.", "Module 03": "మాడ్యూల్ 03", "Ready": "సిద్ధం", "Circle": "వృత్తం (Circle)", "Teal": "ఆకుపచ్చ-నీలం (Teal)", "Amber": "పసుపు-గోధుమ (Amber)", "Class 10": "10వ తరగతి", "Date": "తేదీ", "Module": "మాడ్యూల్", "Shift": "మార్పు", "Referral Source": "రిఫరల్ మూలం", "Teacher": "ఉపాధ్యాయుడు", "Hostel Warden": "హాస్టల్ వార్డెన్", "Parent / Guardian": "తల్లిదండ్రులు / సంరక్షకులు", "Academic & Study": "చదువు & అకడమిక్", "Peer & Social": "స్నేహితులు & సామాజికం", "Hostel Adjustment": "హాస్టల్ సర్దుబాటు", "Routine": "సాధారణం", "Received": "అందింది", "Scheduled": "షెడ్యూల్ అయింది", "Ongoing": "కొనసాగుతోంది", "Closed": "ముగిసింది", "Next Follow-Up Date": "తదుపరి ఫాలో-అప్ తేదీ", "Urgent": "అత్యవసరం", "Prompt": "త్వరితం", "Case Code": "కేస్ కోడ్", "Priority": "ప్రాధాన్యత", "Status": "స్థితి", "Follow-Up": "ఫాలో-అప్", "NCERT Manodarpan": "NCERT మనోదర్పణ్", "ManoDhriti Observation & Forms Library": "మనోధృతి పరిశీలన & ఫారాల గ్రంథాలయం", "Photocopy-Ready Non-Diagnostic School Tools (A4 Print)": "ఫోటోకాపీకి సిద్ధంగా ఉన్న పాఠశాల ఫారాలు (A4 ప్రింట్)", "Print Active Form (A4)": "ఈ ఫారం ప్రింట్ చేయి (A4)", "Paper-First Privacy • Ink-Saving B&W A4 Print • Zero Browser PII": "కాగితపు రిజిస్టర్ భద్రత • తక్కువ ఇంక్ B&W A4 ప్రింట్ • జీరో-PII", "Non-Diagnostic Observation & Referral Forms Library": "క్లినికల్-యేతర పరిశీలన & రిఫరల్ ఫారాల గ్రంథాలయం", "Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online.": "ఉపాధ్యాయులు, హాస్టల్ వార్డెన్లు, తల్లిదండ్రులు & విద్యార్థుల కోసం ఆరు ఫోటోకాపీ-రెడీ భౌతిక ఫారాలు. ఖాళీ ప్రతులను ప్రింట్ చేసి లాక్ చేసిన పాఠశాల రిజిస్టర్‌లో మాత్రమే భద్రపరచండి.", "1. Classroom & Hostel Observation (Included Here)": "1. తరగతి & హాస్టల్ పరిశీలన (ఇక్కడ అందుబాటులో)", "Structured behavioural cues to notice attendance, focus habits, peer belonging, and strengths in everyday school environments.": "రోజువారీ పాఠశాల వాతావరణంలో హాజరు, ఏకాగ్రత అలవాట్లు, స్నేహం & బలాలను గమనించే పరిశీలన ఫారాలు.", "2. Informal Needs & Support Forms (Included Here)": "2. అనధికారిక అవసరాలు & సహాయ ఫారాలు (ఇక్కడ అందుబాటులో)", "Practical referral, parent consultation, and student reflection templates to plan Tier-1/Tier-2 school guidance and follow-up.": "టైర్-1/టైర్-2 మార్గదర్శనం & ఫాలో-అప్ ప్రణాళిక కోసం రిఫరల్, తల్లిదండ్రుల భేటీ & విద్యార్థి స్వీయ-పరిశీలన ఫారాలు.", "3. Standardised Clinical / Psychometric Tests (Excluded)": "3. ప్రామాణిక క్లినికల్ / సైకోమెట్రిక్ పరీక్షలు (ఇక్కడ లేవు)", "Formal diagnostic scales require qualified clinical training, publisher licensing, and validated norms—never reproduced or implied here.": "అధికారిక క్లినికల్ పరీక్షలకు ప్రత్యేక శిక్షణ, లైసెన్స్ & ప్రామాణిక నిబంధనలు అవసరం — వాటిని ఇక్కడ ఎప్పుడూ చేర్చము.", "School Name (Printed on Header)": "పాఠశాల పేరు (ప్రింట్ హెడర్‌పై)", "Academic Year": "విద్యా సంవత్సరం", "Counsellor / Guidance Cell": "కౌన్సెలర్ / మార్గదర్శక విభాగం", "Print Active Form": "ఈ ఫారం ప్రింట్ చేయి", "Form 01": "ఫారం 01", "Form 02": "ఫారం 02", "Form 03": "ఫారం 03", "Form 04": "ఫారం 04", "Form 05": "ఫారం 05", "Form 06": "ఫారం 06", "Confidential Student Referral Form": "గోప్యమైన విద్యార్థి రిఫరల్ ఫారం", "Teacher / Warden / Staff → Counsellor": "టీచర్ / వార్డెన్ / సిబ్బంది → కౌన్సెలర్", "Classroom Attention & Environment": "తరగతి ఏకాగ్రత & వాతావరణ పరిశీలన", "Non-diagnostic teacher observation": "క్లినికల్-యేతర ఉపాధ్యాయ పరిశీలన", "Hostel Adjustment Observation": "హాస్టల్ సర్దుబాటు పరిశీలన", "Warden / Matron residential check": "వార్డెన్ / మ్యాట్రన్ హాస్టల్ తనిఖీ", "Student Strengths & Support Sheet": "విద్యార్థి బలాలు & సహాయ పత్రం", "Classes 6–12 self-reflection": "6–12 తరగతుల స్వీయ-అవలోకనం", "Parent / Guardian Consultation": "తల్లిదండ్రులు / సంరక్షకుల సంప్రదింపు", "PTM & home-school support plan": "PTM & ఇల్లు-పాఠశాల సహాయ ప్రణాళిక", "Private Anonymous 0–10 Paper Slips": "అనామక 0–10 పేపర్ స్లిప్పులు", "4-per-page matched code slips for class": "పేజీకి 4 మ్యాచ్డ్-కోడ్ స్లిప్పులు", "CONFIDENTIAL STUDENT REFERRAL FORM": "గోప్యమైన విద్యార్థి రిఫరల్ ఫారం", "CLASSROOM ATTENTION & LEARNING ENVIRONMENT OBSERVATION": "తరగతి ఏకాగ్రత & అభ్యాస వాతావరణ పరిశీలన", "HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM": "హాస్టల్ / ఆవాస సర్దుబాటు పరిశీలన ఫారం", "MY STRENGTHS, HABITS & SUPPORT CHECK-IN (CLASSES 6–12)": "నా బలాలు, అలవాట్లు & సహాయ పత్రం (6–12 తరగతులు)", "PARENT / GUARDIAN CONSULTATION & SUPPORT PLAN": "తల్లిదండ్రులు / సంరక్షకుల సంప్రదింపు & సహాయ ప్రణాళిక", "PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)": "ప్రైవేట్ అనామక ముందు/తర్వాత చెక్-ఇన్ స్లిప్పులు (4 భాగాలుగా కత్తిరించండి)", "Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser": "క్లినికల్-యేతర ప్రింట్ ఫారాలు • విద్యార్థి వివరాలు బ్రౌజర్‌లో నిల్వ చేయబడవు", "Assigned Case Code": "కేటాయించిన కేస్ కోడ్", "Safeguarding & Confidentiality Notice:": "భద్రత & గోప్యతా గమనిక:", "Section A — Referral & Student Details (Kept in Locked Physical Register)": "విభాగం A — రిఫరల్ & విద్యార్థి వివరాలు (లాక్ రిజిస్టర్‌లో ఉంచండి)", "Section B — Observable Support Areas (Tick All That Apply — Non-Diagnostic)": "విభాగం B — గమనించిన సహాయ అంశాలు (వర్తించేవి టిక్ చేయండి)", "Section C — Brief Factual Observations & Student Strengths": "విభాగం C — సంక్షిప్త వాస్తవ పరిశీలనలు & విద్యార్థి బలాలు", "Section D — Counsellor Action & Coded Tracker Cross-Reference": "విభాగం D — కౌన్సెలర్ చర్య & కోడ్ రిఫరెన్స్", "Date:": "తేదీ:", "Referred By (Name & Role):": "సిఫార్సు చేసినవారు (పేరు & హోదా):", "Student Name:": "విద్యార్థి పేరు:", "Class / Section & Hostel:": "తరగతి / సెక్షన్ & హాస్టల్:", "Referral Source:": "రిఫరల్ మూలం:", "Priority:": "ప్రాధాన్యత:", "Referring Staff Signature": "సిఫార్సు చేసిన సిబ్బంది సంతకం", "School Counsellor Signature": "స్కూల్ కౌన్సెలర్ సంతకం", "Principal (Only if Escalated)": "ప్రిన్సిపాల్ (తప్పనిసరి అయితేనే)", "Non-Diagnostic Guide": "క్లినికల్-యేతర మార్గదర్శి", "Scope Note:": "పరిధి గమనిక:", "Part 1 — Classroom Participation & Task Observations": "భాగం 1 — తరగతి భాగస్వామ్యం & పని పరిశీలనలు", "Part 2 — Learning Environment Factors & Strengths": "భాగం 2 — అభ్యాస వాతావరణ అంశాలు & బలాలు", "Observable Classroom Behaviour": "గమనించదగిన తరగతి ప్రవర్తన", "Rarely": "అరుదుగా", "Sometimes": "కొన్నిసార్లు", "Often": "తరచుగా", "Helpful Context / Trigger": "సందర్భం / కారణం", "Warden / Matron Tool": "వార్డెన్ / మ్యాట్రన్ సాధనం", "Residential Care Purpose:": "ఆవాస సంరక్షణ ఉద్దేశ్యం:", "Daily Residential Routine & Wellbeing Indicators": "రోజువారీ హాస్టల్ దినచర్య & శ్రేయస్సు సూచికలు", "Residential Domain": "హాస్టల్ అంశం", "Settled": "స్థిరంగా ఉంది", "Mild Dip": "స్వల్ప తగ్గుదల", "Needs Check-In": "చెక్-ఇన్ అవసరం", "Brief Factual Note": "సంక్షిప్త గమనిక", "Protective Anchors & Recommended Support": "రక్షణ ఆధారాలు & సూచించిన సహాయం", "Student Reflection": "విద్యార్థి స్వీయ-పరిశీలన", "Not a Test / No Marks": "పరీక్ష కాదు / మార్కులు లేవు", "To the Student:": "విద్యార్థికి గమనిక:", "1. Things I Enjoy & Feel Good At (Tick Any That Fit You)": "1. నాకు ఇష్టమైనవి & బాగా చేయగల అంశాలు (టిక్ చేయండి)", "2. Areas Where I Would Like Practical Tips This Term": "2. ఈ టర్మ్‌లో నాకు సహాయం కావలసిన అంశాలు", "3. My Support Circle & One Goal This Month": "3. నా సహాయ వలయం & ఈ నెల నా ఒక లక్ష్యం", "I would like to have a quiet, private 1-on-1 chat with the School Counsellor this week.": "ఈ వారం స్కూల్ కౌన్సెలర్‌తో ప్రైవేట్‌గా మాట్లాడాలని అనుకుంటున్నాను.", "Consultation Record": "సంప్రదింపు రికార్డ్", "1. Home Routine & Wellbeing Snapshot (AASM Age-Appropriate Sleep Check)": "1. ఇంటి దినచర్య & శ్రేయస్సు (వయస్సుకు తగిన నిద్ర తనిఖీ)", "2. Parent's Perspective & Student Strengths at Home": "2. తల్లిదండ్రుల అభిప్రాయం & ఇంట్లో విద్యార్థి బలాలు", "3. Agreed Joint Support Steps (Next 2–4 Weeks)": "3. తదుపరి 2–4 వారాల ఉమ్మడి సహాయ చర్యలు", "Zero-PII Classroom Slip": "జీరో-PII తరగతి స్లిప్", "Do NOT Write Name": "పేరు రాయవద్దు", "How to Use for Valid Matched Pre/Post Data (n ≥ 10):": "సరైన కోడ్-మ్యాచ్ ముందు/తర్వాత డేటా (n ≥ 10) కోసం విధానం:"};
+      const HI_DICT = {"Skip to printable forms": "प्रिंट फ़ॉर्म पर जाएँ", "ManoDhriti": "मनोधृति", "Safeguarding": "सुरक्षा गाइड", "Guide": "गाइड", "Counsellor": "काउंसलर", "Counsellor Workspace": "काउंसलर वर्कस्पेस", "Print & Facilitator Controls": "प्रिंट व मार्गदर्शक नियंत्रण", "Fullscreen": "फुल स्क्रीन", "← All Wellbeing Labs": "← सभी वेलबीइंग लैब्स", "Safeguarding Guide": "सुरक्षा गाइड", "Evidence Register": "वैज्ञानिक आधार रजिस्टर", "Close": "बंद करें", "• v5.7 (ManoDhriti Official Logo)": "• v5.2 (पूर्ण संस्करण)", "Helplines:": "हेल्पलाइन:", "Emotional Wellbeing": "भावनात्मक स्वास्थ्य", "Classes 6–12": "कक्षा 6–12", "45 min": "45 मिनट", "Module 03": "मॉड्यूल 03", "Ready": "तैयार", "Circle": "वृत्त (Circle)", "Teal": "हरा-नीला (Teal)", "Amber": "अंबर (Amber)", "Class 10": "कक्षा 10", "Date": "तिथि", "Module": "मॉड्यूल", "Shift": "बदलाव", "Referral Source": "रेफ़रल स्रोत", "Teacher": "शिक्षक", "Hostel Warden": "हॉस्टल वार्डन", "Parent / Guardian": "अभिभावक / माता-पिता", "Academic & Study": "पढ़ाई व शैक्षणिक", "Peer & Social": "सहपाठी व सामाजिक", "Hostel Adjustment": "हॉस्टल तालमेल", "Routine": "सामान्य", "Received": "प्राप्त", "Scheduled": "निर्धारित", "Ongoing": "जारी", "Closed": "बंद", "Next Follow-Up Date": "अगली फ़ॉलो-अप तिथि", "Urgent": "अत्यावश्यक", "Prompt": "शीघ्र", "Case Code": "केस कोड", "Priority": "प्राथमिकता", "Status": "स्थिति", "Follow-Up": "फ़ॉलो-अप", "NCERT Manodarpan": "NCERT मनोदर्पण", "ManoDhriti Observation & Forms Library": "मनोधृति अवलोकन व फ़ॉर्म लाइब्रेरी", "Photocopy-Ready Non-Diagnostic School Tools (A4 Print)": "फोटोकॉपी-रेडी गैर-नैदानिक विद्यालय फ़ॉर्म (A4 प्रिंट)", "Print Active Form (A4)": "सक्रिय फ़ॉर्म प्रिंट करें (A4)", "Paper-First Privacy • Ink-Saving B&W A4 Print • Zero Browser PII": "कागज़ी रजिस्टर गोपनीयता • कम-स्याही B&W A4 प्रिंट • ज़ीरो-PII", "Non-Diagnostic Observation & Referral Forms Library": "गैर-नैदानिक अवलोकन एवं रेफ़रल फ़ॉर्म लाइब्रेरी", "Six clean, photocopy-ready physical forms for teachers, hostel wardens, parents, and students. Print blank stacks to maintain confidential records inside your locked school register—never store identifiable student responses online.": "शिक्षकों, हॉस्टल वार्डन, अभिभावकों व छात्रों के लिए छह फोटोकॉपी-रेडी A4 फ़ॉर्म। खाली प्रतियाँ प्रिंट कर गोपनीय रिकॉर्ड लॉक किए गए विद्यालय रजिस्टर में रखें।", "1. Classroom & Hostel Observation (Included Here)": "1. कक्षा व हॉस्टल अवलोकन (यहाँ शामिल)", "Structured behavioural cues to notice attendance, focus habits, peer belonging, and strengths in everyday school environments.": "दैनिक विद्यालय वातावरण में उपस्थिति, ध्यान की आदतें, मित्रता और प्रतिभा देखने के व्यवहारिक संकेत।", "2. Informal Needs & Support Forms (Included Here)": "2. अनौपचारिक आवश्यकता व सहायता फ़ॉर्म (यहाँ शामिल)", "Practical referral, parent consultation, and student reflection templates to plan Tier-1/Tier-2 school guidance and follow-up.": "टियर-1/टियर-2 मार्गदर्शन व फ़ॉलो-अप के लिए व्यावहारिक रेफ़रल, अभिभावक परामर्श व छात्र चिंतन फ़ॉर्म।", "3. Standardised Clinical / Psychometric Tests (Excluded)": "3. मानकीकृत चिकित्सीय / साइकोमेट्रिक टेस्ट (शामिल नहीं)", "Formal diagnostic scales require qualified clinical training, publisher licensing, and validated norms—never reproduced or implied here.": "औपचारिक नैदानिक परीक्षणों के लिए विशेष प्रशिक्षण, लाइसेंस व मानकीकृत नियम आवश्यक हैं—उन्हें यहाँ कभी शामिल नहीं किया गया है।", "School Name (Printed on Header)": "विद्यालय का नाम (प्रिंट हेडर पर)", "Academic Year": "शैक्षणिक वर्ष", "Counsellor / Guidance Cell": "काउंसलर / मार्गदर्शन प्रकोष्ठ", "Print Active Form": "सक्रिय फ़ॉर्म प्रिंट करें", "Form 01": "फ़ॉर्म 01", "Form 02": "फ़ॉर्म 02", "Form 03": "फ़ॉर्म 03", "Form 04": "फ़ॉर्म 04", "Form 05": "फ़ॉर्म 05", "Form 06": "फ़ॉर्म 06", "Confidential Student Referral Form": "गोपनीय छात्र रेफ़रल फ़ॉर्म", "Teacher / Warden / Staff → Counsellor": "शिक्षक / वार्डन / स्टाफ़ → काउंसलर", "Classroom Attention & Environment": "कक्षा एकाग्रता व वातावरण अवलोकन", "Non-diagnostic teacher observation": "गैर-नैदानिक शिक्षक अवलोकन", "Hostel Adjustment Observation": "हॉस्टल तालमेल अवलोकन", "Warden / Matron residential check": "वार्डन / मैट्रन आवासीय जाँच", "Student Strengths & Support Sheet": "छात्र प्रतिभा व सहायता पत्र", "Classes 6–12 self-reflection": "कक्षा 6–12 स्व-अवलोकन", "Parent / Guardian Consultation": "अभिभावक / माता-पिता परामर्श", "PTM & home-school support plan": "PTM व घर-स्कूल सहायता योजना", "Private Anonymous 0–10 Paper Slips": "गुमनाम 0–10 पेपर स्लिप", "4-per-page matched code slips for class": "प्रति पेज 4 कोड-मैच स्लिप", "CONFIDENTIAL STUDENT REFERRAL FORM": "गोपनीय छात्र रेफ़रल फ़ॉर्म", "CLASSROOM ATTENTION & LEARNING ENVIRONMENT OBSERVATION": "कक्षा एकाग्रता एवं शिक्षण वातावरण अवलोकन", "HOSTEL / RESIDENTIAL ADJUSTMENT OBSERVATION FORM": "हॉस्टल / आवासीय तालमेल अवलोकन फ़ॉर्म", "MY STRENGTHS, HABITS & SUPPORT CHECK-IN (CLASSES 6–12)": "मेरी प्रतिभा, आदतें और सहायता चेक-इन (कक्षा 6–12)", "PARENT / GUARDIAN CONSULTATION & SUPPORT PLAN": "अभिभावक / माता-पिता परामर्श एवं सहायता योजना", "PRIVATE ANONYMOUS PRE/POST CHECK-IN SLIPS (CUT INTO 4)": "निजी गुमनाम पूर्व/बाद चेक-इन स्लिप (4 भागों में काटें)", "Non-Diagnostic Print Templates • Zero Student Responses Stored in Browser": "गैर-नैदानिक प्रिंट टेम्पलेट • ब्राउज़र में कोई छात्र उत्तर सेव नहीं", "Assigned Case Code": "निर्धारित केस कोड", "Safeguarding & Confidentiality Notice:": "सुरक्षा एवं गोपनीयता सूचना:", "Section A — Referral & Student Details (Kept in Locked Physical Register)": "खंड A — रेफ़रल व छात्र विवरण (लॉक रजिस्टर में रखें)", "Section B — Observable Support Areas (Tick All That Apply — Non-Diagnostic)": "खंड B — देखे गए सहायता क्षेत्र (लागू विकल्प चुनें — गैर-नैदानिक)", "Section C — Brief Factual Observations & Student Strengths": "खंड C — संक्षिप्त तथ्यात्मक अवलोकन व छात्र की ताकत", "Section D — Counsellor Action & Coded Tracker Cross-Reference": "खंड D — काउंसलर कार्रवाई व कोड संदर्भ", "Date:": "तिथि:", "Referred By (Name & Role):": "रेफ़र करने वाले (नाम व पद):", "Student Name:": "छात्र का नाम:", "Class / Section & Hostel:": "कक्षा / सेक्शन व हॉस्टल:", "Referral Source:": "रेफ़रल स्रोत:", "Priority:": "प्राथमिकता:", "Referring Staff Signature": "रेफ़र करने वाले स्टाफ़ के हस्ताक्षर", "School Counsellor Signature": "स्कूल काउंसलर के हस्ताक्षर", "Principal (Only if Escalated)": "प्राचार्य (केवल एस्केलेशन पर)", "Non-Diagnostic Guide": "गैर-नैदानिक मार्गदर्शिका", "Scope Note:": "सीमा नोट:", "Part 1 — Classroom Participation & Task Observations": "भाग 1 — कक्षा भागीदारी व कार्य अवलोकन", "Part 2 — Learning Environment Factors & Strengths": "भाग 2 — शिक्षण वातावरण कारक व ताकत", "Observable Classroom Behaviour": "दिखने वाला कक्षा व्यवहार", "Rarely": "कभी-कभार", "Sometimes": "कभी-कभी", "Often": "अक्सर", "Helpful Context / Trigger": "संदर्भ / कारण", "Warden / Matron Tool": "वार्डन / मैट्रन उपकरण", "Residential Care Purpose:": "आवासीय देखभाल उद्देश्य:", "Daily Residential Routine & Wellbeing Indicators": "दैनिक हॉस्टल दिनचर्या व कल्याण संकेतक", "Residential Domain": "आवासीय क्षेत्र", "Settled": "संतुलित", "Mild Dip": "हल्की कमी", "Needs Check-In": "चेक-इन आवश्यक", "Brief Factual Note": "संक्षिप्त नोट", "Protective Anchors & Recommended Support": "सुरक्षात्मक आधार व सुझाई गई सहायता", "Student Reflection": "छात्र स्व-चिंतन", "Not a Test / No Marks": "परीक्षा नहीं / कोई अंक नहीं", "To the Student:": "छात्र के लिए संदेश:", "1. Things I Enjoy & Feel Good At (Tick Any That Fit You)": "1. वे काम जो मुझे पसंद हैं और जिनमें मैं अच्छा हूँ (टिक करें)", "2. Areas Where I Would Like Practical Tips This Term": "2. इस सत्र में जिन विषयों पर मुझे व्यावहारिक टिप्स चाहिए", "3. My Support Circle & One Goal This Month": "3. मेरा सहायता घेरा और इस महीने का एक लक्ष्य", "I would like to have a quiet, private 1-on-1 chat with the School Counsellor this week.": "मैं इस सप्ताह स्कूल काउंसलर के साथ निजी तौर पर बात करना चाहता/चाहती हूँ।", "Consultation Record": "परामर्श रिकॉर्ड", "1. Home Routine & Wellbeing Snapshot (AASM Age-Appropriate Sleep Check)": "1. घर की दिनचर्या व स्वास्थ्य झलक (उम्र के अनुसार नींद जाँच)", "2. Parent's Perspective & Student Strengths at Home": "2. अभिभावक का दृष्टिकोण व घर पर छात्र की ताकत", "3. Agreed Joint Support Steps (Next 2–4 Weeks)": "3. अगले 2–4 सप्ताह के संयुक्त सहायता कदम", "Zero-PII Classroom Slip": "ज़ीरो-PII कक्षा स्लिप", "Do NOT Write Name": "नाम न लिखें", "How to Use for Valid Matched Pre/Post Data (n ≥ 10):": "सत्यापित कोड-मैच पूर्व/बाद डेटा (n ≥ 10) के लिए उपयोग विधि:"};
 
-      // Merge into global MINDBRIDGE_HI so mindbridge-engine.js v4.1 stays 100% compatible
-      window.MINDBRIDGE_HI = Object.assign(window.MINDBRIDGE_HI || {}, HI_DICT);
+      // Protect v5 HI_DICT even if legacy hindi-pack.js loads asynchronously afterward
+      let _mergedHi = Object.assign({}, window.MINDBRIDGE_HI || {}, HI_DICT);
+      try {
+        Object.defineProperty(window, "MINDBRIDGE_HI", {
+          configurable: true,
+          enumerable: true,
+          get: function () { return _mergedHi; },
+          set: function (val) { _mergedHi = Object.assign({}, val || {}, HI_DICT); }
+        });
+      } catch (e) {
+        window.MINDBRIDGE_HI = _mergedHi;
+      }
 
       function normKey(s) {
         return String(s || "")
@@ -2460,15 +2481,53 @@ html.mb-high-contrast h3 {
       const SKIP_TAGS = { SCRIPT: 1, STYLE: 1, SVG: 1, CODE: 1, NOSCRIPT: 1 };
       let currentV5Lang = "en";
       let isApplying = false;
+      let domObs = null;
+      const mainEl = document.getElementById("mainContent") || document.body;
 
       function isSkippedNode(node) {
         let p = node.parentElement;
         while (p) {
           if (SKIP_TAGS[p.tagName]) return true;
-          if (p.id === "langBtn" || p.classList.contains("mb-lang-seg") || p.classList.contains("mb-display-seg") || p.id === "mbOfflinePill" || p.id === "mbCloudBtn") return true;
+          if (p.hasAttribute && p.hasAttribute("data-mb-no-i18n")) return true;
+          if (
+            p.id === "langBtn" ||
+            p.id === "apaCitationText" ||
+            p.id === "mbOfflinePill" ||
+            p.id === "mbCloudBtn" ||
+            p.id === "mbTimerDisplay" ||
+            p.classList.contains("mb-lang-seg") ||
+            p.classList.contains("mb-display-seg")
+          ) return true;
           p = p.parentElement;
         }
         return false;
+      }
+
+      function syncLangPills(lang) {
+        document.querySelectorAll(".mb-lang-opt").forEach(function (b) {
+          const txt = (b.textContent || "").trim();
+          const bl = b.getAttribute("data-lang") ||
+            (txt.indexOf("తెలుగు") !== -1 ? "te" : (txt.indexOf("हिन्दी") !== -1 || txt.indexOf("हिंदी") !== -1 ? "hi" : "en"));
+          b.classList.toggle("active", bl === lang);
+        });
+      }
+
+      function neutralizeLegacyEngineHindi() {
+        if (window.MindBridgeEngine) {
+          // Stop v4.1 engine's competing Hindi DOM walker from ping-ponging with v5 i18n
+          window.MindBridgeEngine.applyHindiTranslation = function () {};
+          if (typeof window.MindBridgeEngine.setLanguage === "function" && !window.MindBridgeEngine._v5Unified) {
+            window.MindBridgeEngine._v5Unified = true;
+            window.MindBridgeEngine.setLanguage = function (lang) {
+              applyV5Language(lang);
+            };
+          }
+        }
+      }
+
+      function startObserver() {
+        if (!domObs || !mainEl) return;
+        domObs.observe(mainEl, { childList: true, subtree: true });
       }
 
       function applyV5Language(lang) {
@@ -2476,10 +2535,15 @@ html.mb-high-contrast h3 {
         currentV5Lang = lang;
         document.documentElement.lang = lang;
         try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+        syncLangPills(lang);
 
         if (isApplying) return;
         isApplying = true;
+        if (domObs) domObs.disconnect();
+
         try {
+          neutralizeLegacyEngineHindi();
+
           const lb = document.getElementById("langBtn");
           if (lb) {
             lb.textContent = lang === "en" ? "EN | తెలుగు | हिन्दी" : (lang === "te" ? "తెలుగు (మార్చండి)" : "हिन्दी (बदलें)");
@@ -2529,14 +2593,20 @@ html.mb-high-contrast h3 {
           document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (inp) {
             if (!inp.dataset.mbOrigPh) inp.dataset.mbOrigPh = inp.getAttribute("placeholder") || "";
             if (lang === "en") {
-              inp.setAttribute("placeholder", inp.dataset.mbOrigPh);
+              if (inp.getAttribute("placeholder") !== inp.dataset.mbOrigPh) inp.setAttribute("placeholder", inp.dataset.mbOrigPh);
             } else {
               const tr = translateDynamic(inp.dataset.mbOrigPh, lang);
-              inp.setAttribute("placeholder", tr || inp.dataset.mbOrigPh);
+              const want = tr || inp.dataset.mbOrigPh;
+              if (inp.getAttribute("placeholder") !== want) inp.setAttribute("placeholder", want);
             }
           });
+
+          if (typeof window.syncBreathLanguage === "function") {
+            window.syncBreathLanguage(lang);
+          }
         } finally {
           isApplying = false;
+          startObserver();
         }
       }
 
@@ -2545,9 +2615,13 @@ html.mb-high-contrast h3 {
         applyV5Language(next);
       };
 
+      // Capture-phase interceptor: takes clean sole ownership of EN | తెలుగు | हिन्दी buttons
+      // so legacy mindbridge-engine.js never runs a competing second pass or flicker loop.
       document.addEventListener("click", function (e) {
         const btn = e.target && e.target.closest ? e.target.closest(".mb-lang-opt") : null;
         if (!btn) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
         const txt = (btn.textContent || "").trim();
         let target = btn.getAttribute("data-lang");
         if (!target) {
@@ -2555,29 +2629,45 @@ html.mb-high-contrast h3 {
           else if (txt.indexOf("हिन्दी") !== -1 || txt.indexOf("हिंदी") !== -1) target = "hi";
           else target = "en";
         }
-        setTimeout(function () { applyV5Language(target); }, 45);
-        setTimeout(function () { applyV5Language(target); }, 180);
+        applyV5Language(target);
       }, true);
 
+      // Scoped observer ONLY for newly inserted dynamic DOM nodes (skips [data-mb-no-i18n])
       let mutTimer = null;
-      const mainEl = document.getElementById("mainContent") || document.body;
       if (typeof MutationObserver !== "undefined" && mainEl) {
-        const obs = new MutationObserver(function () {
+        domObs = new MutationObserver(function (mutations) {
           if (isApplying || currentV5Lang === "en") return;
+          let hasRelevantAdded = false;
+          for (let i = 0; i < mutations.length; i++) {
+            const m = mutations[i];
+            if (!m.addedNodes || !m.addedNodes.length) continue;
+            const tgt = m.target;
+            if (tgt && tgt.closest && tgt.closest("[data-mb-no-i18n]")) continue;
+            hasRelevantAdded = true;
+            break;
+          }
+          if (!hasRelevantAdded) return;
           clearTimeout(mutTimer);
-          mutTimer = setTimeout(function () { applyV5Language(currentV5Lang); }, 35);
+          mutTimer = setTimeout(function () { applyV5Language(currentV5Lang); }, 90);
         });
-        obs.observe(mainEl, { childList: true, subtree: true });
+        startObserver();
       }
 
+      neutralizeLegacyEngineHindi();
       function bootSavedLang() {
+        neutralizeLegacyEngineHindi();
         let saved = "en";
         try { saved = localStorage.getItem(LANG_STORAGE_KEY) || "en"; } catch (e) {}
+        syncLangPills(saved);
         if (saved === "te" || saved === "hi") applyV5Language(saved);
+        else if (typeof window.syncBreathLanguage === "function") window.syncBreathLanguage("en");
       }
-      setTimeout(bootSavedLang, 80);
-      setTimeout(bootSavedLang, 450);
-      setTimeout(bootSavedLang, 1100);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { setTimeout(bootSavedLang, 60); });
+      } else {
+        setTimeout(bootSavedLang, 60);
+      }
+      setTimeout(function () { neutralizeLegacyEngineHindi(); syncLangPills(currentV5Lang); }, 600);
 
       window.MindBridgeV5I18n = { apply: applyV5Language, getLang: function () { return currentV5Lang; } };
     })();
