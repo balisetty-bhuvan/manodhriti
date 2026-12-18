@@ -1,5 +1,5 @@
 /**
- * MindBridge Counselling Lab — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.4)
+ * ManoDhriti — Smart Hybrid Login Gate, Cloud Sync & Author Usage Panel (v5.6)
  * Author: B. Bhuvan (School Counsellor, M.Sc. Psychology, DCGC — NCERT)
  *
  * ARCHITECTURE (Option B — Smart Hybrid Gate):
@@ -19,7 +19,7 @@
 
   const ADMIN_EMAIL = "bhuvanakash36@gmail.com";
 
-  // Embedded MindBridge Firebase Web App Config
+  // Embedded ManoDhriti Firebase Web App Config
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyCNTthHjqpRU-CqsoACTMmroo8aPI8Xhzc",
     authDomain: "mindbridge-counselling-lab.firebaseapp.com",
@@ -664,7 +664,7 @@
 
       e.preventDefault();
       pendingRedirectUrl = href;
-      pendingToolLabel = (a.textContent || "MindBridge Tool").replace(/[→←]/g, "").trim();
+      pendingToolLabel = (a.textContent || "ManoDhriti Tool").replace(/[→←]/g, "").trim();
       openCloudModal({
         mandatory: false,
         toolLabel: pendingToolLabel
@@ -702,7 +702,7 @@
       }
     }
 
-    showModalStatus(authTab === "signup" ? "Creating your MindBridge account..." : "Signing in...", "info");
+    showModalStatus(authTab === "signup" ? "Creating your ManoDhriti account..." : "Signing in...", "info");
     const ready = await ensureFirebaseReady();
     if (!ready || !fbAuth) {
       showModalStatus("Could not connect to Firebase. Check your internet connection and try again.", "error");
@@ -726,11 +726,11 @@
           role,
           createdAt: new Date().toISOString()
         });
-        showModalStatus("Account created! Opening MindBridge...", "ok");
+        showModalStatus("Account created! Opening ManoDhriti...", "ok");
       } else {
         const cred = await fbAuth.signInWithEmailAndPassword(email, pass);
         await recordUserActivity(cred.user, true);
-        showModalStatus("Signed in! Opening MindBridge...", "ok");
+        showModalStatus("Signed in! Opening ManoDhriti...", "ok");
       }
     } catch (err) {
       let friendly = err.message || "Authentication failed.";
@@ -926,7 +926,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `MindBridge_User_Adoption_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `ManoDhriti_User_Adoption_Report_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -1033,7 +1033,7 @@
         return;
       }
       btn.textContent = "🔐 Sign In";
-      btn.title = "Sign in or create a free MindBridge facilitator account";
+      btn.title = "Sign in or create a free ManoDhriti facilitator account";
       return;
     }
     const shortName = (currentUser.displayName || currentUser.email || "Synced").split("@")[0].slice(0, 14);
@@ -1083,7 +1083,7 @@
 
     // Signed In -> Account, Sync & Author Panel Controls
     if (currentUser) {
-      if (headTitle) headTitle.textContent = "☁️ MindBridge Account & Cloud Sync";
+      if (headTitle) headTitle.textContent = "☁️ ManoDhriti Account & Cloud Sync";
       if (headSub) headSub.textContent = isAdmin() ? "Signed in as Main Platform Author" : "Signed in • Cross-Device Zero-PII Sync Active";
       if (closeBtn) closeBtn.style.display = "inline-flex";
 
@@ -1131,8 +1131,8 @@
     }
 
     // Signed Out -> Option B Hybrid Gate Form
-    const targetName = pendingToolLabel || (info.isProtected ? info.toolLabel : "MindBridge Tools");
-    if (headTitle) headTitle.textContent = "🔐 Sign In to MindBridge Counselling Lab";
+    const targetName = pendingToolLabel || (info.isProtected ? info.toolLabel : "ManoDhriti Tools");
+    if (headTitle) headTitle.textContent = "🔐 Sign In to ManoDhriti";
     if (headSub) {
       headSub.textContent = modalMandatory
         ? `Free facilitator login required to access ${targetName}.`
@@ -1234,10 +1234,10 @@
       ov.id = "mbCloudModal";
       ov.className = "mb-gate-overlay";
       ov.innerHTML = `
-        <div class="mb-gate-card" role="dialog" aria-modal="true" aria-label="MindBridge Sign In">
+        <div class="mb-gate-card" role="dialog" aria-modal="true" aria-label="ManoDhriti Sign In">
           <div class="mb-gate-head">
             <div>
-              <h3 id="mbCloudHeadTitle">🔐 Sign In to MindBridge</h3>
+              <h3 id="mbCloudHeadTitle">🔐 Sign In to ManoDhriti</h3>
               <p id="mbCloudHeadSub">Facilitator Access &amp; Cross-Device Cloud Sync</p>
             </div>
             <button type="button" class="mb-gate-close" id="mbCloudClose">✕ Close</button>
@@ -1320,7 +1320,37 @@
     updateAdminButtons();
   }
 
+
+  // Auto-rebrand legacy worksheets/01-09 visible brand strings to ManoDhriti at runtime
+  function rebrandLegacyWorksheets() {
+    const info = getPageInfo();
+    if (!info.file || info.isHomepage) return;
+    if (!((global.location && global.location.pathname) || "").toLowerCase().includes("/worksheets/")) return;
+    try {
+      if (document.title && /MindBridge/i.test(document.title)) {
+        document.title = document.title.replace(/MindBridge\s*Counselling\s*Lab/gi, "ManoDhriti").replace(/MindBridge/gi, "ManoDhriti");
+      }
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let n;
+      while ((n = walker.nextNode())) {
+        const p = n.parentElement;
+        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE") continue;
+        const v = n.nodeValue;
+        if (v && (/MindBridge/i.test(v) || v.indexOf("మైండ్‌బ్రిడ్జ్") !== -1 || v.indexOf("माइंडब्रिज") !== -1)) {
+          n.nodeValue = v
+            .replace(/MindBridge\s*Counselling\s*Lab/gi, "ManoDhriti")
+            .replace(/MindBridge/gi, "ManoDhriti")
+            .replace(/మైండ్‌బ్రిడ్జ్\s*కౌన్సెలింగ్\s*ల్యాబ్/g, "మనోధృతి")
+            .replace(/మైండ్‌బ్రిడ్జ్/g, "మనోధృతి")
+            .replace(/माइंडब्रिज\s*काउंसलिंग\s*लैब/g, "मनोधृति")
+            .replace(/माइंडब्रिज/g, "मनोधृति");
+        }
+      }
+    } catch (e) {}
+  }
+
   function initCloudSync() {
+    rebrandLegacyWorksheets();
     injectTopbarButtons();
     attachHomepageGateInterceptor();
 
@@ -1360,7 +1390,7 @@
 
   // Public API hooked automatically by mindbridge-engine.js
   global.MindBridgeCloud = {
-    version: "5.4",
+    version: "5.6",
     isConfigured,
     isAdmin,
     openModal: openCloudModal,

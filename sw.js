@@ -1,11 +1,11 @@
 /**
- * MindBridge Counselling Lab — Offline-First Service Worker (v5.0)
+ * ManoDhriti — Offline-First Service Worker (v5.0)
  * Caches all 22 core platform assets (5 root apps, v5.0 design system, v4.1 engine,
  * cloud-sync, module patches, Hindi pack, manifest & all 9 smartboard modules)
  * so classrooms and smartboards work reliably offline after initial load.
  */
-const SW_VERSION = "5.5";
-const CACHE_NAME = "mindbridge-lab-v5.5";
+const SW_VERSION = "5.6";
+const CACHE_NAME = "manodhriti-lab-v5.6";
 
 const CORE_ASSETS = [
   "./",

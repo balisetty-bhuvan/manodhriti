@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusLab Pro — MindBridge Classroom Cognitive Activities (v5.3)</title>
+  <title>FocusLab Pro — ManoDhriti Classroom Cognitive Activities (v5.6)</title>
   <meta name="description" content="100% offline-capable smartboard cognitive & executive-function game arena for Indian classrooms: Stroop Color Challenge, Shape & Color Flash, Target Spotter (Go/No-Go & 1-Back), Memory Matrix Grid, Schulte Table, and Rule-Switch Card Sorter." />
   <meta name="author" content="B. Bhuvan, School Counsellor, M.Sc. Psychology, DCGC (NCERT)" />
   <meta name="theme-color" content="#0f172a" />
@@ -925,8 +925,8 @@
   <header class="top-header" role="banner">
     <div class="header-inner">
       <div class="header-left">
-        <a href="index.html" class="sb-btn sb-btn-sm btn-ghost-back" id="btn-mindbridge" title="Return to MindBridge Counselling Lab">
-          <span>←</span><span id="lbl-mindbridge">MindBridge</span>
+        <a href="index.html" class="sb-btn sb-btn-sm btn-ghost-back" id="btn-mindbridge" title="Return to ManoDhriti">
+          <span>←</span><span id="lbl-mindbridge">ManoDhriti</span>
         </a>
         <button type="button" id="btn-home" onclick="navigateHome()" class="hidden sb-btn sb-btn-sm">
           <span>←</span><span id="lbl-hub">Hub</span>
@@ -945,7 +945,7 @@
       </div>
 
       <div class="header-right">
-        <!-- Trilingual Switcher (Synced with MindBridge localStorage) -->
+        <!-- Trilingual Switcher (Synced with ManoDhriti localStorage) -->
         <div class="lang-seg" role="group" aria-label="Language Selector">
           <button type="button" class="lang-opt active" data-lang="en" onclick="setLang('en')">EN</button>
           <button type="button" class="lang-opt" data-lang="te" onclick="setLang('te')">తెలుగు</button>
@@ -990,7 +990,7 @@
   <div id="privacy-curtain" class="curtain-overlay" onclick="toggleCurtain()">
     <div class="curtain-card">
       <div class="curtain-orb">F</div>
-      <h2 style="margin:0 0 10px; font-size:2rem; font-weight:900; color:#fff;" id="curtain-title">MindBridge FocusLab</h2>
+      <h2 style="margin:0 0 10px; font-size:2rem; font-weight:900; color:#fff;" id="curtain-title">ManoDhriti FocusLab</h2>
       <p style="margin:0 0 18px; font-size:1.1rem; color:#cbd5e1;" id="curtain-msg">Screen paused. Take one slow breath together before resuming.</p>
       <span style="display:inline-block; padding:8px 16px; border-radius:999px; background:rgba(56,189,248,0.16); color:#7dd3fc; font-weight:700; font-size:0.9rem;" id="curtain-hint">Tap anywhere or press B / Esc to resume</span>
     </div>
@@ -1012,7 +1012,7 @@
 
     const UI = {
       en: {
-        mindbridge: "MindBridge", hub: "Hub", debrief: "Debrief",
+        mindbridge: "ManoDhriti", hub: "Hub", debrief: "Debrief",
         soundOn: "Sound On", soundOff: "Sound Off", fullscreen: "Fullscreen", exitFull: "Exit Full",
         close: "✕ Close", subtitleHub: "Classroom Cognitive Activities (6 Games)",
         chooseTitle: "Choose a Classroom Cognitive Activity",
@@ -1036,7 +1036,7 @@
         }
       },
       te: {
-        mindbridge: "మైండ్‌బ్రిడ్జ్", hub: "హబ్", debrief: "చర్చా గైడ్",
+        mindbridge: "మనోధృతి", hub: "హబ్", debrief: "చర్చా గైడ్",
         soundOn: "శబ్దం ON", soundOff: "శబ్దం OFF", fullscreen: "ఫుల్ స్క్రీన్", exitFull: "బయటకు",
         close: "✕ మూసివేయి", subtitleHub: "తరగతి ఏకాగ్రత & మేధో అభ్యాసాలు (6 గేమ్స్)",
         chooseTitle: "తరగతి అభ్యాసాన్ని ఎంచుకోండి",
@@ -1060,7 +1060,7 @@
         }
       },
       hi: {
-        mindbridge: "माइंडब्रिज", hub: "हब", debrief: "चर्चा गाइड",
+        mindbridge: "मनोधृति", hub: "हब", debrief: "चर्चा गाइड",
         soundOn: "ध्वनि ON", soundOff: "ध्वनि OFF", fullscreen: "फुल स्क्रीन", exitFull: "बाहर निकलें",
         close: "✕ बंद करें", subtitleHub: "कक्षा एकाग्रता एवं संज्ञानात्मक खेल (6 खेल)",
         chooseTitle: "कक्षा गतिविधि चुनें",
